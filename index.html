@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>鋼鐵先鋒 3D 戰役</title>
-<meta name="claude:search" content="一款可在瀏覽器遊玩的 3D 第一人稱戰術射擊遊戲，搭乘裝甲車部署到五個戰區，搜刮物資、進入多樓層建築、擊敗首領後撤離。支援手機與平板觸控搖桿，也支援滑鼠鍵盤。類型：搜打撤、FPS、戰術射擊。">
+<meta name="claude:search" content="一款可在瀏覽器遊玩的 3D 第一人稱戰術射擊遊戲。">
 <!-- Three.js r128（MIT 授權）已內嵌，遊戲完全離線可玩 -->
 <script>
 /**
@@ -1051,11 +1051,11 @@
   // 3. 關卡、武器、近戰、幹員與商店資料
   // ==========================================
   const STAGE_CONFIGS = [
-    { name: '第 1 / 5 關：北港工業區', groundColor: 0x4b5d44, roadColor: 0x272b33, skyColor: 0x6b7c93, fogDensity: 0.0072, sunColor: 0xfff7ed, sunIntensity: 1.5, targetLoot: 1500, enemyCount: 14, enemyHp: 90, enemyDamage: 11, enemyFireRate: 1.18, bossName: '港區守衛長「鐵顎」', bossColor: 0x7f1d1d },
-    { name: '第 2 / 5 關：松嶺溪谷通訊站', groundColor: 0x3b4d3b, roadColor: 0x3f3a34, skyColor: 0x475569, fogDensity: 0.009, sunColor: 0xe2e8f0, sunIntensity: 1.25, targetLoot: 2400, enemyCount: 20, enemyHp: 115, enemyDamage: 13, enemyFireRate: 0.98, bossName: '雷達站指揮官「霍克」', bossColor: 0x4c1d95 },
-    { name: '第 3 / 5 關：沙岩古城集市', groundColor: 0xa68358, roadColor: 0x785c3a, skyColor: 0xb48454, fogDensity: 0.0095, sunColor: 0xfde68a, sunIntensity: 1.45, targetLoot: 3300, enemyCount: 26, enemyHp: 130, enemyDamage: 15, enemyFireRate: 0.88, bossName: '沙岩督軍「鐵衛」', bossColor: 0x92400e },
-    { name: '第 4 / 5 關：赤原火箭發射場', groundColor: 0x334155, roadColor: 0x1e293b, skyColor: 0x1e293b, fogDensity: 0.010, sunColor: 0x93c5fd, sunIntensity: 1.15, targetLoot: 4200, enemyCount: 32, enemyHp: 145, enemyDamage: 17, enemyFireRate: 0.82, bossName: '航天首席機甲「瓦爾德」', bossColor: 0x0f172a },
-    { name: '第 5 / 5 關：黑礁監獄核心防線', groundColor: 0x262930, roadColor: 0x14171d, skyColor: 0x0f172a, fogDensity: 0.011, sunColor: 0xfca5a5, sunIntensity: 1.05, targetLoot: 5500, enemyCount: 40, enemyHp: 165, enemyDamage: 19, enemyFireRate: 0.74, bossName: '典獄長「夜梟・終焉裝甲」', bossColor: 0x881337 }
+    { name: '第 1 / 5 關：北港工業區', groundColor: 0x4b5d44, roadColor: 0x272b33, skyColor: 0x6b7c93, fogDensity: 0.0072, sunColor: 0xfff7ed, sunIntensity: 1.5, targetLoot: 1500, enemyCount: 18, enemyHp: 90, enemyDamage: 11, enemyFireRate: 1.18, bossName: '港區守衛長「鐵顎」', bossColor: 0x7f1d1d },
+    { name: '第 2 / 5 關：松嶺溪谷通訊站', groundColor: 0x3b4d3b, roadColor: 0x3f3a34, skyColor: 0x475569, fogDensity: 0.009, sunColor: 0xe2e8f0, sunIntensity: 1.25, targetLoot: 2400, enemyCount: 24, enemyHp: 115, enemyDamage: 13, enemyFireRate: 0.98, bossName: '雷達站指揮官「霍克」', bossColor: 0x4c1d95 },
+    { name: '第 3 / 5 關：沙岩古城集市', groundColor: 0xa68358, roadColor: 0x785c3a, skyColor: 0xb48454, fogDensity: 0.0095, sunColor: 0xfde68a, sunIntensity: 1.45, targetLoot: 3300, enemyCount: 30, enemyHp: 130, enemyDamage: 15, enemyFireRate: 0.88, bossName: '沙岩督軍「鐵衛」', bossColor: 0x92400e },
+    { name: '第 4 / 5 關：赤原火箭發射場', groundColor: 0x334155, roadColor: 0x1e293b, skyColor: 0x1e293b, fogDensity: 0.010, sunColor: 0x93c5fd, sunIntensity: 1.15, targetLoot: 4200, enemyCount: 36, enemyHp: 145, enemyDamage: 17, enemyFireRate: 0.82, bossName: '航天首席機甲「瓦爾德」', bossColor: 0x0f172a },
+    { name: '第 5 / 5 關：黑礁監獄核心防線', groundColor: 0x262930, roadColor: 0x14171d, skyColor: 0x0f172a, fogDensity: 0.011, sunColor: 0xfca5a5, sunIntensity: 1.05, targetLoot: 5500, enemyCount: 42, enemyHp: 165, enemyDamage: 19, enemyFireRate: 0.74, bossName: '典獄長「夜梟・終焉裝甲」', bossColor: 0x881337 }
   ];
 
   let currentStageIdx = 0;
@@ -1798,6 +1798,39 @@
     group.userData.anim = { legL: L.hip, legR: R.hip, kneeL: L.knee, kneeR: R.knee, armL, armR, elbowL, elbowR, torso, cape, gun, phase: Math.random() * Math.PI * 2, blend: 0, armed: !!geo.gun };
     return group;
   }
+
+  // ---------- 三種菁英兵：迅捷兵（紫色、速度快）、盾衛兵（盾牌＋槍）、巨漢兵（體型大、攻擊力高）；都會衝近施展近戰 ----------
+  const ELITE_TYPES = {
+    SPEED: { name: '迅捷兵', armorHex: 0x7e22ce, visorHex: 0xe879f9, radar: '#c026d3', hpMult: 0.9, armorPts: 25, speed: 7.8, dmgMult: 0.9, melee: 13, meleeCd: 0.85, scale: 1.0, fireMult: 1.15, base: 2 },
+    SHIELD: { name: '盾衛兵', armorHex: 0x1e3a5f, visorHex: 0x60a5fa, radar: '#3b82f6', hpMult: 1.7, armorPts: 110, speed: 3.6, dmgMult: 1.0, melee: 17, meleeCd: 1.3, scale: 1.05, fireMult: 1.35, base: 1, shield: true },
+    BRUTE: { name: '巨漢兵', armorHex: 0x7c2d12, visorHex: 0xf97316, radar: '#f97316', hpMult: 2.8, armorPts: 70, speed: 3.9, dmgMult: 1.7, melee: 30, meleeCd: 1.55, scale: 1.4, fireMult: 1.1, base: 1 }
+  };
+  const ELITE_ORDER = ['SPEED', 'SHIELD', 'BRUTE'];
+  const eliteCountFor = (kind, stageIdx) => ELITE_TYPES[kind].base + stageIdx + (kind === 'SPEED' ? 1 : 0); // 每過一關每種多 1 名
+  const SHIELD_GEO = (() => {
+    const box = (w, h, d, x, y, z) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); return g; };
+    return mergeParts([
+      { geo: box(0.56, 0.92, 0.06, 0, 0, 0), color: 0x3f4650 },           // 盾面
+      { geo: box(0.6, 0.06, 0.08, 0, 0.46, 0), color: 0x23272d },         // 上緣
+      { geo: box(0.6, 0.06, 0.08, 0, -0.46, 0), color: 0x23272d },        // 下緣
+      { geo: box(0.3, 0.08, 0.07, 0, 0.27, 0.005), color: 0x0ea5e9 },     // 觀察窗
+      { geo: box(0.5, 0.05, 0.065, 0, -0.12, 0.004), color: 0xfacc15 }    // 警示條
+    ]);
+  })();
+  const SHIELD_MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, metalness: 0.6 });
+  function createEliteMesh(kind) {
+    const T = ELITE_TYPES[kind];
+    const mesh = createHumanoidMesh(T.armorHex, T.visorHex, false);
+    if (T.scale !== 1) mesh.scale.setScalar(T.scale);
+    if (T.shield) {
+      const sh = new THREE.Mesh(SHIELD_GEO, SHIELD_MAT); sh.castShadow = true;
+      sh.position.set(-0.16, 0.02, 0.36); sh.rotation.y = 0.12;
+      mesh.userData.anim.torso.add(sh);
+      mesh.userData.anim.shield = sh;
+    }
+    return mesh;
+  }
+  const enemyScale = (e) => e.scale || (e.isBoss ? 1.48 : 1.0);
 
   function createPrisonerMesh() { return createHumanoidMesh(0xd2561c, null, false, 'PRISONER'); }
 
@@ -2812,18 +2845,20 @@
 
     // 下車點周圍 ENEMY_SAFE_RADIUS 公尺內不放敵人（大於敵人偵測距離 36 公尺），下車後要先推進一段路才會接敵
     const ENEMY_SAFE_RADIUS = 48;
-    for (let i = 0; i < stageCfg.enemyCount; i++) {
-      let pos = null;
-      for (let tries = 0; tries < 60 && !pos; tries++) {
+    const findEnemySpot = () => {
+      for (let tries = 0; tries < 60; tries++) {
         const c = new THREE.Vector3((Math.random() - 0.5) * 152, 0, (Math.random() - 0.5) * 152);
         if (c.x < -48 && c.z > 48) continue; // 不在基地裡
         if (Math.hypot(c.x - PLAYER_DISMOUNT.x, c.z - PLAYER_DISMOUNT.z) < ENEMY_SAFE_RADIUS) continue;
-        for (const pt of APC_PATH_SAMPLES) if (Math.hypot(c.x - pt.x, c.z - pt.z) < 30) { c.y = -1; break; }
-        if (c.y < 0) continue; // 也不放在裝甲車行進路線旁
-        pos = c;
+        if (APC_PATH_SAMPLES.some(pt => Math.hypot(c.x - pt.x, c.z - pt.z) < 30)) continue; // 也不放在裝甲車行進路線旁
+        resolveEntityCollisions(c, 0.6, 1.7, worldColliders); // 避免卡在建築或掩體裡
+        return c;
       }
+      return null;
+    };
+    for (let i = 0; i < stageCfg.enemyCount; i++) {
+      const pos = findEnemySpot();
       if (!pos) continue;
-      resolveEntityCollisions(pos, 0.6, 1.7, worldColliders); // 避免卡在建築或掩體裡
       const isElite = i % 5 === 0;
       const mesh = createHumanoidMesh(isElite ? 0x991b1b : 0x374151, isElite ? 0xf59e0b : 0xef4444, false);
       mesh.position.copy(pos); exteriorGroup.add(mesh);
@@ -2833,9 +2868,32 @@
         maxHp: isElite ? Math.round(stageCfg.enemyHp * 1.5) : stageCfg.enemyHp,
         armor: isElite ? 35 : 0, alive: true, fireCooldown: 0.8 + Math.random(), stunTimer: 0,
         damage: isElite ? stageCfg.enemyDamage + 3 : stageCfg.enemyDamage,
-        mesh, isBoss: false
+        mesh, isBoss: false, holdDist: 5 + Math.random() * 6, strafeDir: Math.random() < 0.5 ? -1 : 1, strafeT: Math.random() * 2
       });
     }
+    // 菁英兵：每關三種都有，關卡越後面數量越多、近戰越痛
+    const meleeMult = 1 + currentStageIdx * 0.15;
+    const eliteSummary = [];
+    ELITE_ORDER.forEach(kind => {
+      const T = ELITE_TYPES[kind], n = eliteCountFor(kind, currentStageIdx);
+      let placed = 0;
+      for (let i = 0; i < n; i++) {
+        const pos = findEnemySpot();
+        if (!pos) continue;
+        const mesh = createEliteMesh(kind);
+        mesh.position.copy(pos); exteriorGroup.add(mesh);
+        const hp = Math.round(stageCfg.enemyHp * T.hpMult);
+        enemies.push({
+          pos, hp, maxHp: hp, armor: T.armorPts, alive: true, fireCooldown: 0.8 + Math.random(), stunTimer: 0,
+          damage: Math.round(stageCfg.enemyDamage * T.dmgMult), mesh, isBoss: false,
+          eliteKind: kind, scale: T.scale, speed: T.speed, shield: !!T.shield,
+          meleeDmg: Math.round(T.melee * meleeMult), meleeCdMax: T.meleeCd, meleeCd: 0, meleeAnim: 0, holdDist: 1.35 + 0.45 * T.scale
+        });
+        placed++;
+      }
+      eliteSummary.push(`${T.name} ×${placed}`);
+    });
+    pushRadio(`⚠ 偵測到菁英部隊：${eliteSummary.join('、')}（會衝近近戰，小心！）`, 'warn');
 
     const bMesh = createHumanoidMesh(stageCfg.bossColor, 0xfbbf24, true);
     const bPos = new THREE.Vector3(EXTRACT_POS.x - 10, 0, EXTRACT_POS.z + 10);
@@ -3593,7 +3651,7 @@
     hp: 100, maxHp: 100, armor: 100, maxArmor: 100, stamina: 100, grounded: true, ads: false, prone: false,
     reloading: false, reloadTimer: 0, reloadTotal: 1.5, shootCooldown: 0, skillCooldown: 0, stealthTimer: 0,
     meleeSwingTimer: 0, meleeSwingTotal: 0.24, meleeMove: 'BLADE', inspectTimer: 0, recoilPitch: 0, recoilYaw: 0,
-    bobTimer: 0, energyTimer: 0, comboStep: 0, comboTimer: 0, lootValue: 0, kills: 0, medkits: 2, activeSlot: 0, inventory: [], groundY: 0
+    bobTimer: 0, energyTimer: 0, knock: new THREE.Vector3(), comboStep: 0, comboTimer: 0, lootValue: 0, kills: 0, medkits: 2, activeSlot: 0, inventory: [], groundY: 0
   };
 
   function getActiveWeaponDef() { return WEAPON_DEFS[player.activeSlot]; }
@@ -3840,7 +3898,7 @@
     let hitEnemy = null, bestDist = wallHit ? Math.min(cfg.range, wallHit.distance) : cfg.range;
     getActiveEnemies().forEach(e => {
       if (!e.alive) return;
-      const s = e.isBoss ? 1.48 : 1.0;
+      const s = enemyScale(e);
       const toB = new THREE.Vector3(e.pos.x, e.pos.y + 0.95 * s, e.pos.z).sub(raycaster.ray.origin);
       const pB = toB.dot(raycaster.ray.direction);
       if (pB > 0 && pB < bestDist && toB.lengthSq() - pB * pB < 0.75 * s * s) { bestDist = pB; hitEnemy = e; }
@@ -3864,7 +3922,7 @@
       pushRadio('🥊 上鉤拳打中下巴，爆頭！', 'good');
     }
 
-    damageEnemy(hitEnemy, dmg, true, isHeadshot, dir);
+    damageEnemy(hitEnemy, dmg, true, isHeadshot, dir, true);
 
     if (move === 'HOOK' && hitEnemy.alive) {
       const push = new THREE.Vector3(dir.x, 0, dir.z).normalize();
@@ -3905,7 +3963,7 @@
       let hitEnemy = null, isHeadshot = false;
       getActiveEnemies().forEach(e => {
         if (!e.alive) return;
-        const s = e.isBoss ? 1.48 : 1.0;
+        const s = enemyScale(e);
         const toH = new THREE.Vector3(e.pos.x, e.pos.y + 1.48 * s, e.pos.z).sub(raycaster.ray.origin);
         const pH = toH.dot(raycaster.ray.direction);
         if (pH > 0 && pH < closestDist && toH.lengthSq() - pH * pH < 0.30 * s * s) { closestDist = pH; hitEnemy = e; isHeadshot = true; return; }
@@ -3927,9 +3985,16 @@
     }
   }
 
-  function damageEnemy(enemy, dmg, byPlayer = false, isHeadshot = false, impactDir = null) {
+  function damageEnemy(enemy, dmg, byPlayer = false, isHeadshot = false, impactDir = null, pierceShield = false) {
     if (!enemy || !enemy.alive) return;
     let actualDmg = (Number.isFinite(dmg) && dmg > 0) ? dmg : 25;
+    if (enemy.shield && !pierceShield && !isHeadshot && impactDir) {
+      const ry = enemy.mesh.rotation.y;
+      if (Math.sin(ry) * -impactDir.x + Math.cos(ry) * -impactDir.z > 0.35) { // 從正面打中盾牌
+        actualDmg *= 0.2;
+        if (byPlayer) { sfx.playBeep(1250, 0.03); spawnWallSpark(new THREE.Vector3(enemy.pos.x + Math.sin(ry) * 0.5, enemy.pos.y + 1.0, enemy.pos.z + Math.cos(ry) * 0.5)); }
+      }
+    }
     if (enemy.armor > 0) {
       const absorbed = Math.min(enemy.armor, Math.round(actualDmg * 0.45));
       enemy.armor = Math.max(0, enemy.armor - absorbed);
@@ -3939,7 +4004,7 @@
     if (enemy.hp <= 0) {
       enemy.hp = 0; enemy.alive = false;
       enemy.mesh.rotation.x = Math.PI / 2; enemy.mesh.position.y = enemy.pos.y + 0.22;
-      spawnBloodSpray(new THREE.Vector3(enemy.pos.x, enemy.pos.y + 1.1, enemy.pos.z), impactDir, enemy.isBoss ? 50 : 28);
+      spawnBloodSpray(new THREE.Vector3(enemy.pos.x, enemy.pos.y + 1.1 * enemyScale(enemy), enemy.pos.z), impactDir, enemy.isBoss || enemy.scale > 1.2 ? 50 : 28);
       if (byPlayer) { player.kills++; haptics.kill(); }
       if (enemy.isBoss) {
         const bounty = Math.round((800 + currentStageIdx * 350) * OPERATORS[selectedOperatorKey].lootBonusMult);
@@ -4041,7 +4106,7 @@
   });
   document.addEventListener('mousemove', (e) => {
     if (gameState !== 'PLAYING' || document.pointerLockElement !== canvas) return;
-    const sens = player.ads ? 0.0012 : 0.0022;
+    const sens = player.ads ? 0.00095 : 0.0017; // 滑鼠靈敏度（適中）
     player.yaw -= e.movementX * sens;
     player.pitch = Math.max(-1.45, Math.min(1.45, player.pitch - e.movementY * sens));
   });
@@ -4152,7 +4217,7 @@
       const dx = pos.x - cx, dz = pos.z - cz, d = Math.hypot(dx, dz), min = r + cr;
       if (d < min && d > 1e-4) { pos.x += dx / d * (min - d); pos.z += dz / d * (min - d); moved = true; }
     };
-    getActiveEnemies().forEach(e => { if (e.alive) push(e.pos.x, e.pos.y, e.pos.z, e.isBoss ? 0.6 : 0.4); });
+    getActiveEnemies().forEach(e => { if (e.alive) push(e.pos.x, e.pos.y, e.pos.z, e.isBoss ? 0.6 : 0.4 * enemyScale(e)); });
     squadMembers.forEach(m => { if (m.state === 'ALIVE' && !!m.indoor === inInterior) push(m.pos.x, m.pos.y, m.pos.z, 0.38); });
     return moved;
   }
@@ -4193,7 +4258,8 @@
     const baseSpeed = 7.4 * op.speedMult * (wDef.isMelee ? 1.12 : 1.0) * (equippedArmorType === 'LIGHT' ? 1.3 : 1.0) * (player.energyTimer > 0 ? 1.1 : 1.0);
     const speed = player.prone ? baseSpeed * 0.42 : (wantsSprint ? baseSpeed * 1.48 : (player.ads ? baseSpeed * 0.58 : baseSpeed));
     const sinY = Math.sin(player.yaw), cosY = Math.cos(player.yaw);
-    const moveX = (-sinY * mf + cosY * mr) * speed * dt, moveZ = (-cosY * mf - sinY * mr) * speed * dt;
+    const moveX = (-sinY * mf + cosY * mr) * speed * dt + player.knock.x * dt, moveZ = (-cosY * mf - sinY * mr) * speed * dt + player.knock.z * dt;
+    player.knock.multiplyScalar(Math.max(0, 1 - dt * 7)); // 被近戰擊退後快速衰減
     const steps = Math.max(1, Math.ceil(Math.hypot(moveX, moveZ) / 0.15)); // 每步最多 0.15 公尺
     for (let i = 0; i < steps; i++) {
       player.pos.x += moveX / steps; player.pos.z += moveZ / steps;
@@ -4315,24 +4381,58 @@
       const toT = new THREE.Vector3(targetPos.x - e.pos.x, 0, targetPos.z - e.pos.z).normalize();
       e.mesh.rotation.y = Math.atan2(toT.x, toT.z);
       let moving = false;
-      if (best > 11 && !inInterior) {
-        e.pos.addScaledVector(toT, 4.0 * dt);
-        resolveEntityCollisions(e.pos, 0.52, 1.7, getActiveColliders());
-        e.mesh.position.copy(e.pos);
-        moving = true;
+      if (!inInterior) {
+        // 發現目標就主動逼近：一般兵衝到 5～11 公尺邊打邊橫移，菁英兵直接衝到身邊近戰，首領保持 11 公尺
+        const hold = e.isBoss ? 11 : (e.holdDist || 8);
+        const r = 0.52 * enemyScale(e);
+        if (best > hold) {
+          const spd = e.speed || (e.isBoss ? 4.0 : 4.6);
+          const step = Math.min(best - hold, spd * dt);
+          e.pos.addScaledVector(toT, step);
+          moving = true;
+        } else if (!e.eliteKind && !e.isBoss) {
+          e.strafeT -= dt;
+          if (e.strafeT <= 0) { e.strafeDir *= -1; e.strafeT = 1.2 + Math.random() * 1.6; }
+          e.pos.x += -toT.z * e.strafeDir * 1.8 * dt; e.pos.z += toT.x * e.strafeDir * 1.8 * dt;
+          moving = true;
+        }
+        if (moving) { resolveEntityCollisions(e.pos, r, 1.7 * enemyScale(e), getActiveColliders()); e.mesh.position.copy(e.pos); }
       }
       updateHumanoidAnim(e.mesh, moving, dt);
 
+      if (e.eliteKind) {
+        e.meleeCd = Math.max(0, e.meleeCd - dt);
+        if (e.meleeAnim > 0) {
+          e.meleeAnim = Math.max(0, e.meleeAnim - dt);
+          const a = e.mesh.userData.anim, k = Math.sin((1 - e.meleeAnim / 0.4) * Math.PI);
+          a.torso.rotation.x += 0.45 * k;
+          if (a.shield) a.shield.position.z = 0.36 + 0.3 * k; else { a.armR.rotation.x = -1.9 * k; a.armL.rotation.x = -1.2 * k; }
+        }
+        const reach = 1.25 + 0.75 * enemyScale(e);
+        if (best < reach && e.meleeCd <= 0 && (target !== 'PLAYER' || sameFloorP)) {
+          e.meleeCd = e.meleeCdMax; e.meleeAnim = 0.4;
+          sfx.playPunch(e.eliteKind === 'BRUTE');
+          if (target === 'PLAYER') {
+            damagePlayer(e.meleeDmg);
+            player.knock.addScaledVector(toT, e.eliteKind === 'BRUTE' ? 11 : (e.eliteKind === 'SHIELD' ? 8 : 4));
+            if (e.eliteKind === 'BRUTE') haptics.pattern([60, 40, 90]);
+            pushRadio(`遭到【${ELITE_TYPES[e.eliteKind].name}】近戰攻擊！-${e.meleeDmg}`, 'warn');
+          } else damageSquad(target, Math.round(e.meleeDmg * 0.8));
+          e.fireCooldown = Math.max(e.fireCooldown, 0.6);
+          return;
+        }
+      }
+
       if (e.fireCooldown <= 0) {
-        const muzzle = new THREE.Vector3(e.pos.x, e.pos.y + 1.3 * (e.isBoss ? 1.42 : 1), e.pos.z);
+        const muzzle = new THREE.Vector3(e.pos.x, e.pos.y + 1.3 * enemyScale(e), e.pos.z);
         // 牆壁、關著的門、樓板、裝甲車都會擋住子彈；室內不同樓層不會開火
         if (!hasLineOfSight(muzzle, targetPos, walls)) { e.fireCooldown = 0.35; return; }
-        e.fireCooldown = stageCfg.enemyFireRate * (I && I.alarmTimer > 0 ? 0.7 : 1) + Math.random() * 0.4;
+        e.fireCooldown = stageCfg.enemyFireRate * (e.eliteKind ? ELITE_TYPES[e.eliteKind].fireMult : 1) * (I && I.alarmTimer > 0 ? 0.7 : 1) + Math.random() * 0.4;
         spawnTracer(muzzle, targetPos, e.isBoss ? 0xff3b30 : 0xef4444);
         sfx.playGunshot('M4A1', true);
         const darkMult = (I && !I.powerOn) ? 0.6 : 1;
         if (target === 'PLAYER') {
-          const hitChance = (player.prone ? 0.25 : 0.42) * (player.stealthTimer > 0 ? 0.5 : 1) * darkMult;
+          const hitChance = (player.prone ? 0.25 : 0.42) * (player.stealthTimer > 0 ? 0.5 : 1) * darkMult * (best < 10 ? 1.2 : 1); // 越近越準
           if (Math.random() < hitChance) damagePlayer(e.damage);
         } else if (Math.random() < 0.35 * darkMult) {
           damageSquad(target, Math.round(e.damage * 0.8));
@@ -4407,7 +4507,7 @@
         if (m.fireCooldown <= 0) {
           m.fireCooldown = (m.breachBuff > 0 ? 0.45 : 0.8) + Math.random() * 0.5;
           const from = new THREE.Vector3(m.pos.x, m.pos.y + 1.3, m.pos.z);
-          const sc = target.isBoss ? 1.42 : 1;
+          const sc = enemyScale(target);
           const to = new THREE.Vector3(target.pos.x, target.pos.y + 1.1 * sc, target.pos.z);
           if (hasLineOfSight(from, to, I ? I.walls : wallMeshes)) {
             spawnTracer(from, to, 0x38bdf8);
@@ -4810,7 +4910,7 @@
       buildings.forEach(b => { const pt = toRadar(b.x, b.z); ctx.fillStyle = interiors[b.type] ? '#7c3aed' : '#a855f7'; ctx.fillRect(pt.x - 4, pt.y - 4, 8, 8); });
       lootBoxes.forEach(b => { if (!b.opened) { const pt = toRadar(b.pos.x, b.pos.z); ctx.fillStyle = '#fbbf24'; ctx.fillRect(pt.x - 2.5, pt.y - 2.5, 5, 5); } });
       squadMembers.forEach(m => { if (m.state === 'DEAD' || m.indoor) return; dot(m.pos.x, m.pos.z, 3.4, m.state === 'DOWNED' ? '#f59e0b' : '#38bdf8'); });
-      enemies.forEach(e => { if (e.alive) dot(e.pos.x, e.pos.z, e.isBoss ? 5.5 : 3.2, e.isBoss ? '#f59e0b' : '#ef4444'); });
+      enemies.forEach(e => { if (e.alive) dot(e.pos.x, e.pos.z, e.isBoss ? 5.5 : (e.eliteKind ? 4.0 : 3.2), e.isBoss ? '#f59e0b' : (e.eliteKind ? ELITE_TYPES[e.eliteKind].radar : '#ef4444')); });
     } else {
       const g = player.groundY;
       const onFloor = (y) => Math.abs(y - g) < 1.2;
