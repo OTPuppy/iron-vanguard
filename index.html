@@ -60,6 +60,8 @@
   #apcCutsceneTitle { color: #fbbf24; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 4px; }
   #apcCutsceneText { color: #f8fafc; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
   .apc-prog-bg { width: 100%; height: 5px; background: rgba(255,255,255,0.15); border-radius: 3px; overflow: hidden; }
+  #killTag { position: fixed; left: 50%; top: calc(50% + 34px); transform: translate(-50%, -6px) scale(0.92); z-index: 6; pointer-events: none; opacity: 0; transition: opacity 0.18s, transform 0.18s;
+    color: #fbbf24; font-weight: 900; font-size: 15px; letter-spacing: 1px; text-shadow: 0 0 6px rgba(0,0,0,0.9), 0 0 14px rgba(251,191,36,0.55); }
   #apcSkipHint { color: #94a3b8; font-size: 11px; margin-top: 7px; letter-spacing: 0.5px; }
   #apcProgFill { width: 0%; height: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8, #10b981); }
 
@@ -530,11 +532,13 @@
     <div class="w-slot locked" id="slot-6"><strong>[7] RPG-7</strong>$2200</div>
     <div class="w-slot locked" id="slot-7"><strong>[8] 98k</strong>$1100</div>
     <div class="w-slot locked" id="slot-8"><strong>[9] AWM</strong>$1600</div>
+    <div class="w-slot locked" id="slot-9"><strong>[0] AK-47</strong>$1400</div>
     <div class="w-slot med" id="slot-med"><strong>[H] 醫療</strong><span id="medCount">x2</span></div>
   </div>
   <button type="button" class="shop-hud-btn" id="openShopHudBtn">🛒 [B] 開啟戰術軍需商店 (資金: $<span id="hudFundsText">1,500</span>)</button>
 </div>
 
+<div id="killTag"></div>
 <div id="interactPrompt">
   <div id="interactText">按 [F] 互動</div>
   <div id="progressWrap"><div id="progressFill"></div></div>
@@ -818,6 +822,7 @@
           M134:   { dur: 0.09, freq: 1900, vol: 0.32, thump: 150 },
           RPG7:   { dur: 0.52, freq: 650,  vol: 0.58, thump: 65 },
           KAR98K: { dur: 0.32, freq: 2150, vol: 0.50, thump: 100 },
+          AK47:   { dur: 0.16, freq: 1350, vol: 0.48, thump: 115 },
           AWM:    { dur: 0.42, freq: 2700, vol: 0.62, thump: 72 }
         }[weaponKey] || { dur: 0.14, freq: 1600, vol: 0.4, thump: 130 };
         const bufSize = Math.floor(this.ctx.sampleRate * cfg.dur);
@@ -1069,7 +1074,8 @@
     { key: 'M134', name: 'M134 火神加特林機槍', desc: '7.62mm 6 管旋轉彈幕 / 電子彈道預判鏡', damage: 24, fireRate: 0.048, auto: true, magSize: 200, defaultReserve: 400, reloadTime: 2.8, recoil: 0.008, spreadHip: 0.036, spreadAds: 0.016, adsFov: 62, pellets: 1, isSniper: false, isMelee: false },
     { key: 'RPG7', name: 'RPG-7 戰術火箭筒', desc: '85mm 實體高爆火箭彈 / 光學測距拋物線鏡', damage: 360, fireRate: 1.5, auto: false, magSize: 1, defaultReserve: 8, reloadTime: 2.2, recoil: 0.055, spreadHip: 0.008, spreadAds: 0.002, adsFov: 48, pellets: 1, isSniper: false, isMelee: false, isRocket: true },
     { key: 'KAR98K', name: 'Karabiner 98k 栓動步槍', desc: '7.92mm 經典德式 4 倍 T 型十字鏡', damage: 135, fireRate: 0.9, auto: false, magSize: 5, defaultReserve: 35, reloadTime: 2.0, recoil: 0.032, spreadHip: 0.058, spreadAds: 0.0008, adsFov: 26, pellets: 1, isSniper: true, isMelee: false },
-    { key: 'AWM', name: 'AWM .338 麥格農重型狙擊槍', desc: '.338 超遠程 12 倍熱成像鏡 / 秒殺菁英', damage: 240, fireRate: 1.15, auto: false, magSize: 5, defaultReserve: 25, reloadTime: 2.35, recoil: 0.048, spreadHip: 0.072, spreadAds: 0.0002, adsFov: 11, pellets: 1, isSniper: true, isMelee: false }
+    { key: 'AWM', name: 'AWM .338 麥格農重型狙擊槍', desc: '.338 超遠程 12 倍熱成像鏡 / 秒殺菁英', damage: 240, fireRate: 1.15, auto: false, magSize: 5, defaultReserve: 25, reloadTime: 2.35, recoil: 0.048, spreadHip: 0.072, spreadAds: 0.0002, adsFov: 11, pellets: 1, isSniper: true, isMelee: false },
+    { key: 'AK47', name: 'AK-47 突擊步槍', desc: '7.62x39mm 全自動 / 傷害高、後座力大 / 機械照門', damage: 43, fireRate: 0.1, auto: true, magSize: 30, defaultReserve: 150, reloadTime: 1.75, recoil: 0.017, spreadHip: 0.028, spreadAds: 0.006, adsFov: 55, pellets: 1, isSniper: false, isMelee: false }
   ];
 
   // 近戰武器：兩把刀 + 一套格鬥連招
@@ -1103,10 +1109,11 @@
   let tacticalFunds = 1500;
   let equippedArmorType = null;
   let bandages = 0;
+  let hasRiotShield = false;
   const BANDAGE_PRICE = 150;
   const BANDAGE_HEAL = 35;
 
-  const unlockedWeapons = { M4A1: true, MP5: true, M24: true, M870: true, MELEE: true, M134: false, RPG7: false, KAR98K: false, AWM: false };
+  const unlockedWeapons = { M4A1: true, MP5: true, M24: true, M870: true, MELEE: true, M134: false, RPG7: false, KAR98K: false, AWM: false, AK47: false };
   let rockets = [], explosions = [], craters = [], tracers = [], particles = [];
   let screenShakeTimer = 0;
   let m134BarrelGroup = null, m134SpinSpeed = 0;
@@ -1120,6 +1127,8 @@
     { id: 'RPG7', name: 'RPG-7 戰術火箭筒', price: 2200, desc: '解鎖 [7] 號位：實體高爆火箭彈 / 撞擊地板大爆炸', type: 'WEAPON', slot: 6 },
     { id: 'KAR98K', name: 'Karabiner 98k 栓動步槍', price: 1100, desc: '解鎖 [8] 號位：135 傷害 / 復古 4 倍德式 T 型十字鏡', type: 'WEAPON', slot: 7 },
     { id: 'AWM', name: 'AWM .338 重型狙擊槍', price: 1600, desc: '解鎖 [9] 號位：240 傷害 / 12 倍熱成像網格鏡', type: 'WEAPON', slot: 8 },
+    { id: 'AK47', name: 'AK-47 突擊步槍', price: 1400, desc: '解鎖 [0] 號位：43 傷害 / 7.62mm 全自動 / 後座力大', type: 'WEAPON', slot: 9 },
+    { id: 'RIOT_SHIELD', name: '防爆盾牌', price: 1300, desc: '左手持盾、右手單手持槍：正面中彈傷害 -65%、近戰 -50%；移速 -10%（拿近戰武器時收起）', type: 'GEAR' },
     { id: 'SUPPLY', name: '全武器彈藥與醫療補給箱', price: 400, desc: '補滿所有已解鎖武器彈藥並增加 2 個醫療包', type: 'SUPPLY' }
   ];
 
@@ -1165,6 +1174,22 @@
   muzzleLight.position.set(0, 0.03, -0.65);
   gunGroup.add(muzzleLight);
   camera.add(gunGroup);
+  // 第一人稱防爆盾牌：透明聚碳酸酯盾面 + 黑色包邊 + 觀察窗，放在畫面左側
+  const riotShieldVM = (() => {
+    const g = new THREE.Group();
+    const clear = new THREE.MeshStandardMaterial({ color: 0xbfd7e6, roughness: 0.08, metalness: 0.3, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false });
+    const rim = new THREE.MeshStandardMaterial({ color: 0x15171b, roughness: 0.6, metalness: 0.3 });
+    const strip = new THREE.MeshStandardMaterial({ color: 0x2b3038, roughness: 0.5, metalness: 0.4 });
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.56, 0.008), clear); g.add(panel);
+    [[0, 0.28, 0.36, 0.02], [0, -0.28, 0.36, 0.02]].forEach(([x, y, w, h]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.016), rim); m.position.set(x, y, 0); g.add(m); });
+    [-0.17, 0.17].forEach(x => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.58, 0.016), rim); m.position.set(x, 0, 0); g.add(m); });
+    const band = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 0.012), strip); band.position.set(0, -0.08, 0.002); g.add(band);
+    const grip = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.1, 0.04), rim); grip.position.set(0.02, -0.05, 0.03); g.add(grip);
+    g.position.set(-0.4, -0.2, -0.46); g.rotation.set(0, 0.5, 0);
+    g.visible = false; g.renderOrder = 2;
+    camera.add(g);
+    return g;
+  })();
   scene.add(camera);
   gunGroup.visible = false;
 
@@ -1419,6 +1444,27 @@
       [-0.12, 0.06].forEach(z => B(0.04, 0.04, 0.016, M.metal, 0, 0.062, z));
       [-1, 1].forEach(sd => C(0.005, 0.005, 0.22, 6, M.black, sd * 0.016, -0.05, -0.3));
       handL = [-0.032, -0.048, -0.2, 0.1, 0, Math.PI / 2 + 0.3]; wristL = [-0.03, -0.075, -0.14];
+    } else if (wDef.key === 'AK47') {
+      B(0.05, 0.058, 0.24, M.steel, 0, 0.008, 0.03);                           // 沖壓機匣
+      B(0.046, 0.022, 0.2, M.metal, 0, 0.046, 0.045);                          // 防塵蓋
+      B(0.003, 0.016, 0.07, M.metal, 0.027, 0.018, 0.02);                      // 快慢機
+      B(0.012, 0.012, 0.03, M.metal, 0.032, 0.03, 0.075);                      // 拉機柄
+      B(0.03, 0.022, 0.03, M.black, 0, 0.058, -0.075);                         // 表尺座
+      B(0.036, 0.085, 0.058, M.shell, 0, -0.07, -0.03, 0.15);                  // 彎彈匣
+      B(0.036, 0.08, 0.056, M.shell, 0, -0.14, -0.056, 0.45);
+      B(0.03, 0.075, 0.04, M.shell, 0, -0.05, 0.115, -0.32);                   // 握把
+      B(0.004, 0.006, 0.06, M.metal, 0, -0.034, 0.06);                         // 扳機護弓
+      B(0.004, 0.018, 0.006, M.metal, 0, -0.025, 0.058, 0.3);                  // 扳機
+      B(0.05, 0.046, 0.17, M.wood, 0, 0.0, -0.18);                             // 下護木（木）
+      B(0.04, 0.028, 0.15, M.wood, 0, 0.044, -0.17);                           // 導氣管護木
+      B(0.03, 0.03, 0.035, M.metal, 0, 0.038, -0.27);                          // 導氣座
+      C(0.009, 0.009, 0.2, 10, M.steel, 0, 0.012, -0.36);                      // 槍管
+      B(0.018, 0.045, 0.02, M.metal, 0, 0.042, -0.41);                         // 準星座
+      B(0.004, 0.02, 0.004, M.black, 0, 0.072, -0.41);                         // 準星
+      C(0.012, 0.012, 0.04, 10, M.black, 0, 0.012, -0.48);                     // 槍口制退器
+      B(0.044, 0.06, 0.2, M.wood, 0, -0.012, 0.25, 0.1);                       // 木槍托
+      B(0.046, 0.064, 0.012, M.black, 0, -0.022, 0.352, 0.1);                  // 托底板
+      handL = [-0.037, -0.006, -0.18, 0.1, 0, Math.PI / 2 + 0.3]; wristL = [-0.03, -0.036, -0.12];
     } else if (wDef.key === 'MELEE') {
       const knifePivot = new THREE.Group(); knifePivot.position.set(-0.025, 0.015, -0.095);
       if (selectedMeleeKey === 'KARAMBIT') {
@@ -1441,6 +1487,7 @@
       handR = [-0.02, -0.02, 0.0, 0.2, 0, -1.3];
     }
 
+    if (hasRiotShield && !wDef.isMelee) handL = null; // 左手拿防爆盾牌，槍改單手持握
     // 右手握把、左手扶護木，袖子延伸到畫面外
     addGlove(meshGroup, 1, ...handR);
     addSleeve(meshGroup, [handR[0] + 0.01, handR[1] - 0.02, handR[2] + 0.06], [0.09, -0.12, 0.2]);
@@ -3570,17 +3617,64 @@
     sfx.playEngine(DRIVE_DUR + 0.4);
   }
 
+  // 過關返航：全員登上裝甲車，沿原路開回基地，抵達後才顯示結算畫面
+  const RETURN_PARK_DUR = 1.4;
+  function startReturnCutscene(desc) {
+    gameState = 'CUTSCENE';
+    showHudElements(false);
+    gunGroup.visible = false; mouseDownLeft = false; player.ads = false;
+    if (document.pointerLockElement === canvas) { try { document.exitPointerLock(); } catch (_) {} }
+    transitionFade(() => {
+      apc.group.position.copy(APC_END);
+      apc.group.rotation.y = headingYaw(APC_END_HEADING.clone().negate());
+      apc.rampPivot.rotation.x = 0;
+      playerAvatar.visible = false;
+      squadMembers.forEach(m => { m.mesh.visible = false; }); // 全員已上車
+      cs = { t: 0, mode: 'RETURN', desc, total: DRIVE_DUR + RETURN_PARK_DUR, arrived: false };
+      document.getElementById('apcCutsceneTitle').textContent = 'EXFIL // RETURN TO BASE';
+      document.getElementById('apcCutsceneText').textContent = '[撤離成功] 全員登上裝甲車，返回前進基地整補…';
+      document.getElementById('apcProgFill').style.width = '0%';
+      document.getElementById('apcCutsceneHud').style.display = 'block';
+      sfx.playDoor();
+      sfx.playEngine(DRIVE_DUR + 0.4);
+    }, true);
+  }
+
   // 過場可跳過：點擊／觸碰畫面，或按空白鍵／Enter
   function skipCutscene() {
     if (!cs || cs.t < 0.4) return;
     if (cs.t < DRIVE_DUR) sfx.stopEngine();
-    cs.t = Math.max(cs.t, DRIVE_DUR + DISMOUNT_DUR);
+    cs.t = Math.max(cs.t, cs.total || DRIVE_DUR + DISMOUNT_DUR);
   }
   window.addEventListener('pointerdown', () => { if (gameState === 'CUTSCENE') skipCutscene(); });
 
   const _csP = new THREE.Vector3(), _csH = new THREE.Vector3(), _csS = new THREE.Vector3();
   function updateCutscene(dt) {
     cs.t += dt;
+    if (cs.mode === 'RETURN') {
+      document.getElementById('apcProgFill').style.width = `${Math.min(100, (cs.t / cs.total) * 100)}%`;
+      const k = Math.min(1, cs.t / DRIVE_DUR), e = 1 - easeInOut(k); // 路線倒著開：攻擊點 → 基地
+      routePoint(e, _csP);
+      routeTangent(e, _csH).negate();
+      _csS.set(-_csH.z, 0, _csH.x);
+      apc.group.position.set(_csP.x, k < 1 ? Math.sin(cs.t * 26) * 0.04 : 0, _csP.z);
+      apc.group.rotation.y = headingYaw(_csH);
+      if (k < 1) apc.wheels.forEach(w => { w.rotation.x -= dt * 12; });
+      else if (!cs.arrived) {
+        cs.arrived = true;
+        document.getElementById('apcCutsceneTitle').textContent = 'BASE // MISSION COMPLETE';
+        document.getElementById('apcCutsceneText').textContent = '[抵達基地] 任務完成，整補後準備前往下一個戰區。';
+        haptics.pulse(50, true);
+      }
+      camera.position.set(_csP.x - _csH.x * 10 - _csS.x * 2.5, 7.5, _csP.z - _csH.z * 10 - _csS.z * 2.5);
+      camera.lookAt(_csP.x + _csH.x * 4, 1.6, _csP.z + _csH.z * 4);
+      if (cs.t >= cs.total) {
+        const desc = cs.desc; cs = null;
+        document.getElementById('apcCutsceneHud').style.display = 'none';
+        endGame(true, desc);
+      }
+      return;
+    }
     document.getElementById('apcProgFill').style.width = `${Math.min(100, (cs.t / (DRIVE_DUR + DISMOUNT_DUR)) * 100)}%`;
     if (cs.t < DRIVE_DUR) {
       const e = easeInOut(cs.t / DRIVE_DUR);
@@ -3670,7 +3764,8 @@
   }
 
   function resetPlayerGearOnDeath() {
-    unlockedWeapons.M134 = false; unlockedWeapons.RPG7 = false; unlockedWeapons.KAR98K = false; unlockedWeapons.AWM = false;
+    unlockedWeapons.M134 = false; unlockedWeapons.RPG7 = false; unlockedWeapons.KAR98K = false; unlockedWeapons.AWM = false; unlockedWeapons.AK47 = false;
+    hasRiotShield = false;
     equippedArmorType = null; bandages = 0;
     if (player.activeSlot >= 5) player.activeSlot = 0;
     updateHud(); renderShop();
@@ -3960,23 +4055,38 @@
       const wallHits = raycaster.intersectObjects(blockers, true);
       const wallDist = wallHits.length > 0 ? wallHits[0].distance : 185;
       let closestDist = wallDist;
-      let hitEnemy = null, isHeadshot = false;
+      let hitEnemy = null, zone = 'BODY';
       getActiveEnemies().forEach(e => {
         if (!e.alive) return;
         const s = enemyScale(e);
         const toH = new THREE.Vector3(e.pos.x, e.pos.y + 1.48 * s, e.pos.z).sub(raycaster.ray.origin);
         const pH = toH.dot(raycaster.ray.direction);
-        if (pH > 0 && pH < closestDist && toH.lengthSq() - pH * pH < 0.30 * s * s) { closestDist = pH; hitEnemy = e; isHeadshot = true; return; }
+        if (pH > 0 && pH < closestDist && toH.lengthSq() - pH * pH < 0.30 * s * s) { closestDist = pH; hitEnemy = e; zone = 'HEAD'; return; }
         const toB = new THREE.Vector3(e.pos.x, e.pos.y + 0.92 * s, e.pos.z).sub(raycaster.ray.origin);
         const pB = toB.dot(raycaster.ray.direction);
-        if (pB > 0 && pB < closestDist && toB.lengthSq() - pB * pB < 0.80 * s * s) { closestDist = pB; hitEnemy = e; isHeadshot = false; }
+        if (pB > 0 && pB < closestDist && toB.lengthSq() - pB * pB < 0.80 * s * s) {
+          closestDist = pB; hitEnemy = e;
+          // 心臟：胸口中央偏上的小範圍
+          const toC = new THREE.Vector3(e.pos.x, e.pos.y + 1.2 * s, e.pos.z).sub(raycaster.ray.origin);
+          const pC = toC.dot(raycaster.ray.direction);
+          zone = (pC > 0 && toC.lengthSq() - pC * pC < 0.045 * s * s) ? 'HEART' : 'BODY';
+        }
       });
+      // 盾衛兵正面：盾牌擋住胸口，打不到心臟
+      if (hitEnemy && zone === 'HEART' && hitEnemy.shield && shieldFacing(hitEnemy, raycaster.ray.direction)) zone = 'BODY';
+      const vital = zone !== 'BODY';
       const hitPt = raycaster.ray.origin.clone().addScaledVector(raycaster.ray.direction, closestDist);
-      spawnTracer(muzzleWorld, hitPt, isHeadshot ? 0xfbbf24 : (wDef.key === 'AWM' ? 0xc084fc : 0x38bdf8));
+      spawnTracer(muzzleWorld, hitPt, vital ? 0xfbbf24 : (wDef.key === 'AWM' ? 0xc084fc : 0x38bdf8));
       if (hitEnemy) {
-        spawnBloodSpray(hitPt, raycaster.ray.direction, isHeadshot ? 26 : 14);
-        damageEnemy(hitEnemy, isHeadshot ? Math.round(wDef.damage * 2.2 * OPERATORS[selectedOperatorKey].headshotMult) : wDef.damage, true, isHeadshot, raycaster.ray.direction);
-        const ch = document.getElementById('crosshair'); ch.classList.add(isHeadshot ? 'headshot' : 'hit');
+        spawnBloodSpray(hitPt, raycaster.ray.direction, vital ? 26 : 14);
+        let dmg;
+        if (vital && !hitEnemy.isBoss) dmg = hitEnemy.hp + hitEnemy.armor * 2 + 9999;     // 頭部或心臟：一擊斃命
+        else if (zone === 'HEAD') dmg = Math.round(wDef.damage * 2.2 * OPERATORS[selectedOperatorKey].headshotMult); // 首領爆頭
+        else if (zone === 'HEART') dmg = Math.round(wDef.damage * 1.8);                    // 首領心臟
+        else dmg = Math.round(wDef.damage * 0.7);                                           // 其他部位 70%
+        damageEnemy(hitEnemy, dmg, true, vital, raycaster.ray.direction, vital);
+        if (vital && !hitEnemy.alive) showKillTag(zone === 'HEAD' ? '爆頭擊殺' : '心臟擊殺');
+        const ch = document.getElementById('crosshair'); ch.classList.add(vital ? 'headshot' : 'hit');
         setTimeout(() => ch.classList.remove('headshot', 'hit'), 140);
       } else if (wallHits.length > 0 && closestDist === wallDist) {
         const pr = propOf(wallHits[0].object);
@@ -3985,12 +4095,20 @@
     }
   }
 
+  const shieldFacing = (enemy, dir) => Math.sin(enemy.mesh.rotation.y) * -dir.x + Math.cos(enemy.mesh.rotation.y) * -dir.z > 0.35;
+  let killTagTimer = null;
+  function showKillTag(text) {
+    const el = document.getElementById('killTag');
+    el.textContent = text; el.style.opacity = '1'; el.style.transform = 'translate(-50%, 0) scale(1)';
+    clearTimeout(killTagTimer);
+    killTagTimer = setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translate(-50%, -6px) scale(0.92)'; }, 650);
+  }
   function damageEnemy(enemy, dmg, byPlayer = false, isHeadshot = false, impactDir = null, pierceShield = false) {
     if (!enemy || !enemy.alive) return;
     let actualDmg = (Number.isFinite(dmg) && dmg > 0) ? dmg : 25;
     if (enemy.shield && !pierceShield && !isHeadshot && impactDir) {
       const ry = enemy.mesh.rotation.y;
-      if (Math.sin(ry) * -impactDir.x + Math.cos(ry) * -impactDir.z > 0.35) { // 從正面打中盾牌
+      if (shieldFacing(enemy, impactDir)) { // 從正面打中盾牌
         actualDmg *= 0.2;
         if (byPlayer) { sfx.playBeep(1250, 0.03); spawnWallSpark(new THREE.Vector3(enemy.pos.x + Math.sin(ry) * 0.5, enemy.pos.y + 1.0, enemy.pos.z + Math.cos(ry) * 0.5)); }
       }
@@ -4017,8 +4135,15 @@
     }
   }
 
-  function damagePlayer(dmg) {
+  function damagePlayer(dmg, srcPos = null, isMelee = false) {
     if (gameState !== 'PLAYING') return;
+    if (hasRiotShield && srcPos && !getActiveWeaponDef().isMelee) {
+      const dx = srcPos.x - player.pos.x, dz = srcPos.z - player.pos.z, d = Math.hypot(dx, dz) || 1;
+      if ((dx * -Math.sin(player.yaw) + dz * -Math.cos(player.yaw)) / d > 0.35) { // 從正面來的攻擊被盾牌擋下大部分
+        dmg = Math.round(dmg * (isMelee ? 0.5 : 0.35));
+        sfx.playBeep(isMelee ? 520 : 1350, 0.04);
+      }
+    }
     if (equippedArmorType === 'HEAVY') dmg = Math.round(dmg * 0.7);
     if (player.armor > 0) { const absorbed = Math.min(player.armor, dmg * 0.7); player.armor -= absorbed; dmg -= absorbed; }
     player.hp = Math.max(0, player.hp - dmg);
@@ -4081,7 +4206,7 @@
     if (e.code === 'ControlLeft' || e.code === 'ControlRight') { e.preventDefault(); toggleProne(); return; }
     if (e.code === 'KeyE') { triggerOperatorSkill(); return; }
     if (e.code === 'KeyG') { useBandage(); return; }
-    if (e.code.startsWith('Digit')) { const n = parseInt(e.code.replace('Digit', ''), 10); if (n >= 1 && n <= 9) switchWeapon(n - 1); }
+    if (e.code.startsWith('Digit')) { const n = parseInt(e.code.replace('Digit', ''), 10); if (n >= 1 && n <= 9) switchWeapon(n - 1); else if (n === 0) switchWeapon(9); }
     if (e.code === 'KeyR') startReload();
     if (e.code === 'KeyV') startInspect();
     if (e.code === 'KeyH') useMedkit();
@@ -4255,7 +4380,7 @@
     if (player.energyTimer > 0) player.energyTimer = Math.max(0, player.energyTimer - dt);
     player.stamina = wantsSprint ? Math.max(0, player.stamina - (player.energyTimer > 0 ? 0 : 24) * dt) : Math.min(100, player.stamina + 18 * dt);
 
-    const baseSpeed = 7.4 * op.speedMult * (wDef.isMelee ? 1.12 : 1.0) * (equippedArmorType === 'LIGHT' ? 1.3 : 1.0) * (player.energyTimer > 0 ? 1.1 : 1.0);
+    const baseSpeed = 7.4 * op.speedMult * (wDef.isMelee ? 1.12 : 1.0) * (hasRiotShield ? 0.9 : 1.0) * (equippedArmorType === 'LIGHT' ? 1.3 : 1.0) * (player.energyTimer > 0 ? 1.1 : 1.0);
     const speed = player.prone ? baseSpeed * 0.42 : (wantsSprint ? baseSpeed * 1.48 : (player.ads ? baseSpeed * 0.58 : baseSpeed));
     const sinY = Math.sin(player.yaw), cosY = Math.cos(player.yaw);
     const moveX = (-sinY * mf + cosY * mr) * speed * dt + player.knock.x * dt, moveZ = (-cosY * mf - sinY * mr) * speed * dt + player.knock.z * dt;
@@ -4298,6 +4423,12 @@
     } else {
       ch.classList.remove('ads'); gunGroup.visible = true;
       sniperOverlay.style.display = 'none'; holoOverlay.style.display = 'none';
+    }
+
+    riotShieldVM.visible = hasRiotShield && !wDef.isMelee && gameState === 'PLAYING';
+    if (riotShieldVM.visible) {
+      riotShieldVM.position.x = THREE.MathUtils.lerp(riotShieldVM.position.x, player.ads ? -0.52 : -0.4, dt * 10);
+      riotShieldVM.position.y = THREE.MathUtils.lerp(riotShieldVM.position.y, (player.ads ? -0.3 : -0.2) - Math.abs(Math.sin(player.bobTimer)) * 0.01, dt * 10);
     }
 
     if (m134BarrelGroup && wDef.key === 'M134') {
@@ -4413,7 +4544,7 @@
           e.meleeCd = e.meleeCdMax; e.meleeAnim = 0.4;
           sfx.playPunch(e.eliteKind === 'BRUTE');
           if (target === 'PLAYER') {
-            damagePlayer(e.meleeDmg);
+            damagePlayer(e.meleeDmg, e.pos, true);
             player.knock.addScaledVector(toT, e.eliteKind === 'BRUTE' ? 11 : (e.eliteKind === 'SHIELD' ? 8 : 4));
             if (e.eliteKind === 'BRUTE') haptics.pattern([60, 40, 90]);
             pushRadio(`遭到【${ELITE_TYPES[e.eliteKind].name}】近戰攻擊！-${e.meleeDmg}`, 'warn');
@@ -4433,7 +4564,7 @@
         const darkMult = (I && !I.powerOn) ? 0.6 : 1;
         if (target === 'PLAYER') {
           const hitChance = (player.prone ? 0.25 : 0.42) * (player.stealthTimer > 0 ? 0.5 : 1) * darkMult * (best < 10 ? 1.2 : 1); // 越近越準
-          if (Math.random() < hitChance) damagePlayer(e.damage);
+          if (Math.random() < hitChance) damagePlayer(e.damage, e.pos);
         } else if (Math.random() < 0.35 * darkMult) {
           damageSquad(target, Math.round(e.damage * 0.8));
         }
@@ -4634,7 +4765,7 @@
         else {
           banner.classList.remove('locked'); extractProgress += dt;
           banner.textContent = `撤離直升機已就位！倒數：${Math.max(0, EXTRACT_DURATION - extractProgress).toFixed(1)}s`;
-          if (extractProgress >= EXTRACT_DURATION) endGame(true, `成功突破【${stageCfg.name}】並帶著 $${player.lootValue} 戰利品撤離！`);
+          if (extractProgress >= EXTRACT_DURATION) startReturnCutscene(`成功突破【${stageCfg.name}】並帶著 $${player.lootValue} 戰利品撤離！`);
         }
       } else { banner.style.display = 'none'; extractProgress = 0; }
     }
@@ -4752,6 +4883,7 @@
       else if (item.id === 'LIGHT_ARMOR' && equippedArmorType === 'LIGHT') { isOwned = true; btnText = '已裝備 (+30% 移速)'; }
       else if (item.id === 'HEAVY_ARMOR' && equippedArmorType === 'HEAVY') { isOwned = true; btnText = '已裝備 (+30% 防禦)'; }
       else if (item.type === 'WEAPON' && unlockedWeapons[item.id]) { isOwned = true; btnText = '已解鎖'; }
+      else if (item.id === 'RIOT_SHIELD' && hasRiotShield) { isOwned = true; btnText = '已裝備'; }
       const disabled = isOwned || tacticalFunds < item.price;
       return `<div class="shop-item ${isOwned ? 'owned' : ''}"><div><div class="shop-item-title">${item.name}</div><div class="shop-item-desc">${item.desc}</div></div><button type="button" class="shop-buy-btn ${isOwned ? 'equipped' : ''}" data-buy="${item.id}" ${disabled ? 'disabled' : ''}>${btnText}</button></div>`;
     }).join('');
@@ -4765,6 +4897,7 @@
     if (id === 'BANDAGE') { bandages += 1; pushRadio(`購買戰術繃帶 x1（目前持有 ${bandages} 個，按 [G] 使用）`, 'good'); }
     else if (id === 'LIGHT_ARMOR') { equippedArmorType = 'LIGHT'; player.maxArmor = op.maxArmor + 20; player.armor = player.maxArmor; pushRadio('已裝備【輕型戰術護甲】，移速 +30%！', 'good'); }
     else if (id === 'HEAVY_ARMOR') { equippedArmorType = 'HEAVY'; player.maxArmor = op.maxArmor + 60; player.armor = player.maxArmor; pushRadio('已裝備【重型防爆護甲】，防禦減傷 +30%！', 'good'); }
+    else if (id === 'RIOT_SHIELD') { hasRiotShield = true; buildWeaponViewModel(getActiveWeaponDef()); pushRadio('已裝備【防爆盾牌】！左手持盾，正面中彈 -65%、近戰 -50%。', 'good'); }
     else if (item.type === 'WEAPON') { unlockedWeapons[id] = true; pushRadio(`已解鎖【${item.name}】！`, 'good'); if (gameState === 'PAUSED') switchWeapon(item.slot); }
     else if (id === 'SUPPLY') {
       player.medkits += 2;
@@ -5082,6 +5215,7 @@
     requestAnimationFrame(animate);
     const rawDt = Math.max(0, (now - lastTime) / 1000);
     const dt = Math.min(0.05, rawDt); lastTime = now;
+    if (gameState !== 'PLAYING') riotShieldVM.visible = false; // 過場、結算、選單都不顯示第一人稱盾牌
     if (gameState === 'CUTSCENE') { if (cs) updateCutscene(dt); }
     else if (gameState === 'PLAYING') {
       updatePlayer(dt); if (inInterior) updateInterior(dt); updateEnemies(dt); updateSquad(dt); updateInteractions(dt);
