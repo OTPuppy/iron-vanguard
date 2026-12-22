@@ -1063,6 +1063,41 @@
     { name: '第 5 / 5 關：黑礁監獄核心防線', groundColor: 0x262930, roadColor: 0x14171d, skyColor: 0x0f172a, fogDensity: 0.011, sunColor: 0xfca5a5, sunIntensity: 1.05, targetLoot: 5500, enemyCount: 42, enemyHp: 165, enemyDamage: 19, enemyFireRate: 0.74, bossName: '典獄長「夜梟・終焉裝甲」', bossColor: 0x881337 }
   ];
 
+  // 每關場景主題：建築擺放（四塊建地輪換）、外觀配色、植物種類與數量、地標建築
+  // layout：依序放在建地 A(-24,-24)、B(26,-22)、C(-28,24)、D(26,24)；正門都朝 +z
+  const STAGE_THEMES = [
+    { key: 'INDUSTRIAL', layout: ['POLICE', 'OFFICE', 'FIRE', 'BAR'],
+      bld: {},
+      trees: { BROAD: 0.6, CONIFER: 0.4 }, inner: 28, outer: 56, bushes: 90, rocks: 45, grass: 1300,
+      leaf: 0x2f4d24, grassCol: null, rockCol: 0x5f5b55 },
+    { key: 'VALLEY', layout: ['FIRE', 'POLICE', 'BAR', 'OFFICE'],
+      bld: { ALL: { facade: 'BRICK', base: 0x8a8174, trim: 0x5b4636, frame: 0x3b2a1a, plinth: 0x4a4239, glass: 0x45586a, lit: 0xffd9a0, litRate: 0.45 },
+             OFFICE: { facade: 'CLAD', base: 0x55624f, frame: 0x2f3a2c } },
+      trees: { CONIFER: 0.88, BROAD: 0.12 }, inner: 44, outer: 90, bushes: 120, rocks: 80, grass: 1600,
+      leaf: 0x24452a, grassCol: 0x6f9a45, rockCol: 0x6b6e72 },
+    { key: 'DESERT', layout: ['BAR', 'FIRE', 'OFFICE', 'POLICE'],
+      bld: { ALL: { facade: 'STUCCO', base: 0xc9a97a, trim: 0xe8d6b0, frame: 0x6b4a2b, glass: 0x3a3026, plinth: 0x8a6b45, lit: 0xffc46b, litRate: 0.35, winW: 1.0, winH: 1.4 } },
+      trees: { PALM: 1 }, inner: 16, outer: 28, bushes: 26, rocks: 60, grass: 500,
+      leaf: 0x55712c, grassCol: 0xa8955f, rockCol: 0xa8865a },
+    { key: 'SPACEPORT', layout: ['OFFICE', 'BAR', 'POLICE', 'FIRE'],
+      bld: { ALL: { facade: 'CLAD', base: 0xd8dde4, trim: 0x2563eb, frame: 0x1e293b, glass: 0x2b4a63, plinth: 0x334155, lit: 0xbae6fd, litRate: 0.5 } },
+      trees: { BROAD: 1 }, inner: 8, outer: 20, bushes: 30, rocks: 55, grass: 600,
+      leaf: 0x3a4f2c, grassCol: 0x7c7f62, rockCol: 0x6b6460 },
+    { key: 'PRISON', layout: ['BAR', 'POLICE', 'OFFICE', 'FIRE'],
+      bld: { ALL: { facade: 'PANEL', base: 0x5b5f66, trim: 0x26292e, frame: 0x111317, glass: 0x2b3440, plinth: 0x1c1e22, lit: 0xfca5a5, litRate: 0.12, winW: 0.9, winH: 1.0, spacing: 2.4 } },
+      trees: { DEAD: 1 }, inner: 20, outer: 44, bushes: 50, rocks: 40, grass: 900,
+      leaf: 0x2b3a24, grassCol: 0x3f4a35, rockCol: 0x45464b }
+  ];
+  const stageTheme = () => STAGE_THEMES[currentStageIdx] || STAGE_THEMES[0];
+  const BUILDING_LOTS = [{ x: -24, z: -24 }, { x: 26, z: -22 }, { x: -28, z: 24 }, { x: 26, z: 24 }];
+  const BUILDING_DEFS = {
+    POLICE: { type: 'POLICE', label: '警察局 POLICE', w: 16, d: 14, h: 12.6, floors: 3, signBg: '#1e3a8a', signFg: '#e0f2fe', signBorder: '#38bdf8' },
+    OFFICE: { type: 'OFFICE', label: '企業辦公室 OFFICE', w: 18, d: 14, h: 12.6, floors: 3, signBg: '#0f172a', signFg: '#fde68a', signBorder: '#fbbf24' },
+    FIRE: { type: 'FIRE', label: '消防局 FIRE DEPT', w: 16, d: 12, h: 8.4, floors: 2, signBg: '#7f1d1d', signFg: '#fef2f2', signBorder: '#f87171' },
+    BAR: { type: 'BAR', label: '街角酒吧 BAR', w: 14, d: 12, h: 8.4, floors: 2, signBg: '#451a03', signFg: '#fde047', signBorder: '#f59e0b' }
+  };
+
+
   let currentStageIdx = 0;
 
   const WEAPON_DEFS = [
@@ -2075,6 +2110,12 @@
         const off = row % 2 ? bw / 2 : 0;
         for (let col = -1; col < 256 / bw + 1; col++) { x.fillStyle = rgb((Math.random() - 0.5) * 36); x.fillRect(col * bw + off + 1.5, row * bh + 1.5, bw - 3, bh - 3); }
       }
+    } else if (kind === 'STUCCO') { // 沙漠灰泥牆：斑駁色塊、細裂紋、底部污漬
+      x.fillStyle = rgb(0); x.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 140; i++) { x.fillStyle = rgb((Math.random() - 0.5) * 30); x.globalAlpha = 0.35; x.beginPath(); x.arc(Math.random() * 256, Math.random() * 256, 6 + Math.random() * 22, 0, Math.PI * 2); x.fill(); }
+      x.globalAlpha = 1; x.strokeStyle = rgb(-55); x.lineWidth = 1;
+      for (let i = 0; i < 7; i++) { let cx = Math.random() * 256, cy = Math.random() * 256; x.beginPath(); x.moveTo(cx, cy); for (let k = 0; k < 6; k++) { cx += (Math.random() - 0.5) * 22; cy += Math.random() * 16; x.lineTo(cx, cy); } x.stroke(); }
+      const gr = x.createLinearGradient(0, 196, 0, 256); gr.addColorStop(0, 'rgba(60,40,20,0)'); gr.addColorStop(1, 'rgba(60,40,20,0.35)'); x.fillStyle = gr; x.fillRect(0, 196, 256, 60);
     } else if (kind === 'CLAD') {
       x.fillStyle = rgb(0); x.fillRect(0, 0, 256, 256);
       for (let i = 0; i < 16; i++) { x.fillStyle = rgb(i % 2 ? 10 : -6); x.fillRect(i * 16, 0, 15, 256); x.fillStyle = rgb(-30); x.fillRect(i * 16 + 15, 0, 1, 256); }
@@ -2109,7 +2150,8 @@
   };
 
   function createEnterableBuilding(cfg) {
-    const st = BLD_STYLE[cfg.type] || BLD_STYLE.POLICE;
+    const thB = stageTheme().bld || {};
+    const st = Object.assign({}, BLD_STYLE[cfg.type] || BLD_STYLE.POLICE, thB.ALL || {}, thB[cfg.type] || {}); // 本關主題外觀
     const bGroup = new THREE.Group();
     const { x, z, w, d, h } = cfg;
     const zf = z + d / 2;
@@ -2540,11 +2582,188 @@
   }
 
   // ---- 地形（顏色斑塊、遊戲區外緩坡）、道路標線、路緣、路燈、植被 ----
+  // ---------- 每關地標：工業區儲槽／貨櫃、山谷雷達站／木屋、沙漠集市／圓頂塔、發射場火箭／燃料球、監獄崗哨／圍牆 ----------
+  // 四個地標區都避開道路、建地、基地、裝甲車路線、撤離點、物資點與掩體
+  const LM_SITES = { NE: [57, 58], SW: [-62, -62], S: [20, -72], W: [-64, -18] };
+  const TORUS_BARB = new THREE.TorusGeometry(0.28, 0.035, 4, 10);
+  function buildLandmarks(key) {
+    const zones = [];
+    const matCache = {};
+    const mat = (hex, o = {}) => { const k = hex + JSON.stringify(o); return matCache[k] || (matCache[k] = new THREE.MeshStandardMaterial(Object.assign({ color: hex, roughness: 0.7, metalness: 0.2 }, o))); };
+    const texMat = (kind, hex, rep = 1) => { const t = facadeTexture(kind, hex).clone(); t.needsUpdate = true; t.repeat.set(rep, rep); return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 }); };
+    const place = (geo, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = true; o.receiveShadow = true; exteriorGroup.add(o); return o; };
+    // 實心方塊（擋人、擋子彈）
+    const sbox = (x, y, z, w, h, d, m, ry = 0) => {
+      const o = place(new THREE.BoxGeometry(w, h, d), m, x, y, z, 0, ry, 0);
+      const c = Math.abs(Math.cos(ry)), s2 = Math.abs(Math.sin(ry)), hw = (c * w + s2 * d) / 2, hd = (s2 * w + c * d) / 2;
+      wallMeshes.push(o); worldColliders.push({ minX: x - hw, maxX: x + hw, minY: y - h / 2, maxY: y + h / 2, minZ: z - hd, maxZ: z + hd });
+      return o;
+    };
+    const scyl = (x, y, z, rad, h, m, seg = 20) => {
+      const o = place(new THREE.CylinderGeometry(rad, rad, h, seg), m, x, y, z);
+      wallMeshes.push(o); worldColliders.push({ minX: x - rad * 0.88, maxX: x + rad * 0.88, minY: y - h / 2, maxY: y + h / 2, minZ: z - rad * 0.88, maxZ: z + rad * 0.88 });
+      return o;
+    };
+    const dbox = (x, y, z, w, h, d, m, rx = 0, ry = 0, rz = 0) => place(new THREE.BoxGeometry(w, h, d), m, x, y, z, rx, ry, rz); // 裝飾（不擋人）
+    const dcyl = (x, y, z, r1, r2, h, m, seg = 16, rx = 0, rz = 0) => place(new THREE.CylinderGeometry(r1, r2, h, seg), m, x, y, z, rx, 0, rz);
+    const glow = (hex) => new THREE.MeshBasicMaterial({ color: hex });
+    const zone = (x, z, r) => zones.push({ x, z, r });
+    // 鋼架塔：四支腳＋每隔一段的橫撐
+    const lattice = (cx, cz, half, h, m, step = 3) => {
+      [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([sx, sz]) => sbox(cx + sx * half, h / 2, cz + sz * half, 0.36, h, 0.36, m));
+      for (let y = step; y < h; y += step) {
+        dbox(cx, y, cz - half, half * 2, 0.14, 0.14, m); dbox(cx, y, cz + half, half * 2, 0.14, 0.14, m);
+        dbox(cx - half, y, cz, 0.14, 0.14, half * 2, m); dbox(cx + half, y, cz, 0.14, 0.14, half * 2, m);
+        dbox(cx, y - step / 2, cz - half, Math.hypot(half * 2, step), 0.1, 0.1, m, 0, 0, Math.atan2(step, half * 2) * (y / step % 2 ? 1 : -1));
+      }
+    };
+    const guardTower = (cx, cz, ry) => {
+      const conc = mat(0x6b6f76, { roughness: 0.9 }), dark = mat(0x1f2328), roof = mat(0x2b2f35);
+      [[-1.5, -1.5], [-1.5, 1.5], [1.5, -1.5], [1.5, 1.5]].forEach(([sx, sz]) => sbox(cx + sx, 4, cz + sz, 0.36, 8, 0.36, dark));
+      sbox(cx, 9.3, cz, 3.8, 2.6, 3.8, conc);
+      dbox(cx, 9.6, cz, 3.86, 0.8, 3.86, mat(0x0f172a, { roughness: 0.2, metalness: 0.5 }));
+      dbox(cx, 10.8, cz, 4.6, 0.3, 4.6, roof);
+      for (let y = 1; y < 8; y += 0.6) dbox(cx + 1.5, y, cz + 1.95, 0.6, 0.06, 0.06, dark);
+      const beam = place(new THREE.ConeGeometry(3.2, 16, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false }), cx + Math.sin(ry) * 6, 5.5, cz + Math.cos(ry) * 6, 0, ry, 0);
+      beam.rotation.set(-Math.PI / 2 + 0.6, ry, 0, 'YXZ'); beam.castShadow = false; beam.receiveShadow = false;
+      dcyl(cx + Math.sin(ry) * 1.9, 10.2, cz + Math.cos(ry) * 1.9, 0.3, 0.3, 0.5, glow(0xfff7d6), 12, Math.PI / 2);
+    };
+
+    if (key === 'INDUSTRIAL') {
+      // 東北：三座儲油槽
+      const [ax, az] = LM_SITES.NE, tankM = mat(0xc7ccd1, { roughness: 0.5, metalness: 0.5 }), rust = mat(0x9a3412, { roughness: 0.8 }), dk = mat(0x2a2d33);
+      [[-6, 4], [6, 4], [0, -6]].forEach(([dx, dz]) => {
+        const x = ax + dx, z = az + dz;
+        scyl(x, 4.6, z, 4.0, 9.2, tankM, 28);
+        dcyl(x, 9.3, z, 4.1, 3.6, 0.5, dk, 28); dcyl(x, 2.6, z, 4.06, 4.06, 0.5, rust, 28);
+        dbox(x, 4.8, z + 4.05, 0.5, 9.4, 0.12, dk);
+      });
+      zone(ax, az, 13);
+      // 西南：貨櫃堆
+      const [cx, cz] = LM_SITES.SW, cols = [0x9a3412, 0x1d4ed8, 0x15803d, 0xa16207, 0x6b7280, 0x7f1d1d];
+      let k = 0;
+      [[-6.6, -3.2], [0, -3.2], [6.6, -3.2], [-6.6, 3.2], [3.3, 3.2]].forEach(([dx, dz]) => {
+        sbox(cx + dx, 1.3, cz + dz, 6.1, 2.6, 2.45, texMat('CLAD', cols[k++ % cols.length], 1.5));
+        if (k % 2) sbox(cx + dx, 3.9, cz + dz, 6.1, 2.6, 2.45, texMat('CLAD', cols[(k + 2) % cols.length], 1.5));
+      });
+      zone(cx, cz, 12);
+      // 西：高煙囪與泵房
+      const [sx, sz] = LM_SITES.W;
+      scyl(sx, 14, sz, 1.8, 28, texMat('BRICK', 0x7c3f2c, 3), 18);
+      dcyl(sx, 24, sz, 1.86, 1.86, 1, mat(0xdc2626), 18); dcyl(sx, 26, sz, 1.86, 1.86, 1, mat(0xf8fafc), 18);
+      sbox(sx + 6, 2, sz, 6, 4, 5, texMat('PANEL', 0x8a8f96, 1));
+      zone(sx + 2, sz, 9);
+      // 南：管線架
+      const [px, pz] = LM_SITES.S;
+      for (let x = px - 10; x <= px + 10; x += 5) { sbox(x, 2.4, pz, 0.4, 4.8, 0.4, dk); dbox(x, 4.9, pz, 0.3, 0.3, 2.6, dk); }
+      dcyl(px, 5.4, pz - 0.7, 0.45, 0.45, 22, tankM, 12, 0, Math.PI / 2); dcyl(px, 5.4, pz + 0.7, 0.35, 0.35, 22, mat(0xca8a04), 12, 0, Math.PI / 2);
+      zone(px, pz, 12);
+    } else if (key === 'VALLEY') {
+      // 東北：雷達站（鋼架塔＋碟形天線）
+      const [ax, az] = LM_SITES.NE, steel = mat(0x9ca3af, { metalness: 0.7, roughness: 0.4 }), white = mat(0xf1f5f9, { roughness: 0.4, side: THREE.DoubleSide });
+      lattice(ax, az, 2.2, 18, steel);
+      dbox(ax, 18.15, az, 5.4, 0.3, 5.4, steel);
+      place(new THREE.CylinderGeometry(4.2, 0.5, 1.6, 28, 1, true), white, ax, 21, az, -0.9, 0.6, 0);
+      dcyl(ax, 20.5, az, 0.12, 0.12, 2.6, steel, 8, -0.9);
+      sbox(ax + 6, 1.5, az - 2, 4.6, 3, 3.6, new THREE.MeshStandardMaterial({ map: pbrWood.map, color: 0x9a6b3f, roughness: 0.8 }));
+      zone(ax + 2, az, 9);
+      // 西南、南：無線電天線桅杆（紅白相間、頂端紅色警示燈）
+      [LM_SITES.SW, LM_SITES.S].forEach(([mx, mz]) => {
+        scyl(mx, 12, mz, 0.35, 24, mat(0xf8fafc), 10);
+        for (let y = 2; y < 24; y += 4) dcyl(mx, y, mz, 0.37, 0.37, 2, mat(0xdc2626), 10);
+        dcyl(mx, 24.4, mz, 0.3, 0.3, 0.5, glow(0xff3b3b), 10);
+        sbox(mx + 3.5, 1.3, mz, 3, 2.6, 3, texMat('PANEL', 0x9ca3af, 1));
+        zone(mx + 1.5, mz, 6);
+      });
+      // 西：山中木屋（雙斜屋頂、煙囪）
+      const [wx, wz] = LM_SITES.W, logM = new THREE.MeshStandardMaterial({ map: pbrWood.map, color: 0x8a5a33, roughness: 0.85 }), roofM = mat(0x3f4a3a, { roughness: 0.9 });
+      sbox(wx, 1.7, wz, 8, 3.4, 6, logM);
+      dbox(wx, 4.25, wz - 1.6, 8.8, 0.25, 3.9, roofM, 0.5); dbox(wx, 4.25, wz + 1.6, 8.8, 0.25, 3.9, roofM, -0.5);
+      sbox(wx + 2.6, 4.6, wz, 0.8, 3, 0.8, texMat('BRICK', 0x6b5b4b, 1));
+      dbox(wx, 1.2, wz + 3.02, 1.1, 2.2, 0.08, mat(0x3b2a1a));
+      zone(wx, wz, 7);
+    } else if (key === 'DESERT') {
+      // 東北：圓頂塔
+      const [ax, az] = LM_SITES.NE, stucco = texMat('STUCCO', 0xd8b98a, 2), teal = mat(0x0f766e, { roughness: 0.35, metalness: 0.3 }), gold = mat(0xd4a017, { metalness: 0.9, roughness: 0.25 });
+      scyl(ax, 7, az, 3, 14, stucco, 24);
+      dcyl(ax, 11.2, az, 3.6, 3.6, 0.4, mat(0xe8d6b0), 24);
+      dcyl(ax, 16, az, 2.2, 2.4, 4, stucco, 24);
+      place(new THREE.SphereGeometry(2.3, 22, 12, 0, Math.PI * 2, 0, Math.PI / 2), teal, ax, 18, az);
+      place(new THREE.ConeGeometry(0.22, 1.4, 8), gold, ax, 21, az);
+      [[-6, 0, 0.8, 7], [6, 0, 0.8, 7], [0, 6, 7, 0.8]].forEach(([dx, dz, w, d]) => sbox(ax + dx, 0.9, az + dz, w, 1.8, d, stucco));
+      zone(ax, az, 9);
+      // 西、西南：集市攤位（彩色布篷、木櫃台、陶罐）
+      const awn = [0xb91c1c, 0x1d4ed8, 0xca8a04, 0x15803d, 0x7e22ce, 0xc2410c], woodM = new THREE.MeshStandardMaterial({ map: pbrWood.map, color: 0x8a5a33, roughness: 0.8 }), pole = mat(0x5b4636), pot = mat(0xa0522d, { roughness: 0.9 });
+      [LM_SITES.W, LM_SITES.SW].forEach(([mx, mz], si) => {
+        for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) {
+          const x = mx + (i - 1) * 6, z = mz + (j ? 3.5 : -3.5);
+          [[-2, -1.6], [2, -1.6], [-2, 1.6], [2, 1.6]].forEach(([dx, dz]) => dbox(x + dx, 1.5, z + dz, 0.12, 3, 0.12, pole));
+          dbox(x, 3.08, z, 4.6, 0.1, 3.8, mat(awn[(i + j * 3 + si) % awn.length], { roughness: 0.95, side: THREE.DoubleSide }), j ? -0.12 : 0.12);
+          sbox(x, 0.5, z + (j ? -1.2 : 1.2), 4, 1, 1, woodM);
+          for (let k = 0; k < 3; k++) dcyl(x - 1.2 + k * 1.2, 1.25, z + (j ? -1.2 : 1.2), 0.22, 0.16, 0.5, pot, 10);
+        }
+        zone(mx, mz, 12);
+      });
+      // 南：土牆遺跡
+      const [rx, rz] = LM_SITES.S;
+      [[-8, 0, 5, 3.6], [-2, -3, 0.9, 2.2], [3, 0, 6, 1.6], [8, 3, 0.9, 3.2], [0, 4, 4, 2.6]].forEach(([dx, dz, len, h], i) =>
+        sbox(rx + dx, h / 2, rz + dz, i % 2 ? 0.9 : len, h, i % 2 ? len + 3 : 0.9, stucco));
+      zone(rx, rz, 11);
+    } else if (key === 'SPACEPORT') {
+      // 東北：發射台＋火箭＋鋼架勤務塔
+      const [ax, az] = LM_SITES.NE, white = mat(0xf1f5f9, { roughness: 0.35, metalness: 0.3 }), blk = mat(0x111827), orange = mat(0xea580c, { metalness: 0.6, roughness: 0.4 });
+      const pad = place(new THREE.PlaneGeometry(18, 18), mat(0x9ca3af, { roughness: 0.95 }), ax, 0.035, az, -Math.PI / 2); pad.castShadow = false;
+      const rx = ax + 3, rz = az + 2;
+      scyl(rx, 12.4, rz, 1.9, 24, white, 24);
+      dcyl(rx, 16, rz, 1.93, 1.93, 1.2, blk, 24); dcyl(rx, 6, rz, 1.93, 1.93, 0.6, blk, 24);
+      place(new THREE.ConeGeometry(1.9, 5, 24), white, rx, 26.9, rz);
+      [[2.9, 0], [-2.9, 0]].forEach(([dx, dz]) => { scyl(rx + dx, 7, rz + dz, 0.85, 14, white, 16); place(new THREE.ConeGeometry(0.85, 2, 16), white, rx + dx, 15, rz + dz); });
+      [0, Math.PI / 2, Math.PI, Math.PI * 1.5].forEach(a => dbox(rx + Math.sin(a) * 2.2, 1.6, rz + Math.cos(a) * 2.2, 0.15, 3, 2.2, blk, 0, a, 0));
+      lattice(ax - 4, az + 2, 1.8, 32, orange, 4);
+      dbox(ax - 1, 22, az + 2, 4.2, 0.5, 0.8, orange);
+      zone(ax, az + 1, 12);
+      // 西南：兩座球形燃料槽
+      const [fx, fz] = LM_SITES.SW;
+      [[-5, 0], [5, 0]].forEach(([dx, dz]) => {
+        const x = fx + dx, z = fz + dz;
+        const sp = place(new THREE.SphereGeometry(4, 24, 16), white, x, 6.5, z); wallMeshes.push(sp);
+        worldColliders.push({ minX: x - 3.2, maxX: x + 3.2, minY: 0, maxY: 10.5, minZ: z - 3.2, maxZ: z + 3.2 });
+        for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; dcyl(x + Math.cos(a) * 3.3, 2.6, z + Math.sin(a) * 3.3, 0.22, 0.22, 5.2, blk, 8); }
+      });
+      zone(fx, fz, 11);
+      // 南：大型碟形天線
+      const [dx0, dz0] = LM_SITES.S;
+      scyl(dx0, 2.5, dz0, 1.2, 5, mat(0xcbd5e1), 16);
+      place(new THREE.CylinderGeometry(5.5, 0.6, 2, 32, 1, true), mat(0xf8fafc, { roughness: 0.4, side: THREE.DoubleSide }), dx0, 7.2, dz0, -0.7, 0.4, 0);
+      zone(dx0, dz0, 8);
+      // 西：指揮掩體
+      const [bx, bz] = LM_SITES.W;
+      sbox(bx, 1.75, bz, 10, 3.5, 7, texMat('PANEL', 0x9aa3ad, 2));
+      dbox(bx, 2.4, bz + 3.52, 8, 0.6, 0.05, glow(0x67e8f9));
+      dcyl(bx + 3.5, 5.5, bz - 2, 0.08, 0.08, 4, blk, 6);
+      zone(bx, bz, 8);
+    } else if (key === 'PRISON') {
+      guardTower(LM_SITES.NE[0], LM_SITES.NE[1], Math.PI * 1.25); zone(LM_SITES.NE[0], LM_SITES.NE[1], 5);
+      guardTower(LM_SITES.SW[0], LM_SITES.SW[1], Math.PI * 0.25); zone(LM_SITES.SW[0], LM_SITES.SW[1], 5);
+      guardTower(LM_SITES.S[0], LM_SITES.S[1], Math.PI); zone(LM_SITES.S[0], LM_SITES.S[1], 5);
+      // 西：高牆＋刺絲網、探照燈桿
+      const [wx, wz] = LM_SITES.W, wallM = texMat('PANEL', 0x5b5f66, 2), dk = mat(0x1f2328);
+      [[-9, 7], [6, 9]].forEach(([dz, len]) => {
+        const z = wz + dz;
+        sbox(wx, 2.25, z, 0.8, 4.5, len, wallM);
+        for (let t = -len / 2 + 0.3; t < len / 2; t += 0.6) batchAdd('barb', TORUS_BARB, ENV.pole, wx, 4.8, z + t, 1, 1, 1, Math.PI / 2, 0x9ca3af, false);
+      });
+      [-14, 4].forEach(dz => { sbox(wx + 3, 4, wz + dz, 0.3, 8, 0.3, dk); dbox(wx + 2.4, 8, wz + dz, 1.2, 0.5, 0.8, dk); dbox(wx + 2.4, 7.72, wz + dz, 1, 0.05, 0.6, glow(0xfff7d6)); });
+      zone(wx, wz, 10);
+    }
+    return zones;
+  }
+
   function buildEnvironment(stageCfg) {
     const r = seededRandom(1000 + currentStageIdx * 77);
     const gCol = new THREE.Color(stageCfg.groundColor);
     const dirt = gCol.clone().lerp(new THREE.Color(0x6b5640), 0.55), dark = gCol.clone().multiplyScalar(0.72), light = gCol.clone().lerp(new THREE.Color(0xc9c08a), 0.18);
-    const desert = currentStageIdx === 2;
+    const TH = stageTheme();
 
     // 地面：細分平面 + 頂點色（打破重複貼圖），遊戲區外緩緩升高
     const SIZE = 260, SEG = 90;
@@ -2634,14 +2853,42 @@
       if (Math.hypot(x - PLAYER_DISMOUNT.x, z - PLAYER_DISMOUNT.z) < 10 + m) return true;
       for (const [lx, lz] of LOOT_SPOTS) if (Math.hypot(x - lx, z - lz) < 3 + m) return true;
       for (const [sx, sz] of SANDBAG_SPOTS) if (Math.hypot(x - sx, z - sz) < 4 + m) return true;
+      for (const q of lmZones) if (Math.hypot(x - q.x, z - q.z) < q.r + m) return true;
       return false;
     };
-    const leafBase = (desert ? new THREE.Color(0x5e5d2e) : (currentStageIdx >= 3 ? new THREE.Color(0x26402b) : new THREE.Color(0x2f4d24))).multiplyScalar(0.8);
+    // 本關地標建築（先蓋，植物會避開）
+    const lmZones = buildLandmarks(TH.key);
+    const leafBase = new THREE.Color(TH.leaf).multiplyScalar(0.8);
+    const pickTreeKind = () => { let v = r(); for (const [k, w] of Object.entries(TH.trees)) { if ((v -= w) <= 0) return k; } return 'BROAD'; };
     const tree = (x, z, scale, collide) => {
-      const conifer = !desert && r() < 0.4;
-      const trunkH = (conifer ? 1.6 : 2.4) * scale, gy = terrainHeight(x, z) - 0.1;
-      batchAdd('trunk', UNIT_CYL, ENV.bark, x, gy + trunkH / 2, z, 0.28 * scale, trunkH, 0.28 * scale, 0, 0x4a3524);
+      const kind = pickTreeKind(), gy = terrainHeight(x, z) - 0.1;
       const lc = () => leafBase.clone().multiplyScalar(0.8 + r() * 0.4).offsetHSL((r() - 0.5) * 0.03, 0, 0).getHex();
+      const conifer = kind === 'CONIFER';
+      const trunkH = (conifer ? 1.6 : 2.4) * scale;
+      if (kind === 'PALM') { // 棕櫚樹：微彎分節樹幹 + 放射狀葉片
+        const segs = 5, segH = 1.15 * scale, lean = (r() - 0.5) * 0.5, leanA = r() * Math.PI * 2;
+        let tx = x, tz = z;
+        for (let k = 0; k < segs; k++) {
+          batchAdd('palmTrunk', UNIT_CYL, ENV.bark, tx, gy + segH * (k + 0.5), tz, (0.34 - k * 0.025) * scale, segH * 1.02, (0.34 - k * 0.025) * scale, 0, k % 2 ? 0x8b6b45 : 0x7a5c3a);
+          tx += Math.cos(leanA) * lean * k * 0.25; tz += Math.sin(leanA) * lean * k * 0.25;
+        }
+        const top = gy + segH * segs;
+        batchAdd('canopy', ENV.canopyGeo, ENV.leaf, tx, top + 0.1, tz, 0.9 * scale, 0.5 * scale, 0.9 * scale, 0, lc());
+        for (let k = 0; k < 8; k++) {
+          const a = k / 8 * Math.PI * 2 + r() * 0.3, L = (2.6 + r() * 0.8) * scale;
+          batchAdd('palmFrond', UNIT_BOX, ENV.leaf, tx + Math.cos(a) * L / 2, top - 0.15 - (k % 2) * 0.35, tz - Math.sin(a) * L / 2, L, 0.06, 0.55 * scale, a, lc());
+        }
+        for (let k = 0; k < 3; k++) batchAdd('rock', ENV.rockGeo, ENV.rock, tx + (r() - 0.5) * 0.5, top - 0.35, tz + (r() - 0.5) * 0.5, 0.2, 0.2, 0.2, 0, 0x5b4524);
+      } else if (kind === 'DEAD') { // 枯樹：灰黑樹幹、無葉橫枝
+        const h = (3.6 + r() * 1.6) * scale;
+        batchAdd('trunk', UNIT_CYL, ENV.bark, x, gy + h / 2, z, 0.3 * scale, h, 0.3 * scale, 0, 0x3f3a36);
+        for (let k = 0; k < 5; k++) {
+          const a = r() * Math.PI * 2, L = (1.0 + r() * 1.2) * scale, by = gy + h * (0.45 + k * 0.11);
+          batchAdd('deadBranch', UNIT_BOX, ENV.bark, x + Math.cos(a) * L / 2, by, z - Math.sin(a) * L / 2, L, 0.1 * scale, 0.1 * scale, a, 0x37322e);
+          batchAdd('deadBranch', UNIT_CYL, ENV.bark, x + Math.cos(a) * L, by + 0.35 * scale, z - Math.sin(a) * L, 0.07 * scale, 0.7 * scale, 0.07 * scale, 0, 0x37322e);
+        }
+      } else {
+      batchAdd('trunk', UNIT_CYL, ENV.bark, x, gy + trunkH / 2, z, 0.28 * scale, trunkH, 0.28 * scale, 0, 0x4a3524);
       if (conifer) {
         for (let k = 0; k < 3; k++) batchAdd('conifer', ENV.coneGeo, ENV.leaf, x, gy + trunkH + (0.9 + k * 1.15) * scale, z, (2.0 - k * 0.5) * scale, 2.2 * scale, (2.0 - k * 0.5) * scale, r() * 6, lc());
       } else {
@@ -2650,6 +2897,7 @@
           batchAdd('canopy', ENV.canopyGeo, ENV.leaf, x + (r() - 0.5) * 1.6 * scale, gy + trunkH + (0.6 + r() * 1.2) * scale, z + (r() - 0.5) * 1.6 * scale, s, s * 0.85, s, r() * 6, lc());
         }
       }
+      }
       if (collide) {
         worldColliders.push({ minX: x - 0.4, maxX: x + 0.4, minY: 0, maxY: 6, minZ: z - 0.4, maxZ: z + 0.4 });
         const block = new THREE.Mesh(TRUNK_BLOCK_GEO, ENV.bark); block.position.set(x, 2.5, z); block.visible = false; // 隱形：只用來擋子彈
@@ -2657,19 +2905,19 @@
       }
     };
     let placed = 0, tries = 0;
-    while (placed < (desert ? 12 : 28) && tries++ < 800) {
+    while (placed < TH.inner && tries++ < 900) {
       const x = (r() - 0.5) * 156, z = (r() - 0.5) * 156;
       if (blocked(x, z, 1)) continue;
       tree(x, z, 0.9 + r() * 0.5, true); placed++;
     }
     // 外圍背景樹林：只放在玩家走不到的範圍（|x| 或 |z| 大於 86，玩家最遠只到 82.5）
-    for (let i = 0, n = 0; n < (desert ? 24 : 56) && i < 3000; i++) {
+    for (let i = 0, n = 0; n < TH.outer && i < 4000; i++) {
       const x = (r() - 0.5) * 220, z = (r() - 0.5) * 220, e = Math.max(Math.abs(x), Math.abs(z));
       if (e < 86 || e > 110) continue;
       tree(x, z, 1.0 + r() * 0.6, false); n++;
     }
     // 灌木、草叢、石頭
-    for (let i = 0, n = 0; n < (desert ? 30 : 90) && i < 900; i++) {
+    for (let i = 0, n = 0; n < TH.bushes && i < 1200; i++) {
       const x = (r() - 0.5) * 190, z = (r() - 0.5) * 190;
       if (blocked(x, z, 0)) continue;
       const s = 0.5 + r() * 0.7;
@@ -2677,21 +2925,22 @@
       if (Math.max(Math.abs(x), Math.abs(z)) < 84) solidPost(x, z, s * 0.55, 1.5);
       n++;
     }
-    const grassCol = desert ? new THREE.Color(0xa8955f) : gCol.clone().lerp(new THREE.Color(0x86a64c), 0.45);
-    for (let i = 0, n = 0; n < 1300 && i < 6000; i++) {
+    const grassCol = TH.grassCol ? new THREE.Color(TH.grassCol) : gCol.clone().lerp(new THREE.Color(0x86a64c), 0.45);
+    for (let i = 0, n = 0; n < TH.grass && i < 6000; i++) {
       const x = (r() - 0.5) * 200, z = (r() - 0.5) * 200;
       if (Math.abs(x) < 5.6 || Math.abs(z) < 5.6) continue;
       if (buildings.some(b => Math.abs(x - b.x) < b.w / 2 + 0.6 && Math.abs(z - b.z) < b.d / 2 + 0.6)) continue;
       if (x < -54 && z > 54 && x > -84 && z < 84) continue;
+      if (lmZones.some(q => Math.hypot(x - q.x, z - q.z) < q.r * 0.8)) continue;
       const s = 0.5 + r() * 0.6;
       batchAdd('grass', ENV.tuft, ENV.grass, x, terrainHeight(x, z), z, s, s, s, r() * 6, grassCol.clone().multiplyScalar(0.8 + r() * 0.35).getHex(), false);
       n++;
     }
-    for (let i = 0, n = 0; n < 45 && i < 500; i++) {
+    for (let i = 0, n = 0; n < TH.rocks && i < 900; i++) {
       const x = (r() - 0.5) * 200, z = (r() - 0.5) * 200;
       if (blocked(x, z, 0)) continue;
       const s = 0.25 + r() * 0.7;
-      batchAdd('rock', ENV.rockGeo, ENV.rock, x, terrainHeight(x, z) + s * 0.25, z, s * 1.2, s * 0.7, s, r() * 6, new THREE.Color(0x5f5b55).multiplyScalar(0.8 + r() * 0.35).getHex());
+      batchAdd('rock', ENV.rockGeo, ENV.rock, x, terrainHeight(x, z) + s * 0.25, z, s * 1.2, s * 0.7, s, r() * 6, new THREE.Color(TH.rockCol).multiplyScalar(0.8 + r() * 0.35).getHex());
       if (s > 0.45 && Math.max(Math.abs(x), Math.abs(z)) < 84) solidPost(x, z, s * 0.9, 1);
       n++;
     }
@@ -2805,10 +3054,8 @@
 
     buildBase();
 
-    createEnterableBuilding({ type: 'POLICE', label: '警察局 POLICE', x: -24, z: -24, w: 16, d: 14, h: 12.6, floors: 3, signBg: '#1e3a8a', signFg: '#e0f2fe', signBorder: '#38bdf8' });
-    createEnterableBuilding({ type: 'OFFICE', label: '企業辦公室 OFFICE', x: 26, z: -22, w: 18, d: 14, h: 12.6, floors: 3, signBg: '#0f172a', signFg: '#fde68a', signBorder: '#fbbf24' });
-    createEnterableBuilding({ type: 'FIRE', label: '消防局 FIRE DEPT', x: -28, z: 24, w: 16, d: 12, h: 8.4, floors: 2, signBg: '#7f1d1d', signFg: '#fef2f2', signBorder: '#f87171' });
-    createEnterableBuilding({ type: 'BAR', label: '街角酒吧 BAR', x: 26, z: 24, w: 14, d: 12, h: 8.4, floors: 2, signBg: '#451a03', signFg: '#fde047', signBorder: '#f59e0b' });
+    // 四棟可進入建築依本關主題輪換建地（每關地圖配置不同）
+    stageTheme().layout.forEach((type, i) => createEnterableBuilding(Object.assign({}, BUILDING_DEFS[type], BUILDING_LOTS[i])));
 
     SANDBAG_SPOTS.forEach(([bx, bz]) => sandbagWall(bx, bz, 4.6, 1.3, 1.5));
     buildEnvironment(stageCfg);
@@ -3433,8 +3680,20 @@
       const vd = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.8, 0.3), steelMat); vd.position.set(1.2, 1.4, 0);
       const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.05, 8, 20), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.9, roughness: 0.2 })); wheel.position.set(1.2, 1.4, 0.18);
       vault.add(vd, wheel); g.add(vault);
+      // 第一關限定：金庫裡的物資箱（金庫門打開後才出現），打開固定獲得 $3000
+      const vaultCrate = currentStageIdx === 0 ? createSupplyCrateMesh(0x7c5a12, 'VAULT', '#fde047') : null;
+      if (vaultCrate) { vaultCrate.position.set(-8.2, y2, -8.9); vaultCrate.rotation.y = 0.2; vaultCrate.visible = false; g.add(vaultCrate); }
       addInter({ x: -8.5, y: y2, z: -8.3, r: 1.7, hold: 3.0, once: true, icon: 'lock', label: () => '刷磁卡開啟總裁金庫', can: () => keyring.VAULT ? true : '金庫上鎖：需要【總裁金庫磁卡】（警察局 2F 證物室）', done: () => {
         vault.rotation.y = -1.3; sfx.playDoor(); gainLoot(1500, '總裁金庫'); player.medkits += 2;
+        if (!vaultCrate) return;
+        vaultCrate.visible = true;
+        pushRadio('💰 金庫裡有一個物資箱！靠近按住 F 打開', 'good');
+        addInter({ x: -8.2, y: y2, z: -8.9, r: 1.9, hold: 2.0, once: true, icon: 'loot', label: () => '打開金庫物資箱 (+$3000)', done: () => {
+          if (vaultCrate.userData.bodyMat) vaultCrate.userData.bodyMat.color.setHex(0x1f2937);
+          if (vaultCrate.userData.ledMesh) vaultCrate.userData.ledMesh.visible = false;
+          player.lootValue += 3000; tacticalFunds += 3000; sfx.playLoot(); haptics.pulse(40, true);
+          pushRadio('💰 打開金庫物資箱，獲得 $3000！', 'good');
+        } });
       } });
       addEnemy(-6.5, y2, -3.5, true);
       box(6, y2, -6, 2.4, 1, 1.2, woodMat); monitor(6, y2 + 1, -6);
