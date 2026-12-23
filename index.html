@@ -794,7 +794,7 @@
   <div class="grid">
     <div class="card"><h4>① 過關三個條件</h4><ul><li>擊殺本關首領</li><li>戰利品價值達到本關目標</li><li>站在東南角的綠色光柱裡撐滿 8 秒</li></ul></div>
     <div class="card"><h4>② 命中部位</h4><ul><li>打中<b>頭</b>或<b>心臟（胸口正中）</b>：一般兵與菁英兵一槍斃命</li><li>其他部位：武器傷害的 70%</li><li>首領：爆頭 2.2 倍、心臟 1.8 倍</li></ul></div>
-    <div class="card"><h4>③ 血量與治療</h4><ul><li>所有幹員血量都是 100</li><li>被敵人打中一次扣 <b>10</b>（有護甲時先扣護甲）</li><li><b>3 秒沒被打中</b>，每 3 秒自動回 <b>10</b>，回滿為止</li><li>血量低於 15%：畫面四周泛紅閃爍</li><li><kbd>H</kbd> 急救包 +55、<kbd>G</kbd> 繃帶</li><li>陣亡：所有買來的武器、護甲、盾牌都會遺失</li></ul></div>
+    <div class="card"><h4>③ 血量與治療</h4><ul><li>所有幹員血量都是 100</li><li>被敵人打中一次：<b>沒有護甲</b>血量扣 10；<b>有護甲</b>護甲和血量各扣 5%；<b>重型護甲</b>各扣 3%</li><li><b>3 秒沒被打中</b>，每 3 秒自動回 <b>10</b>，回滿為止</li><li>血量低於 15%：畫面四周泛紅閃爍</li><li><kbd>H</kbd> 急救包 +55、<kbd>G</kbd> 繃帶</li><li>陣亡：所有買來的武器、護甲、盾牌都會遺失</li></ul></div>
     <div class="card"><h4>④ 室內規則</h4><ul><li>建築內狀態會保留，可以先出去再回來</li><li>紅外線雷射：趴下鑽過，或拉配電箱斷電</li><li>門前按 <kbd>T</kbd> 讓小隊破門支援</li></ul></div>
   </div>
 </section>
@@ -861,7 +861,7 @@
 </section>
 
 <section id="stages">
-  <h2>五關攻略<small>每關都有辦公室；其他建築每關不同，位置也會換</small></h2>
+  <h2>五關攻略<small>每關都有辦公室；其他建築每關不同，位置也會換。每關的金庫打開後，裡面都有一個保險箱，按住 F 打開拿 $3,000</small></h2>
 
   <!-- 第 1 關 -->
   <div class="stage s1" id="st1">
@@ -875,7 +875,7 @@
         <li><b>消防局 1F</b>：輸入軍械密碼打開軍械庫補裝備。</li>
         <li><b>辦公室 3F</b>：開金庫（見下方），再打開金色 VAULT 物資箱。</li>
       </ol>
-      <div class="vault">🔐 金庫開法：<b>刷總裁磁卡</b>（長按 F 3 秒）→ 金庫門打開，裡面出現 <b>VAULT 物資箱，打開 +$3,000</b>。</div>
+      <div class="vault">🔐 金庫開法：<b>刷總裁磁卡</b>（長按 F 3 秒）→ 金庫門打開，裡面有<b>保險箱，按住 F 打開 +$3,000</b>。</div>
       <div class="tip">辦公室 1F 東房可以駭入保全主機，關掉整棟的雷射。</div>
     </div>
   </div>
@@ -964,7 +964,7 @@
 
 </main>
 
-<footer><div class="wrap">五戰區戰役 通關說明書　｜　對應遊戲第 15 版（2026-12-23）。數值與流程以遊戲實際內容為準。</div></footer>
+<footer><div class="wrap">五戰區戰役 通關說明書　｜　對應遊戲第 16 版（2026-12-24）。數值與流程以遊戲實際內容為準。</div></footer>
 
 </body>
 </html>
@@ -4120,21 +4120,36 @@
       const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.05, 8, 20), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.9, roughness: 0.2 })); wheel.position.set(1.2, 1.4, 0.18);
       vault.add(vd, wheel); g.add(vault);
       // 第一關限定：金庫裡的物資箱（金庫門打開後才出現），打開固定獲得 $3000
-      const vaultCrate = currentStageIdx === 0 ? createSupplyCrateMesh(0x7c5a12, 'VAULT', '#fde047') : null;
-      if (vaultCrate) { vaultCrate.position.set(-8.2, y2, -8.9); vaultCrate.rotation.y = 0.2; vaultCrate.visible = false; g.add(vaultCrate); }
+      // 金庫裡的保險箱（每關都有）：金庫門打開後出現，按住 F 打開拿 $3000
+      const vaultCrate = (() => {
+        const sg = new THREE.Group();
+        const steel = new THREE.MeshStandardMaterial({ color: 0x2b3038, roughness: 0.35, metalness: 0.8 });
+        const goldM = new THREE.MeshStandardMaterial({ color: 0xd4a017, roughness: 0.25, metalness: 0.9 });
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.0, 0.75), steel); body.position.y = 0.5; sg.add(body);
+        const doorPivot = new THREE.Group(); doorPivot.position.set(-0.42, 0.5, 0.38); sg.add(doorPivot);
+        const door = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.9, 0.06), new THREE.MeshStandardMaterial({ color: 0x3a414b, roughness: 0.3, metalness: 0.85 }));
+        door.position.set(0.41, 0, 0.03); doorPivot.add(door);
+        const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.04, 20), goldM); dial.rotation.x = Math.PI / 2; dial.position.set(0.55, 0.12, 0.08); doorPivot.add(dial);
+        const handle = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.22, 0.05), goldM); handle.position.set(0.55, -0.16, 0.08); doorPivot.add(handle);
+        const cash = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.25, 0.45), new THREE.MeshStandardMaterial({ color: 0x3f8f4e, roughness: 0.8 })); cash.position.set(0, 0.35, 0.05); sg.add(cash);
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.1, 0.14), goldM); bar.position.set(0.05, 0.53, 0.05); sg.add(bar);
+        sg.userData = { doorPivot, cash, bar };
+        sg.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+        return sg;
+      })();
+      vaultCrate.position.set(-8.3, y2, -8.95); vaultCrate.rotation.y = 0.25; vaultCrate.visible = false; g.add(vaultCrate);
       // 金庫開法每關不同：1 刷磁卡、2 輸入密碼、3 C4 炸開、4 晶片駭入（觸發警報）、5 雙鑰匙同時轉動
       const vaultPos = new THREE.Vector3(-8.5, y2, -8.6);
       const openVault = (fling = false) => {
         vault.rotation.y = fling ? -1.75 : -1.3; sfx.playDoor();
         gainLoot(1500 + currentStageIdx * 300, '總裁金庫'); player.medkits += 2;
-        if (!vaultCrate) return;
         vaultCrate.visible = true;
-        pushRadio('💰 金庫裡有一個物資箱！靠近按住 F 打開', 'good');
-        addInter({ x: -8.2, y: y2, z: -8.9, r: 1.9, hold: 2.0, once: true, icon: 'loot', label: () => '打開金庫物資箱 (+$3000)', done: () => {
-          if (vaultCrate.userData.bodyMat) vaultCrate.userData.bodyMat.color.setHex(0x1f2937);
-          if (vaultCrate.userData.ledMesh) vaultCrate.userData.ledMesh.visible = false;
-          player.lootValue += 3000; tacticalFunds += 3000; sfx.playLoot(); haptics.pulse(40, true);
-          pushRadio('💰 打開金庫物資箱，獲得 $3000！', 'good');
+        pushRadio('💰 金庫裡有一個保險箱！靠近按住 F 打開', 'good');
+        addInter({ x: -8.3, y: y2, z: -8.4, r: 1.9, hold: 2.0, once: true, icon: 'loot', label: () => '打開金庫保險箱 (+$3000)', done: () => {
+          vaultCrate.userData.doorPivot.rotation.y = -1.6;
+          vaultCrate.userData.cash.visible = false; vaultCrate.userData.bar.visible = false;
+          player.lootValue += 3000; tacticalFunds += 3000; sfx.playDoor(); sfx.playLoot(); haptics.pulse(40, true);
+          pushRadio('💰 打開金庫保險箱，獲得 $3000！', 'good');
         } });
       };
       const VM = [
@@ -5048,6 +5063,9 @@
     });
   })();
   let casingIdx = 0;
+  let gunBlock = 0;
+  const gunWallOff = new THREE.Vector3();
+  const _gwF = new THREE.Vector3(), _gwR = new THREE.Vector3(), _gwP = new THREE.Vector3();
   const _cF = new THREE.Vector3(), _cR = new THREE.Vector3();
   function ejectCasing(wDef) {
     if (wDef.isMelee || wDef.key === 'RPG7') return;
@@ -5221,7 +5239,7 @@
 
   const ENEMY_HIT_DMG = 10;   // 敵人每次打中扣 10 點
   const REGEN_DELAY = 3, REGEN_AMOUNT = 10; // 3 秒沒被打中就回 10 點，滿血不再增加
-  function damagePlayer(dmg, srcPos = null, isMelee = false) {
+  function damagePlayer(dmg, srcPos = null, isMelee = false, isEnemyHit = false) {
     if (gameState !== 'PLAYING') return;
     player.noHitT = 0;
     if (hasRiotShield && srcPos && !getActiveWeaponDef().isMelee) {
@@ -5231,9 +5249,20 @@
         sfx.playBeep(isMelee ? 520 : 1350, 0.04);
       }
     }
-    if (equippedArmorType === 'HEAVY') dmg = Math.round(dmg * 0.7);
-    if (player.armor > 0) { const absorbed = Math.min(player.armor, dmg * 0.7); player.armor -= absorbed; dmg -= absorbed; }
-    player.hp = Math.max(0, player.hp - dmg);
+    if (isEnemyHit) {
+      // 敵人打中：有護甲 → 護甲與血量各扣 5%（重型護甲各扣 3%）；沒有護甲 → 血量扣 10；防爆盾牌擋正面時再打折
+      const shieldMult = dmg / ENEMY_HIT_DMG;
+      if (player.armor > 0) {
+        const pct = equippedArmorType === 'HEAVY' ? 0.03 : 0.05;
+        player.armor = Math.max(0, player.armor - Math.max(1, Math.round(player.maxArmor * pct * shieldMult)));
+        dmg = Math.max(1, Math.round(player.maxHp * pct * shieldMult));
+      }
+    } else {
+      if (equippedArmorType === 'HEAVY') dmg = Math.round(dmg * 0.7);
+      if (player.armor > 0) { const absorbed = Math.min(player.armor, dmg * 0.7); player.armor -= absorbed; dmg -= absorbed; }
+    }
+    player.hp = Math.max(0, Math.round(player.hp - dmg));
+    updateHud();
     haptics.hurt();
     const flash = document.getElementById('damageFlash');
     flash.style.boxShadow = 'inset 0 0 65px rgba(239, 68, 68, 0.78)';
@@ -5435,6 +5464,7 @@
 
   function updatePlayer(dt) {
     const op = OPERATORS[selectedOperatorKey], wDef = getActiveWeaponDef();
+    gunGroup.position.sub(gunWallOff); gunWallOff.set(0, 0, 0); // 先扣掉上一幀的收槍位移，避免累加
     if (player.comboTimer > 0) player.comboTimer = Math.max(0, player.comboTimer - dt);
     player.shootCooldown = Math.max(0, player.shootCooldown - dt);
     player.skillCooldown = Math.max(0, player.skillCooldown - dt);
@@ -5524,6 +5554,24 @@
       sniperOverlay.style.display = 'none'; holoOverlay.style.display = 'none';
     }
 
+    // 槍不穿牆：檢查槍管前方的點有沒有碰到碰撞箱，越近就把槍收得越回來、槍口往上抬
+    {
+      camera.getWorldDirection(_gwF); _gwR.set(-_gwF.z, 0, _gwF.x).normalize();
+      let block = 0;
+      const cols = getActiveColliders();
+      for (const d of [1.15, 0.95, 0.75, 0.55, 0.38]) {
+        _gwP.copy(camera.position).addScaledVector(_gwF, d).addScaledVector(_gwR, 0.16); _gwP.y -= 0.14;
+        let hit = false;
+        for (const c of cols) { if (_gwP.x > c.minX && _gwP.x < c.maxX && _gwP.z > c.minZ && _gwP.z < c.maxZ && _gwP.y > c.minY && _gwP.y < c.maxY) { hit = true; break; } }
+        if (hit) block = Math.max(block, (1.25 - d) / 0.7);
+      }
+      gunBlock = THREE.MathUtils.lerp(gunBlock, Math.min(1, block), dt * 14);
+      if (gunBlock > 0.01 && !wDef.isMelee) {
+        gunWallOff.set(-gunBlock * 0.04, -gunBlock * 0.08, gunBlock * 0.42);
+        gunGroup.position.add(gunWallOff);
+        gunGroup.rotation.x += gunBlock * 0.9; gunGroup.rotation.y += gunBlock * 0.4;
+      }
+    }
     riotShieldVM.visible = hasRiotShield && !wDef.isMelee && gameState === 'PLAYING';
     if (riotShieldVM.visible) {
       riotShieldVM.position.x = THREE.MathUtils.lerp(riotShieldVM.position.x, player.ads ? -0.52 : -0.4, dt * 10);
@@ -5674,7 +5722,7 @@
           e.meleeCd = e.meleeCdMax; e.meleeAnim = 0.4;
           sfx.playPunch(e.eliteKind === 'BRUTE');
           if (target === 'PLAYER') {
-            damagePlayer(ENEMY_HIT_DMG, e.pos, true);
+            damagePlayer(ENEMY_HIT_DMG, e.pos, true, true);
             player.knock.addScaledVector(toT, e.eliteKind === 'BRUTE' ? 11 : (e.eliteKind === 'SHIELD' ? 8 : 4));
             if (e.eliteKind === 'BRUTE') haptics.pattern([60, 40, 90]);
             pushRadio(`遭到【${ELITE_TYPES[e.eliteKind].name}】近戰攻擊！`, 'warn');
@@ -5694,7 +5742,7 @@
         const darkMult = (I && !I.powerOn) ? 0.6 : 1;
         if (target === 'PLAYER') {
           const hitChance = (player.prone ? 0.25 : 0.42) * (player.stealthTimer > 0 ? 0.5 : 1) * darkMult * (best < 10 ? 1.2 : 1) * (player.slideT > 0 ? 0.55 : 1); // 越近越準；滑鏟中較難命中
-          if (Math.random() < hitChance) damagePlayer(ENEMY_HIT_DMG, e.pos); // 敵人每打中一次扣 10
+          if (Math.random() < hitChance) damagePlayer(ENEMY_HIT_DMG, e.pos, false, true); // 敵人每打中一次：無護甲扣 10，有護甲依比例
         } else if (Math.random() < 0.35 * darkMult) {
           damageSquad(target, Math.round(e.damage * 0.8));
         }
