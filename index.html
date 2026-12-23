@@ -604,7 +604,7 @@
         <span class="op-tag">工程</span>
         <div class="op-role">重裝聲波防禦</div>
         <div class="op-name">鐵壁 (Grant)</div>
-        <div class="op-perk">• 生命 <strong>125</strong> / 備彈 <strong>+50%</strong><br>• [E] 聲波震盪衝擊</div>
+        <div class="op-perk">• 護甲 <strong>115</strong> / 備彈 <strong>+50%</strong><br>• [E] 聲波震盪衝擊</div>
       </div>
       <div class="op-card" data-op="VYRON">
         <span class="op-tag">突擊</span>
@@ -634,7 +634,7 @@
         <span class="op-tag">突擊</span>
         <div class="op-role">重裝防爆盾衛</div>
         <div class="op-name">冰川 (Ivan)</div>
-        <div class="op-perk">• 生命 <strong>135</strong> / 護甲 <strong>145</strong><br>• [E] 防爆能量盾突進</div>
+        <div class="op-perk">• 護甲 <strong>145</strong> / 移速穩定<br>• [E] 防爆能量盾突進</div>
       </div>
       <div class="op-card new-op" data-op="NAMELESS">
         <span class="op-tag">偵察</span>
@@ -794,7 +794,7 @@
   <div class="grid">
     <div class="card"><h4>① 過關三個條件</h4><ul><li>擊殺本關首領</li><li>戰利品價值達到本關目標</li><li>站在東南角的綠色光柱裡撐滿 8 秒</li></ul></div>
     <div class="card"><h4>② 命中部位</h4><ul><li>打中<b>頭</b>或<b>心臟（胸口正中）</b>：一般兵與菁英兵一槍斃命</li><li>其他部位：武器傷害的 70%</li><li>首領：爆頭 2.2 倍、心臟 1.8 倍</li></ul></div>
-    <div class="card"><h4>③ 血量與治療</h4><ul><li>血量低於 15%：畫面四周泛紅閃爍</li><li><kbd>H</kbd> 急救包 +55、<kbd>G</kbd> 繃帶</li><li>陣亡：所有買來的武器、護甲、盾牌都會遺失</li></ul></div>
+    <div class="card"><h4>③ 血量與治療</h4><ul><li>所有幹員血量都是 100</li><li>被敵人打中一次扣 <b>10</b>（有護甲時先扣護甲）</li><li><b>3 秒沒被打中</b>，每 3 秒自動回 <b>10</b>，回滿為止</li><li>血量低於 15%：畫面四周泛紅閃爍</li><li><kbd>H</kbd> 急救包 +55、<kbd>G</kbd> 繃帶</li><li>陣亡：所有買來的武器、護甲、盾牌都會遺失</li></ul></div>
     <div class="card"><h4>④ 室內規則</h4><ul><li>建築內狀態會保留，可以先出去再回來</li><li>紅外線雷射：趴下鑽過，或拉配電箱斷電</li><li>門前按 <kbd>T</kbd> 讓小隊破門支援</li></ul></div>
   </div>
 </section>
@@ -822,11 +822,11 @@
 </section>
 
 <section id="enemies">
-  <h2>敵人<small>一般兵發現你就會逼近射擊；三種菁英兵會衝到身邊近戰</small></h2>
+  <h2>敵人<small>每關的敵軍據點不同；沒發現你時會到處走動，發現你就逼近射擊；三種菁英兵會衝到身邊近戰</small></h2>
   <div class="elite">
-    <div class="card" style="--c:var(--purple)"><h4>迅捷兵（紫色）</h4><p>跑得比一般兵快將近一倍，近戰 13 點。人數最多，一定要先處理。</p><div class="bar"><i style="width:45%"></i></div><p style="font-size:13px">血量</p></div>
+    <div class="card" style="--c:var(--purple)"><h4>迅捷兵（紫色）</h4><p>跑得比一般兵快將近一倍，衝到身邊近戰。人數最多，一定要先處理。</p><div class="bar"><i style="width:45%"></i></div><p style="font-size:13px">血量</p></div>
     <div class="card" style="--c:var(--blue)"><h4>盾衛兵（藍色、持盾）</h4><p>正面打盾牌只有 20% 傷害，也打不到心臟。對策：爆頭、繞到側面／背後、火箭筒等爆炸傷害，或直接近戰。</p><div class="bar"><i style="width:70%"></i></div><p style="font-size:13px">血量（護甲最厚）</p></div>
-    <div class="card" style="--c:var(--orange)"><h4>巨漢兵（橘紅、體型大）</h4><p>血量約 2.8 倍，近戰一下 30 點還會把你撞飛。保持距離、瞄頭。</p><div class="bar"><i style="width:100%"></i></div><p style="font-size:13px">血量</p></div>
+    <div class="card" style="--c:var(--orange)"><h4>巨漢兵（橘紅、體型大）</h4><p>血量約 2.8 倍，近戰會把你撞飛。保持距離、瞄頭。</p><div class="bar"><i style="width:100%"></i></div><p style="font-size:13px">血量</p></div>
   </div>
   <div class="tablewrap"><table>
     <thead><tr><th>關卡</th><th>一般敵人</th><th>迅捷兵</th><th>盾衛兵</th><th>巨漢兵</th><th>目標撤離價值</th></tr></thead>
@@ -835,10 +835,10 @@
       <tr><td>第 2 關</td><td>24</td><td>4</td><td>2</td><td>2</td><td>$2,400</td></tr>
       <tr><td>第 3 關</td><td>30</td><td>5</td><td>3</td><td>3</td><td>$3,300</td></tr>
       <tr><td>第 4 關</td><td>36</td><td>6</td><td>4</td><td>4</td><td>$4,200</td></tr>
-      <tr><td>第 5 關</td><td>42</td><td>7</td><td>5</td><td>5</td><td>$5,500</td></tr>
+      <tr><td>第 5 關</td><td>42＋哨塔狙擊手 3</td><td>7</td><td>5</td><td>5</td><td>$5,500</td></tr>
     </tbody>
   </table></div>
-  <p style="color:var(--dim);font-size:14px">菁英兵的近戰傷害每關增加 15%。雷達上：紫點＝迅捷兵、藍點＝盾衛兵、橘點＝巨漢兵、紅點＝一般兵、大黃點＝首領。</p>
+  <p style="color:var(--dim);font-size:14px">第 5 關三座哨塔上各有一名狙擊手，視野比較遠。雷達上：紫點＝迅捷兵、藍點＝盾衛兵、橘點＝巨漢兵、紅點＝一般兵、大黃點＝首領。</p>
 </section>
 
 <section id="shop">
@@ -944,6 +944,7 @@
         <li><b>辦公室 3F</b>：兩把鑰匙一起開金庫。</li>
       </ol>
       <div class="vault">🔐 金庫開法：<b>同時轉動兩把典獄長鑰匙</b>（A＋B 都要有，長按 F 3 秒）。</div>
+      <div class="warn">三座哨塔上都有敵方狙擊手，靠近前先把他們打下來。</div>
       <div class="tip"><b>哨塔可以爬上去！</b>走到梯子旁按 F 爬上平台，居高臨下狙擊；菁英兵沒辦法從塔下打你。要下來在梯口按 F。</div>
     </div>
   </div>
@@ -963,7 +964,7 @@
 
 </main>
 
-<footer><div class="wrap">五戰區戰役 通關說明書　｜　對應遊戲第 13 版（2026-12-23）。數值與流程以遊戲實際內容為準。</div></footer>
+<footer><div class="wrap">五戰區戰役 通關說明書　｜　對應遊戲第 15 版（2026-12-23）。數值與流程以遊戲實際內容為準。</div></footer>
 
 </body>
 </html>
@@ -1489,15 +1490,15 @@
     WOLF: { id: 'WOLF', name: '赤隼 (Rex Calder)', skillName: '三連發高爆手炮', skillCd: 14, maxHp: 100, maxArmor: 130, speedMult: 1.18, medkits: 2, reviveSpeedMult: 1.0, reloadSpeedMult: 1.0, meleeDamageMult: 1.0, lootBonusMult: 1.0, radarScale: 1.35, headshotMult: 1.0, ammoMult: 1.0 },
     STINGER: { id: 'STINGER', name: '軍醫 (Owen Hale)', skillName: '全隊治療激素波', skillCd: 16, maxHp: 100, maxArmor: 100, speedMult: 1.05, medkits: 4, reviveSpeedMult: 1.4, reloadSpeedMult: 1.0, meleeDamageMult: 1.0, lootBonusMult: 1.0, radarScale: 1.35, headshotMult: 1.0, ammoMult: 1.0 },
     LUNA: { id: 'LUNA', name: '夜鶯 (Mira Seo)', skillName: '高壓電擊偵察箭', skillCd: 12, maxHp: 100, maxArmor: 100, speedMult: 1.08, medkits: 2, reviveSpeedMult: 1.0, reloadSpeedMult: 1.0, meleeDamageMult: 1.0, lootBonusMult: 1.0, radarScale: 0.85, headshotMult: 1.2, ammoMult: 1.0 },
-    SHEPHERD: { id: 'SHEPHERD', name: '鐵壁 (Grant)', skillName: '聲波震盪衝擊', skillCd: 15, maxHp: 125, maxArmor: 115, speedMult: 0.98, medkits: 2, reviveSpeedMult: 1.1, reloadSpeedMult: 1.0, meleeDamageMult: 1.0, lootBonusMult: 1.0, radarScale: 1.35, headshotMult: 1.0, ammoMult: 1.5 },
-    VYRON: { id: 'VYRON', name: '雷霆 (Chen Hao)', skillName: '動能磁吸炸彈', skillCd: 13, maxHp: 105, maxArmor: 115, speedMult: 1.14, medkits: 2, reviveSpeedMult: 1.0, reloadSpeedMult: 1.3, meleeDamageMult: 1.25, lootBonusMult: 1.0, radarScale: 1.35, headshotMult: 1.0, ammoMult: 1.0 },
+    SHEPHERD: { id: 'SHEPHERD', name: '鐵壁 (Grant)', skillName: '聲波震盪衝擊', skillCd: 15, maxHp: 100, maxArmor: 115, speedMult: 0.98, medkits: 2, reviveSpeedMult: 1.1, reloadSpeedMult: 1.0, meleeDamageMult: 1.0, lootBonusMult: 1.0, radarScale: 1.35, headshotMult: 1.0, ammoMult: 1.5 },
+    VYRON: { id: 'VYRON', name: '雷霆 (Chen Hao)', skillName: '動能磁吸炸彈', skillCd: 13, maxHp: 100, maxArmor: 115, speedMult: 1.14, medkits: 2, reviveSpeedMult: 1.0, reloadSpeedMult: 1.3, meleeDamageMult: 1.25, lootBonusMult: 1.0, radarScale: 1.35, headshotMult: 1.0, ammoMult: 1.0 },
     HACKCLAW: { id: 'HACKCLAW', name: '幽碼 (Lin Yue)', skillName: '駭客數據脈衝', skillCd: 14, maxHp: 100, maxArmor: 105, speedMult: 1.12, medkits: 3, reviveSpeedMult: 1.15, reloadSpeedMult: 1.15, meleeDamageMult: 1.15, lootBonusMult: 1.2, radarScale: 1.0, headshotMult: 1.15, ammoMult: 1.0 },
-    ULURU: { id: 'ULURU', name: '重錘 (Marcus)', skillName: '巡飛彈高空轟炸', skillCd: 18, maxHp: 115, maxArmor: 155, speedMult: 0.96, medkits: 2, reviveSpeedMult: 1.05, reloadSpeedMult: 1.05, meleeDamageMult: 1.1, lootBonusMult: 1.0, radarScale: 1.35, headshotMult: 1.05, ammoMult: 1.3 },
+    ULURU: { id: 'ULURU', name: '重錘 (Marcus)', skillName: '巡飛彈高空轟炸', skillCd: 18, maxHp: 100, maxArmor: 155, speedMult: 0.96, medkits: 2, reviveSpeedMult: 1.05, reloadSpeedMult: 1.05, meleeDamageMult: 1.1, lootBonusMult: 1.0, radarScale: 1.35, headshotMult: 1.05, ammoMult: 1.3 },
     TOXIK: { id: 'TOXIK', name: '毒蛛 (Vera)', skillName: '腎上腺素光環', skillCd: 16, maxHp: 100, maxArmor: 105, speedMult: 1.1, medkits: 3, reviveSpeedMult: 1.35, reloadSpeedMult: 1.35, meleeDamageMult: 1.05, lootBonusMult: 1.05, radarScale: 1.25, headshotMult: 1.0, ammoMult: 1.0 },
-    SINEVA: { id: 'SINEVA', name: '冰川 (Ivan)', skillName: '防爆能量盾突進', skillCd: 15, maxHp: 135, maxArmor: 145, speedMult: 0.97, medkits: 2, reviveSpeedMult: 1.1, reloadSpeedMult: 1.0, meleeDamageMult: 1.35, lootBonusMult: 1.0, radarScale: 1.35, headshotMult: 1.0, ammoMult: 1.15 },
-    NAMELESS: { id: 'NAMELESS', name: '影子 (Shade)', skillName: '消音潛行', skillCd: 16, maxHp: 95, maxArmor: 100, speedMult: 1.16, medkits: 2, reviveSpeedMult: 1.0, reloadSpeedMult: 1.1, meleeDamageMult: 1.4, lootBonusMult: 1.1, radarScale: 1.2, headshotMult: 1.15, ammoMult: 1.0 },
-    SILVERWING: { id: 'SILVERWING', name: '天鷹 (Skyhawk)', skillName: '空投彈藥護甲補給', skillCd: 20, maxHp: 105, maxArmor: 110, speedMult: 1.04, medkits: 3, reviveSpeedMult: 1.25, reloadSpeedMult: 1.1, meleeDamageMult: 1.0, lootBonusMult: 1.05, radarScale: 1.35, headshotMult: 1.0, ammoMult: 1.25 },
-    BIT: { id: 'BIT', name: '電路 (Volt)', skillName: '電磁癱瘓脈衝', skillCd: 17, maxHp: 110, maxArmor: 120, speedMult: 1.0, medkits: 2, reviveSpeedMult: 1.1, reloadSpeedMult: 1.15, meleeDamageMult: 1.0, lootBonusMult: 1.1, radarScale: 1.0, headshotMult: 1.05, ammoMult: 1.2 }
+    SINEVA: { id: 'SINEVA', name: '冰川 (Ivan)', skillName: '防爆能量盾突進', skillCd: 15, maxHp: 100, maxArmor: 145, speedMult: 0.97, medkits: 2, reviveSpeedMult: 1.1, reloadSpeedMult: 1.0, meleeDamageMult: 1.35, lootBonusMult: 1.0, radarScale: 1.35, headshotMult: 1.0, ammoMult: 1.15 },
+    NAMELESS: { id: 'NAMELESS', name: '影子 (Shade)', skillName: '消音潛行', skillCd: 16, maxHp: 100, maxArmor: 100, speedMult: 1.16, medkits: 2, reviveSpeedMult: 1.0, reloadSpeedMult: 1.1, meleeDamageMult: 1.4, lootBonusMult: 1.1, radarScale: 1.2, headshotMult: 1.15, ammoMult: 1.0 },
+    SILVERWING: { id: 'SILVERWING', name: '天鷹 (Skyhawk)', skillName: '空投彈藥護甲補給', skillCd: 20, maxHp: 100, maxArmor: 110, speedMult: 1.04, medkits: 3, reviveSpeedMult: 1.25, reloadSpeedMult: 1.1, meleeDamageMult: 1.0, lootBonusMult: 1.05, radarScale: 1.35, headshotMult: 1.0, ammoMult: 1.25 },
+    BIT: { id: 'BIT', name: '電路 (Volt)', skillName: '電磁癱瘓脈衝', skillCd: 17, maxHp: 100, maxArmor: 120, speedMult: 1.0, medkits: 2, reviveSpeedMult: 1.1, reloadSpeedMult: 1.15, meleeDamageMult: 1.0, lootBonusMult: 1.1, radarScale: 1.0, headshotMult: 1.05, ammoMult: 1.2 }
   };
   let selectedOperatorKey = 'WOLF';
 
@@ -3038,7 +3039,7 @@
       const lx = cx + side[0] * 2.15, lz = cz + side[1] * 2.15, along = side[0] === 0;
       [-0.3, 0.3].forEach(o => dbox(lx + (along ? o : 0), PY / 2, lz + (along ? 0 : o), 0.07, PY, 0.07, dark));
       for (let y = 0.4; y < PY; y += 0.4) dbox(lx, y, lz, along ? 0.6 : 0.05, 0.05, along ? 0.05 : 0.6, dark);
-      extLadders.push({ bx: cx + side[0] * 2.9, bz: cz + side[1] * 2.9, tx: cx + side[0] * 1.1, tz: cz + side[1] * 1.1, y: PY });
+      extLadders.push({ bx: cx + side[0] * 2.9, bz: cz + side[1] * 2.9, tx: cx + side[0] * 1.1, tz: cz + side[1] * 1.1, cx: cx - side[0] * 0.6, cz: cz - side[1] * 0.6, y: PY });
       // 探照燈
       const beam = place(new THREE.ConeGeometry(3.2, 16, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false }), cx + Math.sin(ry) * 6, 5.5, cz + Math.cos(ry) * 6, 0, ry, 0);
       beam.rotation.set(-Math.PI / 2 + 0.6, ry, 0, 'YXZ'); beam.castShadow = false; beam.receiveShadow = false;
@@ -3555,9 +3556,20 @@
 
     // 下車點周圍 ENEMY_SAFE_RADIUS 公尺內不放敵人（大於敵人偵測距離 36 公尺），下車後要先推進一段路才會接敵
     const ENEMY_SAFE_RADIUS = 48;
-    const findEnemySpot = () => {
+    // 每關不同的敵軍據點：六成一般兵分組駐守在本關據點附近，其餘散布巡邏
+    const STAGE_POSTS = [
+      [[57, 46], [-55, -55], [20, -62], [-56, -18], [0, -20], [40, 0]],
+      [[-60, 30], [60, 22], [-20, -60], [10, -30], [45, -50], [-40, -5]],
+      [[60, 40], [-62, -40], [30, -62], [-15, -25], [55, -20], [-45, 10]],
+      [[48, 60], [-62, -50], [0, -66], [35, -40], [-35, -48], [64, 10]],
+      [[58, 50], [-58, -58], [20, -64], [-58, -10], [30, 0], [-10, -40]]
+    ][currentStageIdx] || [];
+    const findEnemySpot = (around = null) => {
       for (let tries = 0; tries < 60; tries++) {
-        const c = new THREE.Vector3((Math.random() - 0.5) * 152, 0, (Math.random() - 0.5) * 152);
+        const c = around
+          ? new THREE.Vector3(around[0] + (Math.random() - 0.5) * (tries < 30 ? 12 : 26), 0, around[1] + (Math.random() - 0.5) * (tries < 30 ? 12 : 26))
+          : new THREE.Vector3((Math.random() - 0.5) * 152, 0, (Math.random() - 0.5) * 152);
+        if (Math.abs(c.x) > 80 || Math.abs(c.z) > 80) continue;
         if (c.x < -48 && c.z > 48) continue; // 不在基地裡
         if (Math.hypot(c.x - PLAYER_DISMOUNT.x, c.z - PLAYER_DISMOUNT.z) < ENEMY_SAFE_RADIUS) continue;
         if (APC_PATH_SAMPLES.some(pt => Math.hypot(c.x - pt.x, c.z - pt.z) < 30)) continue; // 也不放在裝甲車行進路線旁
@@ -3567,7 +3579,8 @@
       return null;
     };
     for (let i = 0; i < stageCfg.enemyCount; i++) {
-      const pos = findEnemySpot();
+      const post = STAGE_POSTS.length && i % 10 < 6 ? STAGE_POSTS[i % STAGE_POSTS.length] : null;
+      const pos = findEnemySpot(post) || findEnemySpot();
       if (!pos) continue;
       const isElite = i % 5 === 0;
       const mesh = createHumanoidMesh(isElite ? 0x991b1b : 0x374151, isElite ? 0xf59e0b : 0xef4444, false);
@@ -3581,6 +3594,13 @@
         mesh, isBoss: false, holdDist: 5 + Math.random() * 6, strafeDir: Math.random() < 0.5 ? -1 : 1, strafeT: Math.random() * 2
       });
     }
+    // 哨塔上的狙擊手（第 5 關）：站在平台上不走動，視野更遠
+    extLadders.forEach(L => {
+      const pos = new THREE.Vector3(L.cx, L.y, L.cz);
+      const mesh = createHumanoidMesh(0x1f2937, 0xfacc15, false); mesh.position.copy(pos); exteriorGroup.add(mesh);
+      const hp = Math.round(stageCfg.enemyHp * 1.2);
+      enemies.push({ pos, hp, maxHp: hp, armor: 20, alive: true, fireCooldown: 1.2, stunTimer: 0, damage: stageCfg.enemyDamage, mesh, isBoss: false, perch: true, holdDist: 999 });
+    });
     // 菁英兵：每關三種都有，關卡越後面數量越多、近戰越痛
     const meleeMult = 1 + currentStageIdx * 0.15;
     const eliteSummary = [];
@@ -4722,7 +4742,7 @@
 
   const player = {
     pos: new THREE.Vector3(PLAYER_DISMOUNT.x, 1.7, PLAYER_DISMOUNT.z), vel: new THREE.Vector3(), yaw: -Math.PI / 4, pitch: 0,
-    hp: 100, maxHp: 100, armor: 100, maxArmor: 100, stamina: 100, grounded: true, ads: false, prone: false,
+    hp: 100, maxHp: 100, armor: 100, maxArmor: 100, noHitT: 0, stamina: 100, grounded: true, ads: false, prone: false,
     reloading: false, reloadTimer: 0, reloadTotal: 1.5, shootCooldown: 0, skillCooldown: 0, stealthTimer: 0,
     meleeSwingTimer: 0, meleeSwingTotal: 0.24, meleeMove: 'BLADE', slideT: 0, slideCd: 0, slideDir: new THREE.Vector2(), lastMove: new THREE.Vector2(), reloadClick: false, recoilPitch: 0, recoilYaw: 0,
     bobTimer: 0, energyTimer: 0, knock: new THREE.Vector3(), comboStep: 0, comboTimer: 0, lootValue: 0, kills: 0, medkits: 2, activeSlot: 0, inventory: [], groundY: 0
@@ -5017,6 +5037,44 @@
     }
   }
 
+  // 退彈：每開一槍從槍身右側拋出彈殼（霰彈槍是紅色霰彈殼），落地彈跳後消失
+  const CASING_POOL = (() => {
+    const brass = new THREE.MeshStandardMaterial({ color: 0xd4a017, metalness: 0.9, roughness: 0.28 });
+    const shell = new THREE.MeshStandardMaterial({ color: 0xb91c1c, metalness: 0.2, roughness: 0.5 });
+    const gB = new THREE.CylinderGeometry(0.016, 0.016, 0.068, 8), gS = new THREE.CylinderGeometry(0.024, 0.024, 0.09, 10);
+    return Array.from({ length: 36 }, () => {
+      const m = new THREE.Mesh(gB, brass); m.visible = false; m.castShadow = false; m.renderOrder = 5; scene.add(m);
+      return { m, v: new THREE.Vector3(), spin: new THREE.Vector3(), life: 0, floor: 0, bounced: 0, gB, gS, brass, shell };
+    });
+  })();
+  let casingIdx = 0;
+  const _cF = new THREE.Vector3(), _cR = new THREE.Vector3();
+  function ejectCasing(wDef) {
+    if (wDef.isMelee || wDef.key === 'RPG7') return;
+    const c = CASING_POOL[casingIdx++ % CASING_POOL.length], sg = wDef.key === 'M870';
+    c.m.geometry = sg ? c.gS : c.gB; c.m.material = sg ? c.shell : c.brass;
+    camera.getWorldDirection(_cF); _cR.set(-_cF.z, 0, _cF.x).normalize();
+    c.m.position.copy(camera.position).addScaledVector(_cF, 0.3).addScaledVector(_cR, 0.13); c.m.position.y -= 0.02; // 從槍身上方的拋殼口飛出（在槍的前面，畫面看得到）
+    c.v.copy(_cR).multiplyScalar(1.6 + Math.random() * 0.9).addScaledVector(_cF, -0.25 + Math.random() * 0.2); c.v.y = 1.8 + Math.random() * 0.8;
+    c.spin.set((Math.random() - 0.5) * 30, (Math.random() - 0.5) * 30, 18 + Math.random() * 14);
+    c.m.rotation.set(0, Math.random() * 6, Math.PI / 2);
+    c.life = 2.2; c.floor = player.groundY + 0.012; c.bounced = 0; c.m.visible = true;
+  }
+  function updateCasings(dt) {
+    for (const c of CASING_POOL) {
+      if (!c.m.visible) continue;
+      c.life -= dt;
+      if (c.life <= 0) { c.m.visible = false; continue; }
+      c.v.y -= 9.8 * dt;
+      c.m.position.addScaledVector(c.v, dt);
+      if (c.bounced < 3) { c.m.rotation.x += c.spin.x * dt; c.m.rotation.y += c.spin.y * dt; c.m.rotation.z += c.spin.z * dt; }
+      if (c.m.position.y < c.floor) {
+        c.m.position.y = c.floor;
+        if (c.bounced < 3 && c.v.y < -0.6) { c.v.y = -c.v.y * 0.32; c.v.x *= 0.45; c.v.z *= 0.45; c.spin.multiplyScalar(0.5); c.bounced++; }
+        else { c.v.set(0, 0, 0); c.bounced = 3; c.m.rotation.x = Math.PI / 2; }
+      }
+    }
+  }
   function playerShoot() {
     const wDef = getActiveWeaponDef();
     if (wDef.isMelee) { performMeleeAttack(false); return; }
@@ -5029,6 +5087,7 @@
     player.recoilPitch += wDef.recoil * (player.ads ? 0.7 : 1.0) * proneMult;
     player.recoilYaw += (Math.random() - 0.5) * wDef.recoil * 0.6 * proneMult;
     gunGroup.position.z = 0.08; muzzleLight.intensity = 5.5;
+    ejectCasing(wDef);
     sfx.playGunshot(wDef.key, false);
     if (wDef.key === 'M134') m134SpinSpeed = Math.min(1, m134SpinSpeed + 0.18);
     if (wDef.isRocket) { fireRocket(); return; }
@@ -5160,8 +5219,11 @@
     for (const b of bloodPools) if (b.t < 2.4) { b.t += dt; const k = Math.min(1, b.t / 2.4); b.mesh.scale.setScalar(b.size * (0.15 + 0.85 * (1 - (1 - k) * (1 - k)))); }
   }
 
+  const ENEMY_HIT_DMG = 10;   // 敵人每次打中扣 10 點
+  const REGEN_DELAY = 3, REGEN_AMOUNT = 10; // 3 秒沒被打中就回 10 點，滿血不再增加
   function damagePlayer(dmg, srcPos = null, isMelee = false) {
     if (gameState !== 'PLAYING') return;
+    player.noHitT = 0;
     if (hasRiotShield && srcPos && !getActiveWeaponDef().isMelee) {
       const dx = srcPos.x - player.pos.x, dz = srcPos.z - player.pos.z, d = Math.hypot(dx, dz) || 1;
       if ((dx * -Math.sin(player.yaw) + dz * -Math.cos(player.yaw)) / d > 0.35) { // 從正面來的攻擊被盾牌擋下大部分
@@ -5407,6 +5469,11 @@
     const baseSpeed = 7.4 * op.speedMult * (wDef.isMelee ? 1.12 : 1.0) * (hasRiotShield ? 0.9 : 1.0) * (equippedArmorType === 'LIGHT' ? 1.3 : 1.0) * (player.energyTimer > 0 ? 1.1 : 1.0);
     const speed = player.prone ? baseSpeed * 0.42 : (wantsSprint ? baseSpeed * 1.48 : (player.ads ? baseSpeed * 0.58 : baseSpeed));
     const sinY = Math.sin(player.yaw), cosY = Math.cos(player.yaw);
+    // 自動回血：3 秒內沒被打中 → 每 3 秒 +10，到 100% 為止
+    if (player.hp > 0 && player.hp < player.maxHp) {
+      player.noHitT += dt;
+      if (player.noHitT >= REGEN_DELAY) { player.noHitT -= REGEN_DELAY; player.hp = Math.min(player.maxHp, player.hp + REGEN_AMOUNT); updateHud(); }
+    } else player.noHitT = 0;
     let moveX = (-sinY * mf + cosY * mr) * speed * dt + player.knock.x * dt, moveZ = (-cosY * mf - sinY * mr) * speed * dt + player.knock.z * dt;
     player.lastMove.set(-sinY * mf + cosY * mr, -cosY * mf - sinY * mr);
     player.slideCd = Math.max(0, player.slideCd - dt);
@@ -5507,6 +5574,35 @@
     }
   }
 
+  // 沒發現目標時隨意走動：在出生點附近挑一個點慢慢走過去，到了停一下再換下一個點
+  // 室外半徑 14 公尺（首領 6 公尺），室內 2.5 公尺且不離開同一層樓板；哨塔狙擊手不移動
+  const _wd = new THREE.Vector3();
+  function wanderEnemy(e, dt, I) {
+    if (e.perch) return false;
+    if (!e.home) e.home = e.pos.clone();
+    if (e.wanderWait > 0) { e.wanderWait -= dt; return false; }
+    const radius = I ? 2.5 : (e.isBoss ? 6 : 14);
+    if (!e.wanderTo) {
+      const a = Math.random() * Math.PI * 2, d = 1 + Math.random() * radius;
+      e.wanderTo = new THREE.Vector3(e.home.x + Math.cos(a) * d, e.pos.y, e.home.z + Math.sin(a) * d);
+      if (I && Math.abs(surfaceHeightAt(e.wanderTo.x, e.wanderTo.z, e.pos.y) - e.pos.y) > 0.3) { e.wanderTo = null; e.wanderWait = 0.8; return false; }
+    }
+    _wd.subVectors(e.wanderTo, e.pos); _wd.y = 0;
+    const dist = _wd.length();
+    if (dist < 0.35) { e.wanderTo = null; e.wanderWait = 1.2 + Math.random() * 2.8; return false; }
+    const step = Math.min(dist, (I ? 1.1 : 1.7) * dt);
+    const px = e.pos.x, pz = e.pos.z;
+    e.pos.addScaledVector(_wd.normalize(), step);
+    resolveEntityCollisions(e.pos, 0.52 * enemyScale(e), 1.7 * enemyScale(e), getActiveColliders());
+    const moved = Math.hypot(e.pos.x - px, e.pos.z - pz);
+    if ((I && Math.abs(surfaceHeightAt(e.pos.x, e.pos.z, e.pos.y) - e.pos.y) > 0.3) || moved < step * 0.3) { // 會掉下樓或卡住 → 換方向
+      e.pos.x = px; e.pos.z = pz; e.wanderTo = null; e.wanderWait = 0.5 + Math.random(); return false;
+    }
+    e.mesh.rotation.y = Math.atan2(_wd.x, _wd.z);
+    e.mesh.position.copy(e.pos);
+    return true;
+  }
+
   function updateEnemies(dt) {
     const stageCfg = STAGE_CONFIGS[currentStageIdx];
     const walls = getActiveWalls();
@@ -5523,7 +5619,7 @@
         else detect = player.prone ? 14 : 30;
         if (I.jukeboxTimer > 0 && I.alarmTimer <= 0) detect *= 0.35;
       } else {
-        detect = (player.prone ? 18 : 36) + (e.isBoss ? 18 : 0);
+        detect = (player.prone ? 18 : 36) + (e.isBoss ? 18 : 0) + (e.perch ? 16 : 0);
       }
       if (player.stealthTimer > 0) detect *= 0.35;
 
@@ -5538,15 +5634,15 @@
         if (d < (I ? 20 : 32) && d < best * 0.8) { best = d; target = m; targetPos = new THREE.Vector3(m.pos.x, m.pos.y + 1.3, m.pos.z); }
       });
       if (!target) {
-        if (I && I.type === 'BAR' && I.jukeboxTimer > 0) e.mesh.rotation.y = Math.atan2(10.3 - e.pos.x, -8 - e.pos.z);
-        updateHumanoidAnim(e.mesh, false, dt);
+        if (I && I.type === 'BAR' && I.jukeboxTimer > 0) { e.mesh.rotation.y = Math.atan2(10.3 - e.pos.x, -8 - e.pos.z); updateHumanoidAnim(e.mesh, false, dt); return; }
+        updateHumanoidAnim(e.mesh, wanderEnemy(e, dt, I), dt);
         return;
       }
 
       const toT = new THREE.Vector3(targetPos.x - e.pos.x, 0, targetPos.z - e.pos.z).normalize();
       e.mesh.rotation.y = Math.atan2(toT.x, toT.z);
       let moving = false;
-      if (!inInterior) {
+      if (!inInterior && !e.perch) {
         // 發現目標就主動逼近：一般兵衝到 5～11 公尺邊打邊橫移，菁英兵直接衝到身邊近戰，首領保持 11 公尺
         const hold = e.isBoss ? 11 : (e.holdDist || 8);
         const r = 0.52 * enemyScale(e);
@@ -5578,10 +5674,10 @@
           e.meleeCd = e.meleeCdMax; e.meleeAnim = 0.4;
           sfx.playPunch(e.eliteKind === 'BRUTE');
           if (target === 'PLAYER') {
-            damagePlayer(e.meleeDmg, e.pos, true);
+            damagePlayer(ENEMY_HIT_DMG, e.pos, true);
             player.knock.addScaledVector(toT, e.eliteKind === 'BRUTE' ? 11 : (e.eliteKind === 'SHIELD' ? 8 : 4));
             if (e.eliteKind === 'BRUTE') haptics.pattern([60, 40, 90]);
-            pushRadio(`遭到【${ELITE_TYPES[e.eliteKind].name}】近戰攻擊！-${e.meleeDmg}`, 'warn');
+            pushRadio(`遭到【${ELITE_TYPES[e.eliteKind].name}】近戰攻擊！`, 'warn');
           } else damageSquad(target, Math.round(e.meleeDmg * 0.8));
           e.fireCooldown = Math.max(e.fireCooldown, 0.6);
           return;
@@ -5598,7 +5694,7 @@
         const darkMult = (I && !I.powerOn) ? 0.6 : 1;
         if (target === 'PLAYER') {
           const hitChance = (player.prone ? 0.25 : 0.42) * (player.stealthTimer > 0 ? 0.5 : 1) * darkMult * (best < 10 ? 1.2 : 1) * (player.slideT > 0 ? 0.55 : 1); // 越近越準；滑鏟中較難命中
-          if (Math.random() < hitChance) damagePlayer(e.damage, e.pos);
+          if (Math.random() < hitChance) damagePlayer(ENEMY_HIT_DMG, e.pos); // 敵人每打中一次扣 10
         } else if (Math.random() < 0.35 * darkMult) {
           damageSquad(target, Math.round(e.damage * 0.8));
         }
@@ -6280,6 +6376,7 @@
     const dt = Math.min(0.05, rawDt); lastTime = now;
     if (gameState !== 'PLAYING') riotShieldVM.visible = false; // 過場、結算、選單都不顯示第一人稱盾牌
     updateBloodPools(dt);
+    updateCasings(dt);
     if (gameState === 'PLAYING' && commsJamT > 0) commsJamT = Math.max(0, commsJamT - dt);
     { // 血量低於 15%：畫面四周泛紅（緩慢脈動）
       const low = gameState === 'PLAYING' && player.hp > 0 && player.hp < player.maxHp * 0.15;

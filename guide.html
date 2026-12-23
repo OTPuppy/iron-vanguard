@@ -101,7 +101,7 @@
   <div class="grid">
     <div class="card"><h4>① 過關三個條件</h4><ul><li>擊殺本關首領</li><li>戰利品價值達到本關目標</li><li>站在東南角的綠色光柱裡撐滿 8 秒</li></ul></div>
     <div class="card"><h4>② 命中部位</h4><ul><li>打中<b>頭</b>或<b>心臟（胸口正中）</b>：一般兵與菁英兵一槍斃命</li><li>其他部位：武器傷害的 70%</li><li>首領：爆頭 2.2 倍、心臟 1.8 倍</li></ul></div>
-    <div class="card"><h4>③ 血量與治療</h4><ul><li>血量低於 15%：畫面四周泛紅閃爍</li><li><kbd>H</kbd> 急救包 +55、<kbd>G</kbd> 繃帶</li><li>陣亡：所有買來的武器、護甲、盾牌都會遺失</li></ul></div>
+    <div class="card"><h4>③ 血量與治療</h4><ul><li>所有幹員血量都是 100</li><li>被敵人打中一次扣 <b>10</b>（有護甲時先扣護甲）</li><li><b>3 秒沒被打中</b>，每 3 秒自動回 <b>10</b>，回滿為止</li><li>血量低於 15%：畫面四周泛紅閃爍</li><li><kbd>H</kbd> 急救包 +55、<kbd>G</kbd> 繃帶</li><li>陣亡：所有買來的武器、護甲、盾牌都會遺失</li></ul></div>
     <div class="card"><h4>④ 室內規則</h4><ul><li>建築內狀態會保留，可以先出去再回來</li><li>紅外線雷射：趴下鑽過，或拉配電箱斷電</li><li>門前按 <kbd>T</kbd> 讓小隊破門支援</li></ul></div>
   </div>
 </section>
@@ -129,11 +129,11 @@
 </section>
 
 <section id="enemies">
-  <h2>敵人<small>一般兵發現你就會逼近射擊；三種菁英兵會衝到身邊近戰</small></h2>
+  <h2>敵人<small>每關的敵軍據點不同；沒發現你時會到處走動，發現你就逼近射擊；三種菁英兵會衝到身邊近戰</small></h2>
   <div class="elite">
-    <div class="card" style="--c:var(--purple)"><h4>迅捷兵（紫色）</h4><p>跑得比一般兵快將近一倍，近戰 13 點。人數最多，一定要先處理。</p><div class="bar"><i style="width:45%"></i></div><p style="font-size:13px">血量</p></div>
+    <div class="card" style="--c:var(--purple)"><h4>迅捷兵（紫色）</h4><p>跑得比一般兵快將近一倍，衝到身邊近戰。人數最多，一定要先處理。</p><div class="bar"><i style="width:45%"></i></div><p style="font-size:13px">血量</p></div>
     <div class="card" style="--c:var(--blue)"><h4>盾衛兵（藍色、持盾）</h4><p>正面打盾牌只有 20% 傷害，也打不到心臟。對策：爆頭、繞到側面／背後、火箭筒等爆炸傷害，或直接近戰。</p><div class="bar"><i style="width:70%"></i></div><p style="font-size:13px">血量（護甲最厚）</p></div>
-    <div class="card" style="--c:var(--orange)"><h4>巨漢兵（橘紅、體型大）</h4><p>血量約 2.8 倍，近戰一下 30 點還會把你撞飛。保持距離、瞄頭。</p><div class="bar"><i style="width:100%"></i></div><p style="font-size:13px">血量</p></div>
+    <div class="card" style="--c:var(--orange)"><h4>巨漢兵（橘紅、體型大）</h4><p>血量約 2.8 倍，近戰會把你撞飛。保持距離、瞄頭。</p><div class="bar"><i style="width:100%"></i></div><p style="font-size:13px">血量</p></div>
   </div>
   <div class="tablewrap"><table>
     <thead><tr><th>關卡</th><th>一般敵人</th><th>迅捷兵</th><th>盾衛兵</th><th>巨漢兵</th><th>目標撤離價值</th></tr></thead>
@@ -142,10 +142,10 @@
       <tr><td>第 2 關</td><td>24</td><td>4</td><td>2</td><td>2</td><td>$2,400</td></tr>
       <tr><td>第 3 關</td><td>30</td><td>5</td><td>3</td><td>3</td><td>$3,300</td></tr>
       <tr><td>第 4 關</td><td>36</td><td>6</td><td>4</td><td>4</td><td>$4,200</td></tr>
-      <tr><td>第 5 關</td><td>42</td><td>7</td><td>5</td><td>5</td><td>$5,500</td></tr>
+      <tr><td>第 5 關</td><td>42＋哨塔狙擊手 3</td><td>7</td><td>5</td><td>5</td><td>$5,500</td></tr>
     </tbody>
   </table></div>
-  <p style="color:var(--dim);font-size:14px">菁英兵的近戰傷害每關增加 15%。雷達上：紫點＝迅捷兵、藍點＝盾衛兵、橘點＝巨漢兵、紅點＝一般兵、大黃點＝首領。</p>
+  <p style="color:var(--dim);font-size:14px">第 5 關三座哨塔上各有一名狙擊手，視野比較遠。雷達上：紫點＝迅捷兵、藍點＝盾衛兵、橘點＝巨漢兵、紅點＝一般兵、大黃點＝首領。</p>
 </section>
 
 <section id="shop">
@@ -251,6 +251,7 @@
         <li><b>辦公室 3F</b>：兩把鑰匙一起開金庫。</li>
       </ol>
       <div class="vault">🔐 金庫開法：<b>同時轉動兩把典獄長鑰匙</b>（A＋B 都要有，長按 F 3 秒）。</div>
+      <div class="warn">三座哨塔上都有敵方狙擊手，靠近前先把他們打下來。</div>
       <div class="tip"><b>哨塔可以爬上去！</b>走到梯子旁按 F 爬上平台，居高臨下狙擊；菁英兵沒辦法從塔下打你。要下來在梯口按 F。</div>
     </div>
   </div>
@@ -270,7 +271,7 @@
 
 </main>
 
-<footer><div class="wrap">五戰區戰役 通關說明書　｜　對應遊戲第 13 版（2026-12-23）。數值與流程以遊戲實際內容為準。</div></footer>
+<footer><div class="wrap">五戰區戰役 通關說明書　｜　對應遊戲第 15 版（2026-12-23）。數值與流程以遊戲實際內容為準。</div></footer>
 
 </body>
 </html>
