@@ -331,7 +331,7 @@
   #btnTouchJump { bottom: 215px; right: 118px; width: 54px; height: 54px; font-size: 12px; }
   #btnTouchProne { bottom: 215px; right: 180px; width: 54px; height: 54px; font-size: 12px; border-color: #fbbf24; color: #fef08a; }
   #btnTouchSkill { bottom: 282px; right: 175px; width: 54px; height: 54px; font-size: 12px; border-color: #a855f7; color: #e9d5ff; }
-  #btnTouchInspect { bottom: 282px; right: 112px; width: 50px; height: 50px; font-size: 11px; border-color: #fbbf24; color: #fef3c7; }
+  #btnTouchSlide { bottom: 282px; right: 112px; width: 50px; height: 50px; font-size: 12px; border-color: #38bdf8; color: #e0f2fe; }
   #btnTouchInteract { bottom: 295px; left: 50%; transform: translateX(-50%); width: auto; height: 46px; padding: 0 22px; border-radius: 24px; font-size: 14px; background: rgba(217, 119, 6, 0.88); border-color: #fbbf24; display: none; }
   #btnTouchInteract:active, #btnTouchInteract.active { transform: translateX(-50%) scale(0.92); }
   #btnTouchPause { top: 12px; right: 188px; width: 42px; height: 42px; border-radius: 10px; font-size: 13px; }
@@ -382,7 +382,7 @@
     #btnTouchJump { bottom: 86px; right: 96px; width: 50px; height: 50px; }
     #btnTouchProne { bottom: 86px; right: 154px; width: 50px; height: 50px; }
     #btnTouchSkill { bottom: 148px; right: 150px; width: 50px; height: 50px; }
-    #btnTouchInspect { bottom: 148px; right: 94px; width: 46px; height: 46px; }
+    #btnTouchSlide { bottom: 148px; right: 94px; width: 46px; height: 46px; }
     #btnTouchInteract { bottom: 150px; }
     #btnTouchBreach { bottom: 200px; }
     #btnTouchPause { top: 6px; right: 128px; }
@@ -561,7 +561,7 @@
   <button type="button" class="touch-btn" id="btnTouchJump">跳躍</button>
   <button type="button" class="touch-btn" id="btnTouchProne">趴下</button>
   <button type="button" class="touch-btn" id="btnTouchSkill">技能</button>
-  <button type="button" class="touch-btn" id="btnTouchInspect">檢視</button>
+  <button type="button" class="touch-btn" id="btnTouchSlide">滑鏟</button>
   <button type="button" class="touch-btn" id="btnTouchInteract">長按互動 / 開門 / 救援</button>
   <button type="button" class="touch-btn" id="btnTouchBreach">🚪 小隊破門</button>
   <button type="button" class="touch-btn" id="btnTouchPause">暫停</button>
@@ -1076,20 +1076,20 @@
       bld: {},
       trees: { BROAD: 0.6, CONIFER: 0.4 }, inner: 28, outer: 56, bushes: 90, rocks: 45, grass: 1300,
       leaf: 0x2f4d24, grassCol: null, rockCol: 0x5f5b55 },
-    { key: 'VALLEY', layout: ['FIRE', 'POLICE', 'BAR', 'OFFICE'],
+    { key: 'VALLEY', layout: ['LODGE', 'POLICE', 'COMMS', 'OFFICE'],
       bld: { ALL: { facade: 'BRICK', base: 0x8a8174, trim: 0x5b4636, frame: 0x3b2a1a, plinth: 0x4a4239, glass: 0x45586a, lit: 0xffd9a0, litRate: 0.45 },
              OFFICE: { facade: 'CLAD', base: 0x55624f, frame: 0x2f3a2c } },
       trees: { CONIFER: 0.88, BROAD: 0.12 }, inner: 44, outer: 90, bushes: 120, rocks: 80, grass: 1600,
       leaf: 0x24452a, grassCol: 0x6f9a45, rockCol: 0x6b6e72 },
-    { key: 'DESERT', layout: ['BAR', 'FIRE', 'OFFICE', 'POLICE'],
+    { key: 'DESERT', layout: ['BAR', 'BAZAAR', 'OFFICE', 'MUSEUM'],
       bld: { ALL: { facade: 'STUCCO', base: 0xc9a97a, trim: 0xe8d6b0, frame: 0x6b4a2b, glass: 0x3a3026, plinth: 0x8a6b45, lit: 0xffc46b, litRate: 0.35, winW: 1.0, winH: 1.4 } },
       trees: { PALM: 1 }, inner: 16, outer: 28, bushes: 26, rocks: 60, grass: 500,
       leaf: 0x55712c, grassCol: 0xa8955f, rockCol: 0xa8865a },
-    { key: 'SPACEPORT', layout: ['OFFICE', 'BAR', 'POLICE', 'FIRE'],
+    { key: 'SPACEPORT', layout: ['OFFICE', 'LAB', 'CONTROL', 'FIRE'],
       bld: { ALL: { facade: 'CLAD', base: 0xd8dde4, trim: 0x2563eb, frame: 0x1e293b, glass: 0x2b4a63, plinth: 0x334155, lit: 0xbae6fd, litRate: 0.5 } },
       trees: { BROAD: 1 }, inner: 8, outer: 20, bushes: 30, rocks: 55, grass: 600,
       leaf: 0x3a4f2c, grassCol: 0x7c7f62, rockCol: 0x6b6460 },
-    { key: 'PRISON', layout: ['BAR', 'POLICE', 'OFFICE', 'FIRE'],
+    { key: 'PRISON', layout: ['CELLBLOCK', 'POLICE', 'OFFICE', 'INFIRMARY'],
       bld: { ALL: { facade: 'PANEL', base: 0x5b5f66, trim: 0x26292e, frame: 0x111317, glass: 0x2b3440, plinth: 0x1c1e22, lit: 0xfca5a5, litRate: 0.12, winW: 0.9, winH: 1.0, spacing: 2.4 } },
       trees: { DEAD: 1 }, inner: 20, outer: 44, bushes: 50, rocks: 40, grass: 900,
       leaf: 0x2b3a24, grassCol: 0x3f4a35, rockCol: 0x45464b }
@@ -1100,8 +1100,31 @@
     POLICE: { type: 'POLICE', label: '警察局 POLICE', w: 16, d: 14, h: 12.6, floors: 3, signBg: '#1e3a8a', signFg: '#e0f2fe', signBorder: '#38bdf8' },
     OFFICE: { type: 'OFFICE', label: '企業辦公室 OFFICE', w: 18, d: 14, h: 12.6, floors: 3, signBg: '#0f172a', signFg: '#fde68a', signBorder: '#fbbf24' },
     FIRE: { type: 'FIRE', label: '消防局 FIRE DEPT', w: 16, d: 12, h: 8.4, floors: 2, signBg: '#7f1d1d', signFg: '#fef2f2', signBorder: '#f87171' },
-    BAR: { type: 'BAR', label: '街角酒吧 BAR', w: 14, d: 12, h: 8.4, floors: 2, signBg: '#451a03', signFg: '#fde047', signBorder: '#f59e0b' }
+    BAR: { type: 'BAR', label: '街角酒吧 BAR', w: 14, d: 12, h: 8.4, floors: 2, signBg: '#451a03', signFg: '#fde047', signBorder: '#f59e0b' },
+    COMMS: { type: 'COMMS', label: '通訊機房 COMMS', w: 16, d: 12, h: 8.4, floors: 2, signBg: '#082f49', signFg: '#bae6fd', signBorder: '#0ea5e9' },
+    LODGE: { type: 'LODGE', label: '山屋旅館 LODGE', w: 16, d: 13, h: 12.6, floors: 3, signBg: '#3f2a14', signFg: '#fef3c7', signBorder: '#d97706' },
+    BAZAAR: { type: 'BAZAAR', label: '集市商行 BAZAAR', w: 16, d: 12, h: 8.4, floors: 2, signBg: '#7c2d12', signFg: '#fde68a', signBorder: '#f59e0b' },
+    MUSEUM: { type: 'MUSEUM', label: '古物博物館 MUSEUM', w: 18, d: 14, h: 8.4, floors: 2, signBg: '#1c1917', signFg: '#fcd34d', signBorder: '#d4a017' },
+    CONTROL: { type: 'CONTROL', label: '發射指揮中心 CONTROL', w: 18, d: 14, h: 12.6, floors: 3, signBg: '#0b1d3a', signFg: '#e0f2fe', signBorder: '#38bdf8' },
+    LAB: { type: 'LAB', label: '研究實驗室 LAB', w: 16, d: 12, h: 8.4, floors: 2, signBg: '#064e3b', signFg: '#d1fae5', signBorder: '#34d399' },
+    CELLBLOCK: { type: 'CELLBLOCK', label: '牢房區 CELL BLOCK', w: 18, d: 14, h: 12.6, floors: 3, signBg: '#18181b', signFg: '#fca5a5', signBorder: '#ef4444' },
+    INFIRMARY: { type: 'INFIRMARY', label: '監獄醫務室 INFIRMARY', w: 14, d: 12, h: 8.4, floors: 2, signBg: '#f8fafc', signFg: '#b91c1c', signBorder: '#dc2626' }
   };
+  // 每關的鑰匙／道具（狀態列只顯示本關用得到的）與取得地點；金庫開法每關不同
+  const KEY_INFO = {
+    CELL: ['🔑', '牢房鑰匙'], VAULT: ['💳', '總裁磁卡'], ARMORY: ['🔢', '軍械密碼'], VCODE: ['🔐', '金庫密碼'],
+    C4: ['🧨', 'C4 炸藥'], HACK: ['💾', '破解晶片'], WKEY_A: ['🗝', '典獄長鑰匙A'], WKEY_B: ['🗝', '典獄長鑰匙B']
+  };
+  const STAGE_KEYS = [
+    { CELL: '酒吧黑市線人', VAULT: '警察局 2F 證物室', ARMORY: '審訊警察局犯人' },
+    { CELL: '山屋旅館 3F 老闆房', VCODE: '通訊機房 2F 解密主機' },
+    { C4: '集市商行軍火販子或酒吧線人' },
+    { ARMORY: '指揮中心 3F 主控台', HACK: '研究實驗室 2F 保全室' },
+    { CELL: '牢房區 1F 警衛室', WKEY_A: '牢房區 3F 典獄長室', WKEY_B: '醫務室 2F 院長室' }
+  ];
+  const stageKeys = () => STAGE_KEYS[currentStageIdx] || STAGE_KEYS[0];
+  const hasStageKey = (k) => k in stageKeys();
+  const keyHint = (k) => stageKeys()[k] || '本關沒有這項道具';
 
 
   let currentStageIdx = 0;
@@ -1111,7 +1134,7 @@
     { key: 'MP5', name: 'MP5A5 消音衝鋒槍', desc: '9x19mm 高射速消音 / 右鍵圓形綠點鏡', damage: 25, fireRate: 0.072, auto: true, magSize: 35, defaultReserve: 175, reloadTime: 1.35, recoil: 0.007, spreadHip: 0.02, spreadAds: 0.006, adsFov: 56, pellets: 1, isSniper: false, isMelee: false },
     { key: 'M24', name: 'M24 SWS 狙擊步槍', desc: '7.62x51mm 栓動重狙 / 右鍵 8 倍密位鏡', damage: 118, fireRate: 0.95, auto: false, magSize: 5, defaultReserve: 30, reloadTime: 2.15, recoil: 0.036, spreadHip: 0.065, spreadAds: 0.0005, adsFov: 16, pellets: 1, isSniper: true, isMelee: false },
     { key: 'M870', name: 'M870 戰術霰彈槍', desc: '12 號鹿彈 8 連發散射 / 鬼環機械照門', damage: 19, fireRate: 0.65, auto: false, magSize: 8, defaultReserve: 40, reloadTime: 1.85, recoil: 0.042, spreadHip: 0.088, spreadAds: 0.052, adsFov: 58, pellets: 8, isSniper: false, isMelee: false },
-    { key: 'MELEE', name: '爪刀 (Karambit)', desc: '左鍵快斬 / 右鍵重擊 / [V] 甩刀檢視', damage: 68, fireRate: 0.34, auto: false, magSize: 1, defaultReserve: 0, reloadTime: 0, recoil: 0, spreadHip: 0, spreadAds: 0, adsFov: 72, pellets: 1, isSniper: false, isMelee: true },
+    { key: 'MELEE', name: '爪刀 (Karambit)', desc: '左鍵快斬 / 右鍵重擊', damage: 68, fireRate: 0.34, auto: false, magSize: 1, defaultReserve: 0, reloadTime: 0, recoil: 0, spreadHip: 0, spreadAds: 0, adsFov: 72, pellets: 1, isSniper: false, isMelee: true },
     { key: 'M134', name: 'M134 火神加特林機槍', desc: '7.62mm 6 管旋轉彈幕 / 電子彈道預判鏡', damage: 24, fireRate: 0.048, auto: true, magSize: 200, defaultReserve: 400, reloadTime: 2.8, recoil: 0.008, spreadHip: 0.036, spreadAds: 0.016, adsFov: 62, pellets: 1, isSniper: false, isMelee: false },
     { key: 'RPG7', name: 'RPG-7 戰術火箭筒', desc: '85mm 實體高爆火箭彈 / 光學測距拋物線鏡', damage: 360, fireRate: 1.5, auto: false, magSize: 1, defaultReserve: 8, reloadTime: 2.2, recoil: 0.055, spreadHip: 0.008, spreadAds: 0.002, adsFov: 48, pellets: 1, isSniper: false, isMelee: false, isRocket: true },
     { key: 'KAR98K', name: 'Karabiner 98k 栓動步槍', desc: '7.92mm 經典德式 4 倍 T 型十字鏡', damage: 135, fireRate: 0.9, auto: false, magSize: 5, defaultReserve: 35, reloadTime: 2.0, recoil: 0.032, spreadHip: 0.058, spreadAds: 0.0008, adsFov: 26, pellets: 1, isSniper: true, isMelee: false },
@@ -1121,8 +1144,8 @@
 
   // 近戰武器：兩把刀 + 一套格鬥連招
   const MELEE_TYPES = {
-    KARAMBIT:  { name: '爪刀 (Karambit)', slot: '[5] 爪刀', desc: '左鍵快斬 / 右鍵重擊 / [V] 甩刀檢視', fists: false },
-    BUTTERFLY: { name: '蝴蝶刀 (Balisong)', slot: '[5] 蝴蝶刀', desc: '左鍵快斬 / 右鍵重擊 / [V] 雙柄甩刀', fists: false },
+    KARAMBIT:  { name: '爪刀 (Karambit)', slot: '[5] 爪刀', desc: '左鍵快斬 / 右鍵重擊', fists: false },
+    BUTTERFLY: { name: '蝴蝶刀 (Balisong)', slot: '[5] 蝴蝶刀', desc: '左鍵快斬 / 右鍵重擊', fists: false },
     COMBO:     { name: '格鬥連招 (Combo)', slot: '[5] 格鬥', desc: '連按攻擊：上鉤拳 → 下鉤拳 → 爆摔', fists: true }
   };
   // 連招順序：在連招時間內再按一次就接下一招，第 3 招爆摔為終結技；停頓太久會從第 1 招重來
@@ -1580,7 +1603,7 @@
   let interiorColliders = [], interiorWallMeshes = [], interiorEnemies = [];
   const FH = 4.2; // 每層樓高
   let interiors = {}, curInt = null;
-  const keyring = { CELL: false, VAULT: false, ARMORY: false };
+  const keyring = { CELL: false, VAULT: false, ARMORY: false, VCODE: false, C4: false, HACK: false, WKEY_A: false, WKEY_B: false };
   let clouds = [];
   let holdProg = 0, holdTargetRef = null;
   let interiorExitPos = new THREE.Vector3(0, 0, 8.6);
@@ -2668,6 +2691,9 @@
   // 四個地標區都避開道路、建地、基地、裝甲車路線、撤離點、物資點與掩體
   const LM_SITES = { NE: [57, 58], SW: [-62, -62], S: [20, -72], W: [-64, -18] };
   const TORUS_BARB = new THREE.TorusGeometry(0.28, 0.035, 4, 10);
+  const extPlatforms = []; // 室外可站立的高台（哨塔）
+  const extLadders = [];   // 梯子：底部與頂部位置
+  const exteriorGroundAt = (x, z, cur) => { for (const p2 of extPlatforms) if (x > p2.minX && x < p2.maxX && z > p2.minZ && z < p2.maxZ && cur > p2.y - 1.2) return p2.y; return 0; };
   function buildLandmarks(key) {
     const zones = [];
     const matCache = {};
@@ -2699,16 +2725,35 @@
         dbox(cx, y - step / 2, cz - half, Math.hypot(half * 2, step), 0.1, 0.1, m, 0, 0, Math.atan2(step, half * 2) * (y / step % 2 ? 1 : -1));
       }
     };
+    // 哨塔：四支腳＋可站立的平台（護欄、頂棚、探照燈），梯子那一側留缺口；按 F 爬上／爬下
     const guardTower = (cx, cz, ry) => {
-      const conc = mat(0x6b6f76, { roughness: 0.9 }), dark = mat(0x1f2328), roof = mat(0x2b2f35);
-      [[-1.5, -1.5], [-1.5, 1.5], [1.5, -1.5], [1.5, 1.5]].forEach(([sx, sz]) => sbox(cx + sx, 4, cz + sz, 0.36, 8, 0.36, dark));
-      sbox(cx, 9.3, cz, 3.8, 2.6, 3.8, conc);
-      dbox(cx, 9.6, cz, 3.86, 0.8, 3.86, mat(0x0f172a, { roughness: 0.2, metalness: 0.5 }));
-      dbox(cx, 10.8, cz, 4.6, 0.3, 4.6, roof);
-      for (let y = 1; y < 8; y += 0.6) dbox(cx + 1.5, y, cz + 1.95, 0.6, 0.06, 0.06, dark);
+      const conc = mat(0x6b6f76, { roughness: 0.9 }), dark = mat(0x1f2328), roof = mat(0x2b2f35), PY = 8.3, H = 1.95;
+      [[-1.6, -1.6], [-1.6, 1.6], [1.6, -1.6], [1.6, 1.6]].forEach(([sx, sz]) => sbox(cx + sx, 4, cz + sz, 0.36, 8, 0.36, dark));
+      dbox(cx, PY - 0.15, cz, 4.2, 0.3, 4.2, conc);
+      extPlatforms.push({ minX: cx - H - 0.1, maxX: cx + H + 0.1, minZ: cz - H - 0.1, maxZ: cz + H + 0.1, y: PY });
+      // 梯子方向（四個方位中最接近 ry 反方向的一面）
+      const side = [[0, 1], [1, 0], [0, -1], [-1, 0]][((Math.round((ry + Math.PI) / (Math.PI / 2)) % 4) + 4) % 4];
+      const rail = (x, z, w, d) => sbox(x, PY + 0.55, z, w, 1.1, d, conc);
+      [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(([nx, nz]) => {
+        const isLadder = nx === side[0] && nz === side[1];
+        if (nx === 0) { if (isLadder) { rail(cx - 1.35, cz + nz * H, 1.3, 0.15); rail(cx + 1.35, cz + nz * H, 1.3, 0.15); } else rail(cx, cz + nz * H, 4.0, 0.15); }
+        else { if (isLadder) { rail(cx + nx * H, cz - 1.35, 0.15, 1.3); rail(cx + nx * H, cz + 1.35, 0.15, 1.3); } else rail(cx + nx * H, cz, 0.15, 4.0); }
+        if (isLadder) { // 梯口：看不見的擋板，避免不小心掉下去（按 F 才會爬下）
+          const gx = cx + nx * H, gz = cz + nz * H, hw = nx === 0 ? 0.75 : 0.1, hd = nx === 0 ? 0.1 : 0.75;
+          worldColliders.push({ minX: gx - hw, maxX: gx + hw, minY: PY, maxY: PY + 1.1, minZ: gz - hd, maxZ: gz + hd });
+        }
+      });
+      [[-1.9, -1.9], [-1.9, 1.9], [1.9, -1.9], [1.9, 1.9]].forEach(([sx, sz]) => sbox(cx + sx, PY + 1.4, cz + sz, 0.14, 2.8, 0.14, dark));
+      dbox(cx, PY + 2.9, cz, 4.6, 0.3, 4.6, roof);
+      // 梯子
+      const lx = cx + side[0] * 2.15, lz = cz + side[1] * 2.15, along = side[0] === 0;
+      [-0.3, 0.3].forEach(o => dbox(lx + (along ? o : 0), PY / 2, lz + (along ? 0 : o), 0.07, PY, 0.07, dark));
+      for (let y = 0.4; y < PY; y += 0.4) dbox(lx, y, lz, along ? 0.6 : 0.05, 0.05, along ? 0.05 : 0.6, dark);
+      extLadders.push({ bx: cx + side[0] * 2.9, bz: cz + side[1] * 2.9, tx: cx + side[0] * 1.1, tz: cz + side[1] * 1.1, y: PY });
+      // 探照燈
       const beam = place(new THREE.ConeGeometry(3.2, 16, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false }), cx + Math.sin(ry) * 6, 5.5, cz + Math.cos(ry) * 6, 0, ry, 0);
       beam.rotation.set(-Math.PI / 2 + 0.6, ry, 0, 'YXZ'); beam.castShadow = false; beam.receiveShadow = false;
-      dcyl(cx + Math.sin(ry) * 1.9, 10.2, cz + Math.cos(ry) * 1.9, 0.3, 0.3, 0.5, glow(0xfff7d6), 12, Math.PI / 2);
+      dcyl(cx + Math.sin(ry) * 1.9, PY + 1.3, cz + Math.cos(ry) * 1.9, 0.3, 0.3, 0.5, glow(0xfff7d6), 12, Math.PI / 2);
     };
 
     if (key === 'INDUSTRIAL') {
@@ -3127,7 +3172,7 @@
 
   function createWorld(stageCfg) {
     clearGroup(exteriorGroup);
-    worldColliders = []; wallMeshes = []; buildings = []; craters = []; bloodPools.length = 0;
+    worldColliders = []; wallMeshes = []; buildings = []; craters = []; bloodPools.length = 0; commsJamT = 0; extPlatforms.length = 0; extLadders.length = 0;
     batches = {};
 
     dirLight.color = new THREE.Color(stageCfg.sunColor);
@@ -3470,7 +3515,9 @@
       alarmTimer: 0, alarmBeepT: 0, tripCd: 0, jukeboxTimer: 0, jukeT: 0, flashT: 0, truck: null, neon: null, breach: null, prevX: 0
     };
     const stageMult = 1 + currentStageIdx * 0.15;
-    const tint = { POLICE: [0x475569, 0x1e3a8a, 0x3b5486], OFFICE: [0x52525b, 0x334155, 0x64748b], FIRE: [0x44403c, 0x7f1d1d, 0x6b4f4b], BAR: [0x3b2416, 0x451a03, 0x5b3a26] }[T];
+    const tint = { POLICE: [0x475569, 0x1e3a8a, 0x3b5486], OFFICE: [0x52525b, 0x334155, 0x64748b], FIRE: [0x44403c, 0x7f1d1d, 0x6b4f4b], BAR: [0x3b2416, 0x451a03, 0x5b3a26],
+      COMMS: [0x334155, 0x0c4a6e, 0x475569], LODGE: [0x5b4636, 0x6b4f3a, 0x7c5c43], BAZAAR: [0x8a6b45, 0x9a6b3f, 0xa47b4f], MUSEUM: [0x78716c, 0x57534e, 0xa8a29e],
+      CONTROL: [0x1e293b, 0x0f172a, 0x334155], LAB: [0x94a3b8, 0xcbd5e1, 0xe2e8f0], CELLBLOCK: [0x3f3f46, 0x27272a, 0x52525b], INFIRMARY: [0xcbd5e1, 0xe2e8f0, 0xf1f5f9] }[T] || [0x52525b, 0x334155, 0x64748b];
     const floorMat = new THREE.MeshStandardMaterial({ map: pbrConcrete.map, color: tint[0], roughness: 0.78 });
     const wallMat = new THREE.MeshStandardMaterial({ map: pbrConcrete.map, color: tint[1], roughness: 0.88 });
     const partMat = new THREE.MeshStandardMaterial({ map: pbrConcrete.map, color: tint[2], roughness: 0.85 });
@@ -3643,7 +3690,7 @@
       I.lasersOn = true;
     };
 
-    const partFloors = { POLICE: [0, 1, 2], OFFICE: [0, 1, 2], FIRE: [1], BAR: [1] }[T] || [];
+    const partFloors = { POLICE: [0, 1, 2], OFFICE: [0, 1, 2], FIRE: [1], BAR: [1], COMMS: [0, 1], LODGE: [0, 1, 2], BAZAAR: [0, 1], MUSEUM: [0, 1], CONTROL: [0, 1, 2], LAB: [0, 1], CELLBLOCK: [1, 2], INFIRMARY: [0, 1] }[T] || [];
     partFloors.filter(k => k < floors).forEach(addPartitions);
 
     if (T === 'POLICE') {
@@ -3673,7 +3720,7 @@
       cellDoor.position.set(-5.5, 0, -6.2); g.add(cellDoor);
       const cellCol = { minX: -6.5, maxX: -4.5, minY: 0, maxY: 3.9, minZ: -6.3, maxZ: -6.1 }; I.colliders.push(cellCol);
       let cellOpen = false;
-      addInter({ x: -5.5, y: 0, z: -5.1, r: 1.6, hold: 2.5, once: true, icon: 'lock', label: () => '用牢房鑰匙打開牢房鐵門', can: () => keyring.CELL ? true : '牢房上鎖：需要【牢房鑰匙】（酒吧黑市線人）', done: () => {
+      addInter({ x: -5.5, y: 0, z: -5.1, r: 1.6, hold: 2.5, once: true, icon: 'lock', label: () => '用牢房鑰匙打開牢房鐵門', can: () => keyring.CELL ? true : `牢房上鎖：需要【牢房鑰匙】（${keyHint('CELL')}）`, done: () => {
         cellOpen = true; cellDoor.position.set(-7.4, 0, -6.4); rmFrom(I.colliders, cellCol); sfx.playDoor();
         pushRadio('🔓 牢房鐵門已開啟！可以進去審訊犯人', 'good');
       } });
@@ -3681,7 +3728,8 @@
         const pm = createPrisonerMesh(); pm.position.set(px, 0, pz); g.add(pm);
         addInter({ x: px, y: 0, z: pz, r: 1.9, hold: 2.0, once: true, icon: 'talk', label: () => `審訊 ${label}`, can: () => cellOpen ? true : '犯人被關在牢房內', done: () => {
           pm.rotation.x = -0.25;
-          if (id === 'A') { keyring.ARMORY = true; gainLoot(500, `${label}的口供`); pushRadio('🔢 取得【軍械密碼】！可開啟消防局 1F 軍械庫', 'good'); }
+          if (id === 'A' && hasStageKey('ARMORY') && STAGE_KEYS[currentStageIdx].ARMORY.includes('警察局')) { keyring.ARMORY = true; gainLoot(500, `${label}的口供`); pushRadio('🔢 取得【軍械密碼】！可開啟消防局 1F 軍械庫', 'good'); }
+          else if (id === 'A') { gainLoot(700, `${label}的口供`); }
           else { gainLoot(500, `${label}的藏錢地點`); player.medkits += 1; }
         } });
       });
@@ -3697,8 +3745,8 @@
       // 2F 東房：證物室（總裁金庫磁卡）
       box(10.4, y1, -6, 1.0, 2.4, 6, metalMat);
       addInter({ x: 9.3, y: y1, z: -6, r: 1.7, hold: 2.0, once: true, icon: 'key', label: () => '搜索證物櫃', done: () => {
-        keyring.VAULT = true; gainLoot(300, '證物室扣押現金');
-        pushRadio('💳 取得【總裁金庫磁卡】！可開啟企業辦公室 3F 總裁金庫', 'good');
+        if (hasStageKey('VAULT')) { keyring.VAULT = true; pushRadio('💳 取得【總裁金庫磁卡】！可開啟企業辦公室 3F 總裁金庫', 'good'); }
+        gainLoot(hasStageKey('VAULT') ? 300 : 600, '證物室扣押現金');
       } });
       addEnemy(5, y1, -6, false);
       // 2F 西房：審訊室
@@ -3765,8 +3813,11 @@
       // 第一關限定：金庫裡的物資箱（金庫門打開後才出現），打開固定獲得 $3000
       const vaultCrate = currentStageIdx === 0 ? createSupplyCrateMesh(0x7c5a12, 'VAULT', '#fde047') : null;
       if (vaultCrate) { vaultCrate.position.set(-8.2, y2, -8.9); vaultCrate.rotation.y = 0.2; vaultCrate.visible = false; g.add(vaultCrate); }
-      addInter({ x: -8.5, y: y2, z: -8.3, r: 1.7, hold: 3.0, once: true, icon: 'lock', label: () => '刷磁卡開啟總裁金庫', can: () => keyring.VAULT ? true : '金庫上鎖：需要【總裁金庫磁卡】（警察局 2F 證物室）', done: () => {
-        vault.rotation.y = -1.3; sfx.playDoor(); gainLoot(1500, '總裁金庫'); player.medkits += 2;
+      // 金庫開法每關不同：1 刷磁卡、2 輸入密碼、3 C4 炸開、4 晶片駭入（觸發警報）、5 雙鑰匙同時轉動
+      const vaultPos = new THREE.Vector3(-8.5, y2, -8.6);
+      const openVault = (fling = false) => {
+        vault.rotation.y = fling ? -1.75 : -1.3; sfx.playDoor();
+        gainLoot(1500 + currentStageIdx * 300, '總裁金庫'); player.medkits += 2;
         if (!vaultCrate) return;
         vaultCrate.visible = true;
         pushRadio('💰 金庫裡有一個物資箱！靠近按住 F 打開', 'good');
@@ -3776,7 +3827,31 @@
           player.lootValue += 3000; tacticalFunds += 3000; sfx.playLoot(); haptics.pulse(40, true);
           pushRadio('💰 打開金庫物資箱，獲得 $3000！', 'good');
         } });
-      } });
+      };
+      const VM = [
+        { hold: 3.0, label: '刷磁卡開啟總裁金庫', need: ['VAULT'], lock: () => `金庫上鎖：需要【總裁金庫磁卡】（${keyHint('VAULT')}）`, done: () => openVault() },
+        { hold: 3.5, label: '在數字鍵盤輸入密碼開啟金庫', need: ['VCODE'], lock: () => `密碼鎖：需要【金庫密碼】（${keyHint('VCODE')}）`, done: () => { sfx.playBeep(1200, 0.08); openVault(); } },
+        { hold: 2.0, label: '安裝 C4 炸開金庫（5 秒後引爆，快退開！）', need: ['C4'], lock: () => `厚重金庫門：需要【C4 炸藥】（${keyHint('C4')}）`, done: () => {
+          keyring.C4 = false; I.c4Fuse = 5; I.c4Beep = 0;
+          const c4 = deco(new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.25, 0.12), new THREE.MeshStandardMaterial({ color: 0x4d7c0f })), -8.5, y2 + 1.3, -9.3); I.c4Mesh = c4;
+          pushRadio('🧨 C4 已安裝！5 秒後引爆，快離開金庫門前！', 'warn');
+        } },
+        { hold: 8.0, label: '插入破解晶片駭入金庫電子鎖（8 秒，會觸發警報）', need: ['HACK'], lock: () => `電子鎖：需要【破解晶片】（${keyHint('HACK')}）`, done: () => {
+          I.alarmTimer = 30; pushRadio('💾 金庫電子鎖已破解！但觸發了警報，室內敵軍全面警戒 30 秒', 'warn'); openVault();
+        } },
+        { hold: 3.0, label: '同時轉動兩把典獄長鑰匙開啟金庫', need: ['WKEY_A', 'WKEY_B'], lock: () => `雙鎖金庫：需要【典獄長鑰匙 A】（${keyHint('WKEY_A')}）＋【B】（${keyHint('WKEY_B')}）`, done: () => openVault() }
+      ][currentStageIdx] || null;
+      if (VM) addInter({ x: -8.5, y: y2, z: -8.3, r: 1.7, hold: VM.hold, once: true, icon: 'lock', label: () => VM.label, can: () => VM.need.every(k => keyring[k]) ? true : VM.lock(), done: VM.done });
+      I.tick = (dt) => { // C4 倒數與爆炸
+        if (!(I.c4Fuse > 0)) return;
+        I.c4Fuse -= dt; I.c4Beep -= dt;
+        if (I.c4Beep <= 0) { I.c4Beep = I.c4Fuse < 1.5 ? 0.18 : 0.6; sfx.playBeep(1500, 0.05); }
+        if (I.c4Fuse <= 0) {
+          if (I.c4Mesh) I.c4Mesh.visible = false;
+          triggerExplosion(vaultPos.clone().setY(y2 + 1.0), { radius: 4.5, dmg: 260, hurtPlayer: true });
+          pushRadio('💥 C4 引爆！金庫門被炸開', 'good'); openVault(true);
+        }
+      };
       addEnemy(-6.5, y2, -3.5, true);
       box(6, y2, -6, 2.4, 1, 1.2, woodMat); monitor(6, y2 + 1, -6);
       lootCrate(9.6, y2, -9, 600, '秘書室保險箱');
@@ -3811,7 +3886,7 @@
       const cage = new THREE.Group();
       for (let lx = -2.4; lx <= 2.41; lx += 0.3) { const bar = new THREE.Mesh(new THREE.BoxGeometry(0.04, 2.4, 0.04), steelMat); bar.position.set(lx, 1.2, 0); cage.add(bar); }
       cage.position.set(4, 0, -8.8); g.add(cage);
-      addInter({ x: 4, y: 0, z: -7.8, r: 1.7, hold: 3.0, once: true, icon: 'lock', label: () => '輸入密碼開啟軍械庫', can: () => keyring.ARMORY ? true : '軍械庫上鎖：需要【軍械密碼】（審訊警察局犯人）', done: () => {
+      addInter({ x: 4, y: 0, z: -7.8, r: 1.7, hold: 3.0, once: true, icon: 'lock', label: () => '輸入密碼開啟軍械庫', can: () => keyring.ARMORY ? true : `軍械庫上鎖：需要【軍械密碼】（${keyHint('ARMORY')}）`, done: () => {
         cage.position.y = 2.3; openArmory();
       } });
       gasTank(-1.4, 0, -9.3); gasTank(-0.8, 0, -9.3); gasTank(-10.2, 0, -9.2);
@@ -3853,10 +3928,14 @@
       I.neon = addProp('NEON', neonMesh, -10.66, 2.7, 0, 1);
       const npc = createHumanoidMesh(0x6d28d9, 0xa855f7, false, 'CIVILIAN');
       npc.position.set(-9.6, 0, 6.8); npc.rotation.y = Math.PI / 2; g.add(npc);
-      addInter({ x: -8.7, y: 0, z: 6.8, r: 1.7, hold: 2.0, once: true, icon: 'talk', label: () => '黑市線人：購買【牢房鑰匙】($300)', can: () => tacticalFunds >= 300 ? true : '線人：「錢不夠就別來煩我。」（需要 $300）', done: () => {
-        tacticalFunds -= 300; keyring.CELL = true; sfx.playLoot();
-        pushRadio('🔑 取得【牢房鑰匙】！可開啟警察局 1F 拘留室', 'good');
-      } });
+      addInter({ x: -8.7, y: 0, z: 6.8, r: 1.7, hold: 2.0, once: true, icon: 'talk',
+        label: () => hasStageKey('C4') ? '黑市線人：購買【C4 炸藥】($450)' : '黑市線人：購買【牢房鑰匙】($300)',
+        can: () => { const price = hasStageKey('C4') ? 450 : 300; if (!hasStageKey('C4') && !hasStageKey('CELL')) return '線人：「這一區我沒貨。」'; if (hasStageKey('C4') && keyring.C4) return '你已經有 C4 了'; return tacticalFunds >= price ? true : `線人：「錢不夠就別來煩我。」（需要 $${price}）`; },
+        done: () => {
+          if (hasStageKey('C4')) { tacticalFunds -= 450; keyring.C4 = true; pushRadio('🧨 取得【C4 炸藥】！可炸開企業辦公室 3F 總裁金庫', 'good'); }
+          else { tacticalFunds -= 300; keyring.CELL = true; pushRadio('🔑 取得【牢房鑰匙】！可開啟警察局 1F 拘留室', 'good'); }
+          sfx.playLoot();
+        } });
       gasTank(3, 0, -9.3);
       lootCrate(-9.5, 0, -6.5, 580, '酒吧金庫現金箱');
       addEnemy(-2, 0, -3, false); addEnemy(4.5, 0, 0.3, false);
@@ -3870,6 +3949,277 @@
       box(9, y1, -8.5, 3, 1.5, 2, woodMat);
       gasTank(5, y1, -9.3);
       addEnemy(7, y1, -4, false);
+    } else if (T === 'COMMS') {
+      // ===== 通訊機房：伺服器機櫃、無線電室、2F 解密主機與干擾器 =====
+      const rackMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.5, metalness: 0.6 });
+      const rack = (x, y, z, len) => {
+        box(x, y, z, 0.8, 2.2, len, rackMat);
+        for (let i = 0; i < 10; i++) deco(new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.04, 0.06), new THREE.MeshBasicMaterial({ color: [0x22c55e, 0x38bdf8, 0xf59e0b][i % 3] })), x + 0.41, y + 0.3 + (i % 5) * 0.38, z - len / 2 + 0.3 + Math.floor(i / 5) * (len - 0.6));
+      };
+      // 1F 大廳：值班台、柴油發電機
+      box(-3, 0, 3.2, 4, 1.0, 1, metalMat); monitor(-3.8, 1.0, 3.3, Math.PI); monitor(-2.2, 1.0, 3.3, Math.PI);
+      box(-9.6, 0, 4, 2, 1.6, 3, new THREE.MeshStandardMaterial({ color: 0x3f6212, roughness: 0.6, metalness: 0.4 }));
+      gasTank(-9.6, 0, 6.4); distBox(-10.75, 0, 8.6);
+      addEnemy(-6.5, 0, 1.5, false); addEnemy(2.5, 0, 4.5, false);
+      // 1F 西房：伺服器機房
+      rack(-9.2, 0, -6, 6); rack(-6.6, 0, -6, 6); rack(-4, 0, -6, 6);
+      lootCrate(-1.2, 0, -9, 450, '機房備用金');
+      addEnemy(-2, 0, -4, false);
+      // 1F 東房：無線電室
+      box(3.5, 0, -8.8, 5, 1.0, 1.2, woodMat); monitor(2.5, 1.0, -8.8); monitor(4.5, 1.0, -8.8);
+      deco(new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.5, 0.4), metalMat), 9.5, 1.25, -9.4);
+      extinguisher(10.4, 0, -3);
+      addEnemy(7.5, 0, -5, true);
+      // 2F：雷射防線
+      addLaserLine(1); powerBox(-0.8, y1 + 2.4, 9.58);
+      addEnemy(-5, y1, 4, false);
+      // 2F 西房：解密主機（第 2 關金庫密碼）
+      box(-8, y1, -9.2, 4, 1.6, 1, rackMat); monitor(-9, y1 + 1.6, -9.0); monitor(-7, y1 + 1.6, -9.0);
+      addInter({ x: -8, y: y1, z: -7.8, r: 1.8, hold: 4.0, once: true, icon: 'use', label: () => hasStageKey('VCODE') ? '解密主機：破解總裁金庫密碼' : '解密主機：下載加密情報', done: () => {
+        if (hasStageKey('VCODE')) { keyring.VCODE = true; gainLoot(400, '加密情報'); pushRadio('🔐 取得【金庫密碼】！可開啟企業辦公室 3F 總裁金庫', 'good'); }
+        else gainLoot(800, '加密情報');
+      } });
+      addEnemy(-4, y1, -4, true);
+      // 2F 東房：干擾器（癱瘓室外敵軍通訊 60 秒：開火變慢）
+      box(7, y1, -9, 3, 2.0, 1.2, rackMat);
+      const dish = deco(new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.15, 0.3, 16), steelMat), 7, y1 + 2.4, -9); dish.rotation.x = 0.6;
+      addInter({ x: 7, y: y1, z: -7.6, r: 1.8, hold: 3.0, once: true, icon: 'power', label: () => '啟動通訊干擾器（室外敵軍開火變慢 60 秒）', done: () => { startCommsJam(60); } });
+      lootCrate(10, y1, -3, 520, '通訊官保險箱');
+      addEnemy(4, y1, -4, false);
+    } else if (T === 'LODGE') {
+      // ===== 山屋旅館：壁爐大廳、餐廳、廚房、客房、老闆房 =====
+      const stoneMat = new THREE.MeshStandardMaterial({ map: pbrConcrete.map, color: 0x6b6560, roughness: 0.95 });
+      const fabric = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95 });
+      const bed = (x, y, z) => { box(x, y, z, 1.4, 0.55, 2.2, woodMat); deco(new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.12, 2.0), fabric(0xe5e7eb)), x, y + 0.61, z); deco(new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.14, 0.4), fabric(0xf8fafc)), x, y + 0.74, z - 0.75); };
+      // 1F 大廳：石砌壁爐（可取暖回血）、沙發、櫃台
+      box(-10.2, 0, 4, 1.2, 3.0, 3, stoneMat);
+      deco(new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.7, 1.4), new THREE.MeshBasicMaterial({ color: 0xf97316 })), -9.55, 0.55, 4);
+      const fireL = new THREE.PointLight(0xff7a1a, 1.4, 9); fireL.position.set(-9, 1, 4); g.add(fireL);
+      addInter({ x: -8.6, y: 0, z: 4, r: 1.8, hold: 2.0, cdMax: 40, icon: 'use', label: () => '在壁爐旁取暖（HP +40）', done: () => { player.hp = Math.min(player.maxHp, player.hp + 40); sfx.playLoot(); pushRadio('🔥 壁爐取暖，HP +40', 'good'); } });
+      box(-6, 0, 6.5, 2.6, 0.8, 1, fabric(0x7c2d12)); box(-3, 0, 4.2, 1.6, 0.45, 1, woodMat);
+      box(2.5, 0, 2.5, 3.2, 1.1, 0.9, woodMat);
+      addEnemy(-5, 0, 1.5, false); addEnemy(3.5, 0, 5, false);
+      // 1F 西房：餐廳
+      [[-8, -6], [-3.5, -6]].forEach(([x, z]) => { box(x, 0, z, 2.2, 0.8, 1.4, woodMat); bottle(x - 0.4, 0.8, z, 0x7f1d1d); bottle(x + 0.4, 0.8, z, 0x166534); });
+      lootCrate(-9.6, 0, -9, 420, '餐廳收銀機');
+      addEnemy(-5.5, 0, -3.5, false);
+      // 1F 東房：廚房（瓦斯桶小心引爆）
+      box(5, 0, -9.3, 6, 1.0, 0.9, steelMat); box(10.3, 0, -6, 0.9, 1.0, 5, steelMat);
+      gasTank(2.2, 0, -9.3); gasTank(10.3, 0, -2.6); extinguisher(1.2, 0, -3);
+      addEnemy(6, 0, -4.5, false);
+      // 2F：客房
+      bed(-9, y1, -7); bed(-3.5, y1, -7); bed(3.5, y1, -7); bed(9, y1, -7);
+      box(-4, y1, 4.5, 2.4, 0.8, 1, woodMat);
+      lootCrate(10, y1, -3, 480, '客房保險箱');
+      addEnemy(-6, y1, -3.5, true); addEnemy(6, y1, -3.5, false); addEnemy(-2, y1, 3, false);
+      // 3F 西房：畫作後的暗格保險箱
+      deco(new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.1), new THREE.MeshBasicMaterial({ map: createSignTexture('山景畫', '#14532d', '#fef3c7', '#a16207') })), -6, y2 + 1.8, -9.68);
+      addInter({ x: -6, y: y2, z: -8.6, r: 1.8, hold: 3.0, once: true, icon: 'loot', label: () => '掀開畫作，撬開暗格保險箱', done: () => { gainLoot(750, '暗格保險箱'); player.medkits++; } });
+      addEnemy(-4, y2, -4, true);
+      // 3F 東房：老闆房（第 2 關的牢房鑰匙）
+      box(7, y2, -9, 2.6, 0.9, 1.2, woodMat); bed(10, y2, -6);
+      addInter({ x: 7, y: y2, z: -7.8, r: 1.8, hold: 2.0, once: true, icon: 'key', label: () => '搜索老闆的書桌抽屜', done: () => {
+        if (hasStageKey('CELL')) { keyring.CELL = true; pushRadio('🔑 取得【牢房鑰匙】！可開啟警察局 1F 拘留室', 'good'); }
+        gainLoot(300, '老闆的私房錢');
+      } });
+      addEnemy(4, y2, -4, false); addEnemy(0, y2, 4, false);
+    } else if (T === 'BAZAAR') {
+      // ===== 集市商行：攤位大廳、倉庫、軍火販子、2F 商人辦公室 =====
+      const rug = (x, y, z, w2, d2, c) => { const m = deco(new THREE.Mesh(new THREE.PlaneGeometry(w2, d2), new THREE.MeshStandardMaterial({ color: c, roughness: 1 })), x, y + 0.02, z); m.rotation.x = -Math.PI / 2; };
+      const potMat = new THREE.MeshStandardMaterial({ color: 0xa0522d, roughness: 0.9 });
+      const stall = (x, y, z, c) => {
+        box(x, y, z, 2.6, 0.9, 1.1, woodMat);
+        for (let k = 0; k < 3; k++) deco(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.45, 10), potMat), x - 0.8 + k * 0.8, y + 1.12, z);
+        deco(new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.06, 1.6), new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 })), x, y + 2.3, z);
+      };
+      // 1F 大廳：攤位、地毯、燈籠
+      rug(-3, 0, 4, 4, 3, 0x9f1239); stall(-7.5, 0, 2.5, 0xb91c1c); stall(2.5, 0, 2.8, 0x1d4ed8);
+      for (let k = 0; k < 3; k++) deco(new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfbbf24 })), -6 + k * 4, 3.4, 5.5);
+      addEnemy(-4.5, 0, 0.8, false); addEnemy(3.5, 0, 6, false);
+      // 1F 西房：倉庫（貨箱、麻袋）
+      box(-9.5, 0, -8.6, 2.2, 1.6, 2, woodMat); box(-6.6, 0, -9, 1.6, 1.0, 1.4, woodMat); box(-9.6, 0, -4.5, 1.4, 0.8, 1.4, new THREE.MeshStandardMaterial({ color: 0xc2a477, roughness: 1 }));
+      lootCrate(-3, 0, -9, 500, '走私貨箱');
+      addEnemy(-5, 0, -4, false);
+      // 1F 東房：軍火販子（C4 炸藥、彈藥補給）
+      const dealer = createHumanoidMesh(0x92400e, 0xfbbf24, false, 'CIVILIAN'); dealer.position.set(9, 0, -6); dealer.rotation.y = -Math.PI / 2; g.add(dealer);
+      box(7.6, 0, -6, 0.9, 1.0, 3, woodMat);
+      addInter({ x: 6.6, y: 0, z: -6, r: 1.8, hold: 1.5, once: true, icon: 'talk', label: () => '軍火販子：購買【C4 炸藥】($400)', can: () => !hasStageKey('C4') ? '販子：「這裡沒有你要的東西。」' : (keyring.C4 ? '你已經有 C4 了' : (tacticalFunds >= 400 ? true : '販子：「沒錢免談。」（需要 $400）')), done: () => {
+        tacticalFunds -= 400; keyring.C4 = true; sfx.playLoot(); pushRadio('🧨 取得【C4 炸藥】！可炸開企業辦公室 3F 總裁金庫', 'good');
+      } });
+      addInter({ x: 6.6, y: 0, z: -3.6, r: 1.6, hold: 1.2, cdMax: 30, icon: 'use', label: () => '軍火販子：補滿目前武器彈藥 ($200)', can: () => tacticalFunds >= 200 ? true : '需要 $200', done: () => {
+        tacticalFunds -= 200; const w2 = getActiveWeaponDef(), sl = player.inventory[player.activeSlot]; if (!w2.isMelee) sl.reserve = Math.max(sl.reserve, w2.defaultReserve); sfx.playLoot(); updateAmmoHud(); pushRadio('🔫 彈藥已補滿', 'good');
+      } });
+      addEnemy(3, 0, -4, true);
+      // 2F：商人辦公室與帳房
+      rug(-5, y1, -6, 5, 3.5, 0x1e3a8a); box(-5, y1, -8.6, 3, 0.9, 1.2, woodMat);
+      lootCrate(-9.6, y1, -9, 720, '商人帳房保險箱');
+      addEnemy(-7, y1, -4, true); addEnemy(-3, y1, 3, false);
+      box(5, y1, -9.2, 4, 2.2, 1, woodMat); gasTank(9.8, y1, -9.3);
+      lootCrate(9.6, y1, -3, 480, '香料商人錢箱');
+      addEnemy(5, y1, -4.5, false);
+    } else if (T === 'MUSEUM') {
+      // ===== 古物博物館：展示櫃（偷古物會觸發警報）、雕像廳、保全室、2F 修復工作室 =====
+      const gold = new THREE.MeshStandardMaterial({ color: 0xd4a017, metalness: 0.9, roughness: 0.25 });
+      const marble = new THREE.MeshStandardMaterial({ color: 0xe7e5e4, roughness: 0.35 });
+      const showcase = (x, y, z, name, value) => {
+        box(x, y, z, 1.1, 0.9, 1.1, marble);
+        const art = deco(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 0.5, 12), gold), x, y + 1.15, z);
+        glassPanel(x, y + 0.9, z + 0.56, 1.1, 0.8, 0.04, false); glassPanel(x, y + 0.9, z - 0.56, 1.1, 0.8, 0.04, false);
+        addInter({ x, y, z: z + 1.2, r: 1.5, hold: 2.0, once: true, icon: 'loot', label: () => `撬開展示櫃取走【${name}】`, done: () => {
+          art.visible = false; gainLoot(value, name);
+          if (!I.museumAlarmOff) { I.alarmTimer = 22; pushRadio('🚨 展示櫃警報響起！室內敵軍全面警戒 22 秒（先到保全室關閉警報）', 'warn'); }
+        } });
+      };
+      // 1F 大廳：三座展示櫃
+      showcase(-6, 0, 3, '黃金聖杯', 380); showcase(-2, 0, 3, '古代金冠', 420); showcase(2.5, 0, 3, '王朝金幣', 360);
+      addEnemy(-4, 0, 6.5, false); addEnemy(3.5, 0, 6.8, false);
+      // 1F 西房：雕像廳
+      [[-9, -7], [-6, -7], [-3, -7]].forEach(([x, z]) => { box(x, 0, z, 1.0, 1.0, 1.0, marble); deco(new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.3, 1.4, 10), marble), x, 1.7, z); deco(new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 8), marble), x, 2.6, z); });
+      addEnemy(-5, 0, -3.5, true);
+      // 1F 東房：保全室（關閉展場警報）
+      box(6, 0, -9.2, 4, 1.0, 1, metalMat); monitor(5, 1.0, -9.0); monitor(7, 1.0, -9.0);
+      addInter({ x: 6, y: 0, z: -7.9, r: 1.8, hold: 2.5, once: true, icon: 'power', label: () => '保全主機：關閉展場警報', done: () => { I.museumAlarmOff = true; I.alarmTimer = 0; pushRadio('🔕 展場警報已關閉，可以安心取走古物', 'good'); } });
+      addEnemy(4, 0, -4, false);
+      // 2F：雷射防線
+      addLaserLine(1); powerBox(-0.8, y1 + 2.4, 9.58);
+      // 2F 西房：修復工作室
+      box(-6, y1, -8.8, 4, 0.9, 1.3, woodMat); deco(new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.5, 0.4), gold), -6.5, y1 + 1.15, -8.8);
+      lootCrate(-9.6, y1, -3, 560, '修復室古董箱');
+      addEnemy(-4, y1, -4, false); addEnemy(-6, y1, 3.5, false);
+      // 2F 東房：館長室
+      box(6, y1, -8.8, 3, 0.9, 1.3, woodMat); monitor(6, y1 + 0.9, -8.8);
+      lootCrate(9.6, y1, -9, 800, '館長私人收藏');
+      addEnemy(5, y1, -4.5, true);
+    } else if (T === 'CONTROL') {
+      // ===== 發射指揮中心：大型螢幕牆、會議室、發電機房、伺服器樓層、3F 主控台 =====
+      const screenWall = (y) => { const m = deco(new THREE.Mesh(new THREE.PlaneGeometry(8, 2.2), new THREE.MeshBasicMaterial({ map: createSignTexture('LAUNCH  T-00:42', '#020617', '#38bdf8', '#0ea5e9') })), 0, y + 2.3, -1.32); return m; };
+      // 1F 大廳：操作台
+      screenWall(0);
+      [-3, 0, 3].forEach(x => { box(x, 0, 2.5, 2.2, 0.9, 1, metalMat); monitor(x - 0.5, 0.9, 2.5, Math.PI); monitor(x + 0.5, 0.9, 2.5, Math.PI); });
+      addEnemy(-5, 0, 5, false); addEnemy(4, 0, 6, false);
+      // 1F 西房：簡報室
+      box(-5.5, 0, -6, 4.5, 0.8, 1.8, woodMat);
+      lootCrate(-9.6, 0, -9, 450, '簡報室機密文件');
+      addEnemy(-3, 0, -3.5, false);
+      // 1F 東房：發電機房
+      box(6, 0, -8.6, 4, 2.0, 2, new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.5, roughness: 0.4 }));
+      gasTank(9.8, 0, -9.3); gasTank(9.8, 0, -4); distBox(10.75, 0, -2.6);
+      addEnemy(4, 0, -4, true);
+      // 2F：伺服器樓層＋雷射
+      addLaserLine(1); powerBox(0.8, y1 + 2.4, 9.58);
+      [-9, -6.5].forEach(x => box(x, y1, -6, 0.8, 2.2, 6, darkMat));
+      lootCrate(-3, y1, -9, 520, '伺服器維修箱');
+      addEnemy(-3.5, y1, -4, false); addEnemy(6, y1, -5, false); addEnemy(0, y1, 4, true);
+      // 3F：主控台（第 4 關軍械密碼）、無人機中斷
+      screenWall(y2);
+      box(-6, y2, -8.8, 4, 1.0, 1.2, metalMat); monitor(-7, y2 + 1.0, -8.7); monitor(-5, y2 + 1.0, -8.7);
+      addInter({ x: -6, y: y2, z: -7.5, r: 1.8, hold: 3.0, once: true, icon: 'key', label: () => hasStageKey('ARMORY') ? '主控台：下載軍械庫密碼' : '主控台：下載發射資料', done: () => {
+        if (hasStageKey('ARMORY')) { keyring.ARMORY = true; pushRadio('🔢 取得【軍械密碼】！可開啟消防局 1F 軍械庫', 'good'); }
+        gainLoot(450, '發射資料');
+      } });
+      box(6, y2, -8.8, 3, 1.0, 1.2, metalMat);
+      addInter({ x: 6, y: y2, z: -7.5, r: 1.8, hold: 3.0, once: true, icon: 'power', label: () => '中斷敵軍無人機與通訊（室外敵軍開火變慢 60 秒）', done: () => { startCommsJam(60); } });
+      lootCrate(9.6, y2, -3, 750, '指揮官保險箱');
+      addEnemy(-4, y2, -4, true); addEnemy(4, y2, -4, true);
+    } else if (T === 'LAB') {
+      // ===== 研究實驗室：消毒區、標本槽、化學品倉庫、2F 保全室與研究室 =====
+      const tankGlass = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.05, transparent: true, opacity: 0.4, emissive: 0x14532d });
+      const bench = (x, y, z) => { box(x, y, z, 2.6, 0.95, 1.1, new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.3 })); bottle(x - 0.6, y + 0.95, z, 0x0ea5e9); bottle(x, y + 0.95, z, 0xa855f7); bottle(x + 0.6, y + 0.95, z, 0x22c55e); };
+      // 1F 大廳：消毒走道、實驗桌、腎上腺素站
+      glassPanel(-2, 0, 5.5, 0.06, 2.4, 3); glassPanel(2, 0, 5.5, 0.06, 2.4, 3);
+      bench(-6.5, 0, 2.5); bench(3.5, 0, 2.2);
+      addInter({ x: -9.4, y: 0, z: 5.5, r: 1.6, hold: 1.5, cdMax: 45, icon: 'use', label: () => '醫療站：注射腎上腺素（HP +20、20 秒加速）', done: () => { player.hp = Math.min(player.maxHp, player.hp + 20); player.energyTimer = 20; player.stamina = 100; sfx.playBeep(880, 0.1); pushRadio('💉 腎上腺素！HP +20、20 秒內衝刺不耗體力', 'good'); } });
+      box(-10.3, 0, 5.5, 0.8, 1.8, 1.2, new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 }));
+      addEnemy(-4, 0, 6, false); addEnemy(5, 0, 5.5, false);
+      // 1F 西房：標本槽
+      [-9, -6.5, -4].forEach(x => { const t2 = deco(new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 2.2, 16), tankGlass), x, 1.3, -8.5); I.colliders.push({ minX: x - 0.6, maxX: x + 0.6, minY: 0, maxY: 2.4, minZ: -9.1, maxZ: -7.9 }); I.walls.push(t2); deco(new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.2, 16), steelMat), x, 0.1, -8.5); });
+      addEnemy(-6, 0, -4, true);
+      // 1F 東房：化學品倉庫（易爆）
+      gasTank(2.2, 0, -9.3); gasTank(3, 0, -9.3); gasTank(10.2, 0, -5); extinguisher(10.4, 0, -2.5);
+      box(6.5, 0, -9.2, 3.5, 2.0, 0.9, steelMat);
+      addEnemy(5, 0, -4.5, false);
+      // 2F 西房：保全室（第 4 關破解晶片）
+      box(-6, y1, -9, 4, 1.0, 1, metalMat); monitor(-7, y1 + 1.0, -8.9); monitor(-5, y1 + 1.0, -8.9);
+      addInter({ x: -6, y: y1, z: -7.7, r: 1.8, hold: 2.5, once: true, icon: 'key', label: () => '搜索保全室裝備櫃', done: () => {
+        if (hasStageKey('HACK')) { keyring.HACK = true; pushRadio('💾 取得【破解晶片】！可駭入企業辦公室 3F 總裁金庫', 'good'); }
+        gainLoot(350, '保全室裝備');
+      } });
+      addEnemy(-4, y1, -4, true); addEnemy(-5, y1, 3.5, false);
+      // 2F 東房：研究室
+      bench(5, y1, -8.6);
+      lootCrate(9.6, y1, -3, 700, '研究員機密樣本');
+      addEnemy(5, y1, -4.5, false);
+    } else if (T === 'CELLBLOCK') {
+      // ===== 牢房區：警衛室、兩側牢房（可釋放囚犯擾亂敵軍）、食堂、3F 典獄長室 =====
+      const cellRow = (y, x0, x1) => { for (let x = x0; x <= x1; x += 0.36) { if (Math.abs(x - (x0 + x1) / 2) < 0.6) continue; deco(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, FH - 0.3, 6), steelMat), x, y + (FH - 0.3) / 2, -6); } I.colliders.push({ minX: x0, maxX: x1, minY: y, maxY: y + FH - 0.3, minZ: -6.1, maxZ: -5.9 }); };
+      const cot = (x, y, z) => box(x, y, z, 1.8, 0.5, 0.8, new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.7 }));
+      // 1F 大廳：警衛室（第 5 關牢房鑰匙）
+      box(-3, 0, 3, 4, 1.0, 1, metalMat); monitor(-3.8, 1.0, 3.1, Math.PI); monitor(-2.2, 1.0, 3.1, Math.PI);
+      box(-10.3, 0, 5, 0.8, 2.0, 2.4, steelMat);
+      addInter({ x: -9.3, y: 0, z: 5, r: 1.7, hold: 2.0, once: true, icon: 'key', label: () => '打開警衛室鑰匙櫃', done: () => {
+        if (hasStageKey('CELL')) { keyring.CELL = true; pushRadio('🔑 取得【牢房鑰匙】！可開啟警察局 1F 拘留室', 'good'); }
+        gainLoot(250, '警衛室零錢');
+      } });
+      addEnemy(-6, 0, 1.5, false); addEnemy(3, 0, 5.5, true);
+      // 1F 西／東：牢房
+      [[-10.6, -0.6], [0.6, 10.6]].forEach(([x0, x1], si) => {
+        cellRow(0, x0, x1); cot(x0 + 1.4, 0, -9.3); cot(x1 - 1.4, 0, -9.3);
+        const px = (x0 + x1) / 2, pm = createPrisonerMesh(); pm.position.set(px, 0, -8.6); g.add(pm);
+        addInter({ x: px, y: 0, z: -5.2, r: 1.7, hold: 2.0, once: true, icon: 'talk', label: () => '撬開牢門釋放囚犯（製造混亂）', done: () => {
+          pm.position.z = -4.5; pm.rotation.y = Math.PI; I.enemies.forEach(e => { if (e.alive) e.stunTimer = Math.max(e.stunTimer, 4); });
+          gainLoot(200, '囚犯的情報'); pushRadio('🔓 囚犯衝出牢房引發暴動！室內敵軍混亂 4 秒', 'good');
+        } });
+        addEnemy(si ? 5 : -5, 0, -3.5, false);
+      });
+      // 2F：食堂＋雷射
+      addLaserLine(1); powerBox(0.8, y1 + 2.4, 9.58);
+      [[-7, -7], [-3, -7], [5, -7], [8.5, -7]].forEach(([x, z]) => box(x, y1, z, 2.2, 0.8, 1.2, steelMat));
+      lootCrate(-9.6, y1, -3, 480, '食堂違禁品箱');
+      addEnemy(-5, y1, -4, false); addEnemy(5, y1, -4, true); addEnemy(-2, y1, 3, false);
+      // 3F 西房：典獄長室（典獄長鑰匙 A）
+      box(-6, y2, -8.8, 3, 0.9, 1.3, woodMat); monitor(-6, y2 + 0.9, -8.8);
+      addInter({ x: -6, y: y2, z: -7.6, r: 1.8, hold: 2.5, once: true, icon: 'key', label: () => '搜索典獄長的保險抽屜', done: () => {
+        if (hasStageKey('WKEY_A')) { keyring.WKEY_A = true; pushRadio('🗝 取得【典獄長鑰匙 A】！（另一把在監獄醫務室）', 'good'); }
+        gainLoot(500, '典獄長的賄款');
+      } });
+      addEnemy(-4, y2, -4, true);
+      // 3F 東房：武器庫
+      box(10.3, y2, -6, 0.9, 2.2, 5, metalMat);
+      lootCrate(5, y2, -9, 760, '獄警武器庫');
+      addEnemy(5, y2, -4.5, true); addEnemy(0, y2, 4, false);
+    } else if (T === 'INFIRMARY') {
+      // ===== 監獄醫務室：檢傷病床、藥局、手術室、2F 病房與院長室 =====
+      const white = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.4 });
+      const sheet = new THREE.MeshStandardMaterial({ color: 0xbfdbfe, roughness: 0.9 });
+      const hbed = (x, y, z) => { box(x, y, z, 1.0, 0.7, 2.1, white); deco(new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, 1.9), sheet), x, y + 0.74, z); deco(new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.9, 0.05), steelMat), x + 0.6, y + 1.2, z - 0.9); };
+      // 1F 大廳：醫療站（完整治療）、檢傷病床
+      box(-10.2, 0, 5, 1.0, 1.8, 2.4, white);
+      deco(new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), new THREE.MeshBasicMaterial({ map: createSignTexture('+', '#ffffff', '#dc2626', '#dc2626') })), -9.68, 2.1, 5).rotation.y = Math.PI / 2;
+      addInter({ x: -9, y: 0, z: 5, r: 1.7, hold: 2.5, cdMax: 60, icon: 'use', label: () => '醫療站：完整治療（HP 回滿）', done: () => { player.hp = player.maxHp; sfx.playLoot(); pushRadio('🩺 完整治療！HP 已回滿', 'good'); } });
+      hbed(-5, 0, 3); hbed(-2.5, 0, 3); hbed(2.5, 0, 3);
+      addEnemy(-4, 0, 6.5, false); addEnemy(3.5, 0, 6, false);
+      // 1F 西房：藥局
+      box(-9.6, 0, -6, 1.2, 2.2, 5, white); box(-4.5, 0, -9.2, 4, 2.2, 1, white);
+      lootCrate(-3, 0, -4.5, 420, '藥局急救物資', true);
+      addEnemy(-6, 0, -3.5, false);
+      // 1F 東房：手術室
+      box(5.5, 0, -6.5, 1.1, 0.9, 2.2, steelMat);
+      const opLamp = deco(new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.3, 0.2, 16), new THREE.MeshBasicMaterial({ color: 0xfefce8 })), 5.5, 3.6, -6.5);
+      opLamp.rotation.x = Math.PI;
+      gasTank(10.2, 0, -9.3); extinguisher(10.4, 0, -3);
+      addEnemy(8, 0, -4, true);
+      // 2F 西房：病房
+      hbed(-9, y1, -7.5); hbed(-6, y1, -7.5); hbed(-3, y1, -7.5);
+      lootCrate(-9.6, y1, 3, 380, '病房置物櫃', true);
+      addEnemy(-5, y1, -3.5, false); addEnemy(-4, y1, 4, false);
+      // 2F 東房：院長辦公室（典獄長鑰匙 B）
+      box(6, y1, -8.8, 3, 0.9, 1.3, woodMat); monitor(6, y1 + 0.9, -8.8);
+      addInter({ x: 6, y: y1, z: -7.6, r: 1.8, hold: 2.5, once: true, icon: 'key', label: () => '搜索院長辦公桌', done: () => {
+        if (hasStageKey('WKEY_B')) { keyring.WKEY_B = true; pushRadio('🗝 取得【典獄長鑰匙 B】！（另一把在牢房區 3F）', 'good'); }
+        gainLoot(450, '院長的現金');
+      } });
+      lootCrate(9.6, y1, -3, 620, '院長保險箱');
+      addEnemy(5, y1, -4.5, true);
     }
     return I;
   }
@@ -4085,7 +4435,7 @@
     pos: new THREE.Vector3(PLAYER_DISMOUNT.x, 1.7, PLAYER_DISMOUNT.z), vel: new THREE.Vector3(), yaw: -Math.PI / 4, pitch: 0,
     hp: 100, maxHp: 100, armor: 100, maxArmor: 100, stamina: 100, grounded: true, ads: false, prone: false,
     reloading: false, reloadTimer: 0, reloadTotal: 1.5, shootCooldown: 0, skillCooldown: 0, stealthTimer: 0,
-    meleeSwingTimer: 0, meleeSwingTotal: 0.24, meleeMove: 'BLADE', inspectTimer: 0, recoilPitch: 0, recoilYaw: 0,
+    meleeSwingTimer: 0, meleeSwingTotal: 0.24, meleeMove: 'BLADE', slideT: 0, slideCd: 0, slideDir: new THREE.Vector2(), lastMove: new THREE.Vector2(), reloadClick: false, recoilPitch: 0, recoilYaw: 0,
     bobTimer: 0, energyTimer: 0, knock: new THREE.Vector3(), comboStep: 0, comboTimer: 0, lootValue: 0, kills: 0, medkits: 2, activeSlot: 0, inventory: [], groundY: 0
   };
 
@@ -4205,15 +4555,24 @@
     sfx.playBeep(520 + slotIdx * 70, 0.06); updateHud();
   }
 
-  function startInspect() { if (!player.reloading && player.meleeSwingTimer <= 0) { player.inspectTimer = 1.3; sfx.playBeep(740, 0.05); } }
   function startReload() {
     const wDef = getActiveWeaponDef();
-    if (wDef.isMelee) { startInspect(); return; }
+    if (wDef.isMelee) return;
     const slot = player.inventory[player.activeSlot];
     if (player.reloading || slot.mag >= wDef.magSize || slot.reserve <= 0) return;
     player.reloading = true;
     player.reloadTimer = player.reloadTotal = wDef.reloadTime / OPERATORS[selectedOperatorKey].reloadSpeedMult;
-    player.ads = false; sfx.playReload(); updateAmmoHud();
+    player.ads = false; player.reloadClick = false; sfx.playReload(); updateAmmoHud();
+  }
+  // 滑鏟：移動中觸發（電腦：衝刺時按 Ctrl；手機：滑鏟鍵），0.8 秒低姿態高速滑行、可邊滑邊開槍，被擊中機率降低
+  const SLIDE_DUR = 0.8;
+  function startSlide() {
+    if (gameState !== 'PLAYING' || player.prone || !player.grounded || player.slideT > 0 || player.slideCd > 0) return false;
+    if (player.lastMove.length() < 0.3 || player.stamina < 10) return false;
+    player.slideT = SLIDE_DUR; player.slideCd = 1.1; player.stamina = Math.max(0, player.stamina - 12);
+    player.slideDir.copy(player.lastMove).normalize();
+    sfx.playBeep(140, 0.18); haptics.pulse(25, false);
+    return true;
   }
   function useMedkit() {
     if (player.medkits <= 0 || player.hp >= player.maxHp) return;
@@ -4436,6 +4795,8 @@
     }
   }
 
+  let commsJamT = 0;
+  function startCommsJam(sec) { commsJamT = Math.max(commsJamT, sec); sfx.playBeep(420, 0.3); pushRadio(`📡 敵軍通訊已被干擾！${sec} 秒內室外敵軍開火變慢`, 'good'); }
   const shieldFacing = (enemy, dir) => Math.sin(enemy.mesh.rotation.y) * -dir.x + Math.cos(enemy.mesh.rotation.y) * -dir.z > 0.35;
   let killTagTimer = null;
   function showKillTag(text) {
@@ -4578,17 +4939,16 @@
       return;
     }
     if (gameState !== 'PLAYING') return;
-    if (e.code === 'ControlLeft' || e.code === 'ControlRight') { e.preventDefault(); toggleProne(); return; }
+    if (e.code === 'ControlLeft' || e.code === 'ControlRight') { e.preventDefault(); if ((keys['ShiftLeft'] || keys['ShiftRight']) && startSlide()) return; toggleProne(); return; }
     if (e.code === 'KeyE') { triggerOperatorSkill(); return; }
     if (e.code === 'KeyG') { useBandage(); return; }
     if (e.code.startsWith('Digit')) { const n = parseInt(e.code.replace('Digit', ''), 10); if (n >= 1 && n <= 9) switchWeapon(n - 1); else if (n === 0) switchWeapon(9); }
     if (e.code === 'KeyR') startReload();
-    if (e.code === 'KeyV') startInspect();
     if (e.code === 'KeyH') useMedkit();
     if (e.code === 'KeyZ') setSquadCommand('FOLLOW');
     if (e.code === 'KeyX') setSquadCommand('ATTACK');
     if (e.code === 'KeyC') setSquadCommand('HOLD');
-    if (e.code === 'Space') { e.preventDefault(); if (player.grounded && !player.prone) { player.vel.y = 6.8; player.grounded = false; } }
+    if (e.code === 'Space') { e.preventDefault(); if (player.grounded && !player.prone && player.slideT <= 0) { player.vel.y = 6.8; player.grounded = false; } }
   });
   window.addEventListener('keyup', (e) => { keys[e.code] = false; });
   let lastWheelSwitch = 0; // 觸控板一次滑動會送出大量滾輪事件：間隔 180ms 才換下一把
@@ -4667,7 +5027,7 @@
   document.getElementById('btnTouchJump').addEventListener('click', () => { if (gameState === 'PLAYING' && player.grounded && !player.prone) { player.vel.y = 6.8; player.grounded = false; } });
   document.getElementById('btnTouchProne').addEventListener('click', () => { if (gameState === 'PLAYING') toggleProne(); });
   document.getElementById('btnTouchSkill').addEventListener('click', () => { if (gameState === 'PLAYING') triggerOperatorSkill(); });
-  document.getElementById('btnTouchInspect').addEventListener('click', () => { if (gameState === 'PLAYING') startInspect(); });
+  document.getElementById('btnTouchSlide').addEventListener('click', () => { if (gameState === 'PLAYING') startSlide(); });
   const interactBtn = document.getElementById('btnTouchInteract');
   interactBtn.addEventListener('touchstart', (e) => { e.preventDefault(); keys['KeyF'] = true; }, { passive: false });
   ['touchend', 'touchcancel'].forEach(ev => interactBtn.addEventListener(ev, () => { keys['KeyF'] = false; }));
@@ -4758,20 +5118,28 @@
     const baseSpeed = 7.4 * op.speedMult * (wDef.isMelee ? 1.12 : 1.0) * (hasRiotShield ? 0.9 : 1.0) * (equippedArmorType === 'LIGHT' ? 1.3 : 1.0) * (player.energyTimer > 0 ? 1.1 : 1.0);
     const speed = player.prone ? baseSpeed * 0.42 : (wantsSprint ? baseSpeed * 1.48 : (player.ads ? baseSpeed * 0.58 : baseSpeed));
     const sinY = Math.sin(player.yaw), cosY = Math.cos(player.yaw);
-    const moveX = (-sinY * mf + cosY * mr) * speed * dt + player.knock.x * dt, moveZ = (-cosY * mf - sinY * mr) * speed * dt + player.knock.z * dt;
+    let moveX = (-sinY * mf + cosY * mr) * speed * dt + player.knock.x * dt, moveZ = (-cosY * mf - sinY * mr) * speed * dt + player.knock.z * dt;
+    player.lastMove.set(-sinY * mf + cosY * mr, -cosY * mf - sinY * mr);
+    player.slideCd = Math.max(0, player.slideCd - dt);
+    const sliding = player.slideT > 0;
+    if (sliding) { // 滑鏟：沿起滑方向高速滑行並逐漸減速
+      player.slideT = Math.max(0, player.slideT - dt);
+      const k = player.slideT / SLIDE_DUR, spd = baseSpeed * (0.55 + 1.55 * k);
+      moveX = player.slideDir.x * spd * dt + player.knock.x * dt; moveZ = player.slideDir.y * spd * dt + player.knock.z * dt;
+    }
     player.knock.multiplyScalar(Math.max(0, 1 - dt * 7)); // 被近戰擊退後快速衰減
     const steps = Math.max(1, Math.ceil(Math.hypot(moveX, moveZ) / 0.15)); // 每步最多 0.15 公尺
     for (let i = 0; i < steps; i++) {
       player.pos.x += moveX / steps; player.pos.z += moveZ / steps;
-      resolveEntityCollisions(player.pos, 0.55, player.prone ? 0.5 : 1.7, getActiveColliders());
+      resolveEntityCollisions(player.pos, 0.55, player.prone ? 0.5 : (sliding ? 1.0 : 1.7), getActiveColliders());
     }
     if (separateFromCharacters(player.pos, player.groundY, 0.45)) resolveEntityCollisions(player.pos, 0.55, player.prone ? 0.5 : 1.7, getActiveColliders());
 
-    const targetGround = inInterior ? surfaceHeightAt(player.pos.x, player.pos.z, player.groundY) : 0;
+    const targetGround = inInterior ? surfaceHeightAt(player.pos.x, player.pos.z, player.groundY) : exteriorGroundAt(player.pos.x, player.pos.z, player.groundY);
     player.groundY = targetGround > player.groundY ? THREE.MathUtils.lerp(player.groundY, targetGround, Math.min(1, dt * 14)) : Math.max(targetGround, player.groundY - dt * 9);
 
-    const targetEyeH = player.groundY + (player.prone ? 0.48 : 1.7);
-    if (player.grounded) player.pos.y = THREE.MathUtils.lerp(player.pos.y, targetEyeH, dt * 12);
+    const targetEyeH = player.groundY + (player.prone ? 0.48 : (sliding ? 0.95 : 1.7));
+    if (player.grounded) player.pos.y = THREE.MathUtils.lerp(player.pos.y, targetEyeH, dt * (sliding ? 18 : 12));
     else {
       player.vel.y -= 18.0 * dt; player.pos.y += player.vel.y * dt;
       if (player.pos.y <= targetEyeH) { player.pos.y = targetEyeH; player.vel.y = 0; player.grounded = true; }
@@ -4781,8 +5149,8 @@
     if (screenShakeTimer > 0) { screenShakeTimer -= dt; camera.position.x += (Math.random() - 0.5) * 0.25; camera.position.y += (Math.random() - 0.5) * 0.25; }
     camera.rotation.y = player.yaw + player.recoilYaw;
     camera.rotation.x = Math.max(-1.45, Math.min(1.45, player.pitch + player.recoilPitch));
-    camera.rotation.z = 0;
-    camera.fov = THREE.MathUtils.lerp(camera.fov, player.ads ? wDef.adsFov : (wantsSprint ? 78 : 72), dt * 14);
+    camera.rotation.z = sliding ? 0.07 * Math.sin(Math.min(1, (1 - player.slideT / SLIDE_DUR) * 3) * Math.PI / 2) * (player.slideT / SLIDE_DUR + 0.3) : 0;
+    camera.fov = THREE.MathUtils.lerp(camera.fov, player.ads ? wDef.adsFov : (sliding ? 84 : (wantsSprint ? 78 : 72)), dt * 14);
     camera.updateProjectionMatrix();
 
     const ch = document.getElementById('crosshair');
@@ -4840,11 +5208,13 @@
       player.meleeSwingTimer -= dt;
       const s = Math.sin((Math.max(0, player.meleeSwingTimer) / player.meleeSwingTotal) * Math.PI);
       gunGroup.position.z = -0.34 - s * 0.18; gunGroup.rotation.y = s * 0.65;
-    } else if (player.inspectTimer > 0) {
-      player.inspectTimer -= dt;
-      const insp = 1 - player.inspectTimer / 1.3;
-      if (meleeAnimParts && meleeAnimParts.type === 'KARAMBIT') meleeAnimParts.ringPivot.rotation.x = insp * Math.PI * 4;
-      else if (meleeAnimParts && meleeAnimParts.type === 'BUTTERFLY') { meleeAnimParts.safePivot.rotation.y = Math.sin(insp * Math.PI * 3) * 2.2; meleeAnimParts.bitePivot.rotation.y = -Math.sin(insp * Math.PI * 3) * 2.2; }
+    } else if (player.reloading && !wDef.isMelee) {
+      // 換彈動作：槍身往右下翻轉、拉低 → 中段拍匣 → 回正
+      const r = Math.min(1, Math.max(0, 1 - player.reloadTimer / player.reloadTotal)), s2 = Math.sin(r * Math.PI);
+      const tap = r > 0.55 && r < 0.7 ? Math.sin((r - 0.55) / 0.15 * Math.PI) : 0;
+      gunGroup.rotation.set(-s2 * 0.32 + tap * 0.14, s2 * 0.12, s2 * 0.62);
+      gunGroup.position.set(0.21 - s2 * 0.05, -0.19 - s2 * 0.11 + tap * 0.025, -0.34 + s2 * 0.04);
+      if (!player.reloadClick && r > 0.6) { player.reloadClick = true; sfx.playBeep(1900, 0.03); }
     }
   }
 
@@ -4915,7 +5285,7 @@
           if (a.shield) a.shield.position.z = 0.36 + 0.3 * k; else { a.armR.rotation.x = -1.9 * k; a.armL.rotation.x = -1.2 * k; }
         }
         const reach = 1.25 + 0.75 * enemyScale(e);
-        if (best < reach && e.meleeCd <= 0 && (target !== 'PLAYER' || sameFloorP)) {
+        if (best < reach && e.meleeCd <= 0 && (target !== 'PLAYER' || (sameFloorP && Math.abs(player.groundY - e.pos.y) < 2))) {
           e.meleeCd = e.meleeCdMax; e.meleeAnim = 0.4;
           sfx.playPunch(e.eliteKind === 'BRUTE');
           if (target === 'PLAYER') {
@@ -4933,12 +5303,12 @@
         const muzzle = new THREE.Vector3(e.pos.x, e.pos.y + 1.3 * enemyScale(e), e.pos.z);
         // 牆壁、關著的門、樓板、裝甲車都會擋住子彈；室內不同樓層不會開火
         if (!hasLineOfSight(muzzle, targetPos, walls)) { e.fireCooldown = 0.35; return; }
-        e.fireCooldown = stageCfg.enemyFireRate * (e.eliteKind ? ELITE_TYPES[e.eliteKind].fireMult : 1) * (I && I.alarmTimer > 0 ? 0.7 : 1) + Math.random() * 0.4;
+        e.fireCooldown = stageCfg.enemyFireRate * (e.eliteKind ? ELITE_TYPES[e.eliteKind].fireMult : 1) * (I && I.alarmTimer > 0 ? 0.7 : 1) * (!I && commsJamT > 0 ? 1.7 : 1) + Math.random() * 0.4;
         spawnTracer(muzzle, targetPos, e.isBoss ? 0xff3b30 : 0xef4444);
         sfx.playGunshot('M4A1', true);
         const darkMult = (I && !I.powerOn) ? 0.6 : 1;
         if (target === 'PLAYER') {
-          const hitChance = (player.prone ? 0.25 : 0.42) * (player.stealthTimer > 0 ? 0.5 : 1) * darkMult * (best < 10 ? 1.2 : 1); // 越近越準
+          const hitChance = (player.prone ? 0.25 : 0.42) * (player.stealthTimer > 0 ? 0.5 : 1) * darkMult * (best < 10 ? 1.2 : 1) * (player.slideT > 0 ? 0.55 : 1); // 越近越準；滑鏟中較難命中
           if (Math.random() < hitChance) damagePlayer(e.damage, e.pos);
         } else if (Math.random() < 0.35 * darkMult) {
           damageSquad(target, Math.round(e.damage * 0.8));
@@ -5102,7 +5472,22 @@
       if (breachCandidate && keys['KeyT'] && !tKeyLock) { tKeyLock = true; startBreach(I, breachCandidate); }
     } else if (!inInterior) {
       if (!shown) {
-        for (const b of buildings) {
+        for (const L of extLadders) {
+          const atBottom = player.groundY < 1 && Math.hypot(player.pos.x - L.bx, player.pos.z - L.bz) < 1.6;
+          const atTop = player.groundY > L.y - 1 && Math.hypot(player.pos.x - L.tx, player.pos.z - L.tz) < 1.5;
+          if (!atBottom && !atTop) continue;
+          showPrompt(atBottom ? '按 [F] 爬上哨塔' : '按 [F] 爬下哨塔');
+          if (keys['KeyF'] && !fKeyLock) {
+            fKeyLock = true; sfx.playBeep(300, 0.08);
+            transitionFade(() => {
+              if (atBottom) { player.pos.set(L.tx, L.y + 1.7, L.tz); player.groundY = L.y; }
+              else { player.pos.set(L.bx, 1.7, L.bz); player.groundY = 0; }
+              player.vel.set(0, 0, 0); player.grounded = true; if (player.prone) toggleProne();
+            });
+          }
+          break;
+        }
+        if (!shown) for (const b of buildings) {
           if (Math.hypot(player.pos.x - b.doorPos.x, player.pos.z - b.doorPos.z) < 3.4) {
             const st = interiors[b.type] ? '（已探索，狀態保留）' : `（${b.floors} 層樓）`;
             showPrompt(`按 [F] 開門進入【${b.label}】${st}`);
@@ -5158,6 +5543,7 @@
     I.tripCd = Math.max(0, I.tripCd - dt);
     I.flashT += dt;
     I.interactables.forEach(it => { if (it.cd > 0) it.cd = Math.max(0, it.cd - dt); });
+    if (I.tick) I.tick(dt);
 
     if (I.lasersOn) {
       const a = 0.55 + Math.sin(I.flashT * 22) * 0.3;
@@ -5362,9 +5748,12 @@
     WEAPON_DEFS.forEach((w, i) => { const el = document.getElementById(`slot-${i}`); if (el) el.classList.toggle('locked', !unlockedWeapons[w.key]); });
     updateSquadHud();
     const chip = (id, txt, cls) => { const el = document.getElementById(id); if (el.textContent !== txt) el.textContent = txt; el.className = 'st-chip' + (cls ? ' ' + cls : ''); };
-    chip('stCell', `🔑 牢房鑰匙 ${keyring.CELL ? '✓' : '✗'}`, keyring.CELL ? 'on' : '');
-    chip('stVault', `💳 總裁磁卡 ${keyring.VAULT ? '✓' : '✗'}`, keyring.VAULT ? 'on' : '');
-    chip('stArmory', `🔢 軍械密碼 ${keyring.ARMORY ? '✓' : '✗'}`, keyring.ARMORY ? 'on' : '');
+    const ks = Object.keys(stageKeys());
+    ['stCell', 'stVault', 'stArmory'].forEach((id, i) => {
+      const el = document.getElementById(id), k = ks[i];
+      el.style.display = k ? '' : 'none';
+      if (k) chip(id, `${KEY_INFO[k][0]} ${KEY_INFO[k][1]} ${keyring[k] ? '✓' : '✗'}`, keyring[k] ? 'on' : '');
+    });
     if (inInterior && curInt) {
       const I = curInt;
       if (I.alarmTimer > 0) chip('stPower', `🚨 警報 ${Math.ceil(I.alarmTimer)}s`, 'alarm');
@@ -5473,7 +5862,7 @@
     interiorGroup.visible = false; interiorGroup = new THREE.Group();
     interiorColliders = []; interiorWallMeshes = []; interiorEnemies = [];
     exteriorGroup.visible = true;
-    keyring.CELL = false; keyring.VAULT = false; keyring.ARMORY = false;
+    Object.keys(keyring).forEach(k => { keyring[k] = false; });
     clouds.forEach(c => { if (c.mesh.parent) c.mesh.parent.remove(c.mesh); }); clouds = [];
     holdProg = 0; holdTargetRef = null; player.energyTimer = 0;
     document.getElementById('powerTint').style.display = 'none';
@@ -5592,6 +5981,7 @@
     const dt = Math.min(0.05, rawDt); lastTime = now;
     if (gameState !== 'PLAYING') riotShieldVM.visible = false; // 過場、結算、選單都不顯示第一人稱盾牌
     updateBloodPools(dt);
+    if (gameState === 'PLAYING' && commsJamT > 0) commsJamT = Math.max(0, commsJamT - dt);
     { // 血量低於 15%：畫面四周泛紅（緩慢脈動）
       const low = gameState === 'PLAYING' && player.hp > 0 && player.hp < player.maxHp * 0.15;
       if (low !== lowHpOn) { lowHpOn = low; lowHpEl.classList.toggle('on', low); }
