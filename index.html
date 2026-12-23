@@ -270,6 +270,11 @@
     display: flex; align-items: center; justify-content: center; padding: 14px;
   }
   #shopOverlay { z-index: 25; display: none; pointer-events: none; }
+  #guideOverlay { position: fixed; inset: 0; z-index: 60; display: none; flex-direction: column; background: #0d1117; }
+  #guideOverlay.open { display: flex; }
+  #guideOverlay .guide-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(env(safe-area-inset-top, 0px) + 10px) max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px)); background: #161c25; border-bottom: 2px solid #f5b400; color: #f3f5f8; font-size: 16px; }
+  #guideOverlay .guide-bar button { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid #f5b400; background: #f5b400; color: #111; font-weight: 800; font-size: 15px; cursor: pointer; }
+  #guideFrame { flex: 1; width: 100%; border: 0; background: #0d1117; }
   #endScreen { z-index: 30; display: none; pointer-events: none; }
   .modal-card {
     background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(56, 189, 248, 0.45);
@@ -673,6 +678,7 @@
 
     <div class="btn-row">
       <button type="button" class="primary-btn" id="startBtn">部署特戰幹員並進入戰場</button>
+      <button type="button" class="download-btn" id="openGuideBtn" style="border-color:#38bdf8; background:rgba(12,74,110,0.85); color:#e0f2fe;">📖 遊戲說明書（新手必看）</button>
       <button type="button" class="download-btn" id="openShopMenuBtn" style="border-color:#fbbf24; background:rgba(120,53,15,0.85); color:#fef3c7;">🛒 戰術軍需商店</button>
       <button type="button" class="download-btn" id="hapticBtn" style="border-color:#a855f7; background:rgba(76,29,149,0.85); color:#f3e8ff;">📳 震動回饋：開</button>
       <button type="button" class="download-btn" id="downloadGameBtn">💾 下載遊戲檔 (.html)</button>
@@ -680,6 +686,289 @@
   </div>
 </div>
 
+<div id="guideOverlay" role="dialog" aria-label="遊戲說明書">
+  <div class="guide-bar"><strong>📖 遊戲說明書</strong><button type="button" id="closeGuideBtn">✕ 關閉</button></div>
+  <iframe id="guideFrame" title="遊戲說明書"></iframe>
+</div>
+<script type="text/html" id="guideDoc">
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五戰區戰役 通關說明書</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161c25; --panel2: #1d2532; --ink: #e6edf3; --dim: #9aa7b6;
+    --line: #2a3443; --accent: #f5b400; --red: #ef4444; --green: #22c55e; --blue: #38bdf8; --purple: #c026d3; --orange: #f97316;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f4f1ea; --panel: #ffffff; --panel2: #f7f4ee; --ink: #1b1f24; --dim: #5b6470; --line: #ded8cc; --accent: #b77900; }
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; overflow-x: hidden; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+  header.hero { background: linear-gradient(160deg, #1a2230 0%, #0b0f15 100%); color: #f3f5f8; padding: 56px 0 40px; border-bottom: 4px solid var(--accent); }
+  .hero h1 { font-size: clamp(30px, 6vw, 50px); line-height: 1.08; margin: 0 0 12px; letter-spacing: 1px; }
+  .hero p { margin: 0; color: #c3ccd8; max-width: 680px; font-size: 17px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .flow span { background: rgba(245,180,0,.12); border: 1px solid rgba(245,180,0,.45); color: #ffd666; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700; }
+  .flow span.arrow { background: none; border: none; color: #6b7684; padding: 6px 0; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+  nav.toc a { flex: none; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); }
+  nav.toc a:hover { border-color: var(--accent); }
+  section { padding: 40px 0 8px; }
+  h2 { font-size: clamp(24px, 4vw, 32px); margin: 0 0 6px; line-height: 1.2; }
+  h2 small { display: block; font-size: 15px; color: var(--dim); font-weight: 500; margin-top: 6px; }
+  h3 { font-size: 19px; margin: 22px 0 8px; }
+  p { margin: 8px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .card h4 { margin: 0 0 6px; font-size: 16px; }
+  .card p, .card li { color: var(--dim); font-size: 15px; }
+  .card ul { margin: 6px 0 0; padding-left: 20px; }
+  .tablewrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--panel2); font-size: 14px; color: var(--dim); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  kbd { display: inline-block; min-width: 26px; text-align: center; font: 700 13px/1 ui-monospace, Menlo, monospace; background: var(--panel2); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: 5px 7px; margin: 1px 2px; color: var(--ink); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 6px; padding: 2px 8px; margin-right: 4px; color: #fff; }
+  .t-new { background: #0e7490; } .t-old { background: #4b5563; } .t-office { background: #b45309; }
+  .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; margin-top: 18px; overflow: hidden; }
+  .stage-head { padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: baseline; color: #fff; }
+  .stage-head h3 { margin: 0; font-size: 22px; }
+  .stage-head .stats { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; opacity: .92; }
+  .s1 .stage-head { background: linear-gradient(120deg, #3f4b3a, #2a2f36); }
+  .s2 .stage-head { background: linear-gradient(120deg, #2f4d33, #24323f); }
+  .s3 .stage-head { background: linear-gradient(120deg, #8a6233, #5a3f22); }
+  .s4 .stage-head { background: linear-gradient(120deg, #1d3557, #0f1b2d); }
+  .s5 .stage-head { background: linear-gradient(120deg, #3a2027, #141820); }
+  .stage-body { padding: 4px 20px 20px; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 10px 0 0; }
+  .steps li { counter-increment: s; position: relative; padding: 8px 0 8px 40px; border-bottom: 1px dashed var(--line); }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 8px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #111; font-weight: 900; display: grid; place-items: center; font-size: 14px; }
+  .vault { margin-top: 14px; background: var(--panel2); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; }
+  .vault b { color: var(--accent); }
+  .tip { margin-top: 12px; background: rgba(56,189,248,.08); border: 1px solid rgba(56,189,248,.35); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+  .tip::before { content: "💡 "; }
+  .warn { margin-top: 12px; background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.35); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+  .warn::before { content: "⚠ "; }
+  .elite { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+  .elite .card { border-top: 5px solid var(--c); }
+  .bar { height: 8px; background: var(--panel2); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .bar i { display: block; height: 100%; background: var(--c, var(--accent)); }
+  footer { padding: 40px 0 60px; color: var(--dim); font-size: 14px; }
+  @media (max-width: 600px) { .stage-head h3 { font-size: 19px; } th, td { padding: 8px 9px; font-size: 14px; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>五戰區戰役 通關說明書</h1>
+    <p>從基地出發、五個戰區一路打到監獄核心。這份說明書整理了操作、規則、商店與每一關的建築、鑰匙和金庫開法，照著做就能順利通關。</p>
+    <div class="flow">
+      <span>選幹員與近戰</span><span class="arrow">→</span>
+      <span>裝甲車出發</span><span class="arrow">→</span>
+      <span>搜刮建築、開金庫</span><span class="arrow">→</span>
+      <span>擊殺首領</span><span class="arrow">→</span>
+      <span>綠色光柱撤離</span><span class="arrow">→</span>
+      <span>裝甲車返回基地</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#rules">基本規則</a><a href="#controls">操作</a><a href="#enemies">敵人</a><a href="#shop">商店與武器</a>
+  <a href="#st1">第 1 關</a><a href="#st2">第 2 關</a><a href="#st3">第 3 關</a><a href="#st4">第 4 關</a><a href="#st5">第 5 關</a><a href="#tips">通關技巧</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="rules">
+  <h2>基本規則<small>每一關的過關條件都一樣</small></h2>
+  <div class="grid">
+    <div class="card"><h4>① 過關三個條件</h4><ul><li>擊殺本關首領</li><li>戰利品價值達到本關目標</li><li>站在東南角的綠色光柱裡撐滿 8 秒</li></ul></div>
+    <div class="card"><h4>② 命中部位</h4><ul><li>打中<b>頭</b>或<b>心臟（胸口正中）</b>：一般兵與菁英兵一槍斃命</li><li>其他部位：武器傷害的 70%</li><li>首領：爆頭 2.2 倍、心臟 1.8 倍</li></ul></div>
+    <div class="card"><h4>③ 血量與治療</h4><ul><li>血量低於 15%：畫面四周泛紅閃爍</li><li><kbd>H</kbd> 急救包 +55、<kbd>G</kbd> 繃帶</li><li>陣亡：所有買來的武器、護甲、盾牌都會遺失</li></ul></div>
+    <div class="card"><h4>④ 室內規則</h4><ul><li>建築內狀態會保留，可以先出去再回來</li><li>紅外線雷射：趴下鑽過，或拉配電箱斷電</li><li>門前按 <kbd>T</kbd> 讓小隊破門支援</li></ul></div>
+  </div>
+</section>
+
+<section id="controls">
+  <h2>操作方式</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>動作</th><th>電腦</th><th>手機／平板</th></tr></thead>
+    <tbody>
+      <tr><td>移動／衝刺</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>，按住 <kbd>Shift</kbd> 衝刺</td><td>左下搖桿</td></tr>
+      <tr><td>開火／開鏡</td><td>滑鼠左鍵／右鍵</td><td>「開火」「開鏡」</td></tr>
+      <tr><td>換彈</td><td><kbd>R</kbd></td><td>「換彈」</td></tr>
+      <tr><td>跳躍</td><td><kbd>Space</kbd></td><td>「跳躍」</td></tr>
+      <tr><td>趴下</td><td><kbd>Ctrl</kbd></td><td>「趴下」</td></tr>
+      <tr><td><b>滑鏟</b></td><td>衝刺中（按住 <kbd>Shift</kbd>）按 <kbd>Ctrl</kbd></td><td>移動中按「滑鏟」</td></tr>
+      <tr><td>互動（開門、搜刮、開金庫、爬哨塔）</td><td>按住 <kbd>F</kbd></td><td>「長按互動」</td></tr>
+      <tr><td>幹員技能</td><td><kbd>E</kbd></td><td>「技能」</td></tr>
+      <tr><td>換武器</td><td><kbd>1</kbd>～<kbd>9</kbd>、<kbd>0</kbd>（AK-47）、滑鼠滾輪</td><td>武器欄</td></tr>
+      <tr><td>小隊指令</td><td><kbd>Z</kbd> 跟隨、<kbd>X</kbd> 進攻、<kbd>C</kbd> 原地守住、<kbd>T</kbd> 破門</td><td>「小隊破門」</td></tr>
+      <tr><td>商店</td><td><kbd>B</kbd></td><td>「🛒 戰術軍需商店」按鈕</td></tr>
+      <tr><td>跳過過場</td><td><kbd>Space</kbd> 或 <kbd>Enter</kbd></td><td>點一下畫面</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip">近戰選「格鬥連招」時，連續按攻擊會依序打出 上鉤拳 → 下鉤拳 → 爆摔，第三下最痛。</div>
+</section>
+
+<section id="enemies">
+  <h2>敵人<small>一般兵發現你就會逼近射擊；三種菁英兵會衝到身邊近戰</small></h2>
+  <div class="elite">
+    <div class="card" style="--c:var(--purple)"><h4>迅捷兵（紫色）</h4><p>跑得比一般兵快將近一倍，近戰 13 點。人數最多，一定要先處理。</p><div class="bar"><i style="width:45%"></i></div><p style="font-size:13px">血量</p></div>
+    <div class="card" style="--c:var(--blue)"><h4>盾衛兵（藍色、持盾）</h4><p>正面打盾牌只有 20% 傷害，也打不到心臟。對策：爆頭、繞到側面／背後、火箭筒等爆炸傷害，或直接近戰。</p><div class="bar"><i style="width:70%"></i></div><p style="font-size:13px">血量（護甲最厚）</p></div>
+    <div class="card" style="--c:var(--orange)"><h4>巨漢兵（橘紅、體型大）</h4><p>血量約 2.8 倍，近戰一下 30 點還會把你撞飛。保持距離、瞄頭。</p><div class="bar"><i style="width:100%"></i></div><p style="font-size:13px">血量</p></div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>關卡</th><th>一般敵人</th><th>迅捷兵</th><th>盾衛兵</th><th>巨漢兵</th><th>目標撤離價值</th></tr></thead>
+    <tbody>
+      <tr><td>第 1 關</td><td>18</td><td>3</td><td>1</td><td>1</td><td>$1,500</td></tr>
+      <tr><td>第 2 關</td><td>24</td><td>4</td><td>2</td><td>2</td><td>$2,400</td></tr>
+      <tr><td>第 3 關</td><td>30</td><td>5</td><td>3</td><td>3</td><td>$3,300</td></tr>
+      <tr><td>第 4 關</td><td>36</td><td>6</td><td>4</td><td>4</td><td>$4,200</td></tr>
+      <tr><td>第 5 關</td><td>42</td><td>7</td><td>5</td><td>5</td><td>$5,500</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--dim);font-size:14px">菁英兵的近戰傷害每關增加 15%。雷達上：紫點＝迅捷兵、藍點＝盾衛兵、橘點＝巨漢兵、紅點＝一般兵、大黃點＝首領。</p>
+</section>
+
+<section id="shop">
+  <h2>商店與武器<small>按 B 或畫面上的「🛒 戰術軍需商店」開啟；陣亡會遺失購買的裝備</small></h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>商品</th><th>價格</th><th>效果</th></tr></thead>
+    <tbody>
+      <tr><td>輕型戰術護甲</td><td>$800</td><td>移速 +30%、護甲上限 +20（與重型擇一）</td></tr>
+      <tr><td>重型防爆護甲</td><td>$1,200</td><td>受到傷害 -30%、護甲上限 +60</td></tr>
+      <tr><td>防爆盾牌</td><td>$1,300</td><td>左手持盾：正面槍傷 -65%、近戰 -50%；移速 -10%</td></tr>
+      <tr><td>AK-47 突擊步槍 [0]</td><td>$1,400</td><td>43 傷害、全自動、後座力大</td></tr>
+      <tr><td>Kar98k 栓動步槍 [8]</td><td>$1,100</td><td>135 傷害、4 倍鏡</td></tr>
+      <tr><td>AWM 重型狙擊槍 [9]</td><td>$1,600</td><td>240 傷害、12 倍熱成像鏡</td></tr>
+      <tr><td>M134 加特林 [6]</td><td>$1,800</td><td>超高射速彈幕</td></tr>
+      <tr><td>RPG-7 火箭筒 [7]</td><td>$2,200</td><td>360 範圍爆炸傷害</td></tr>
+      <tr><td>全武器彈藥與醫療補給箱</td><td>$400</td><td>補滿所有彈藥、急救包 +2</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip">開局建議：先買<b>補給箱</b>和<b>輕型護甲</b>；有錢後第 3 關前買 <b>AK-47</b>，第 4、5 關敵人多時加買<b>防爆盾牌</b>。</div>
+</section>
+
+<section id="stages">
+  <h2>五關攻略<small>每關都有辦公室；其他建築每關不同，位置也會換</small></h2>
+
+  <!-- 第 1 關 -->
+  <div class="stage s1" id="st1">
+    <div class="stage-head"><h3>第 1 關｜工業區</h3><div class="stats"><span>目標 $1,500</span><span>敵人 18＋菁英 5</span><span>地標：儲油槽、貨櫃堆、煙囪</span></div></div>
+    <div class="stage-body">
+      <p><span class="tag t-office">辦公室</span><span class="tag t-old">警察局</span><span class="tag t-old">消防局</span><span class="tag t-old">酒吧</span></p>
+      <ol class="steps">
+        <li><b>酒吧 1F</b>：跟黑市線人花 $300 買「牢房鑰匙」。點唱機可以吸引敵人注意。</li>
+        <li><b>警察局 1F</b>：用牢房鑰匙打開拘留室，審訊犯人「老鼠」拿到「軍械密碼」。</li>
+        <li><b>警察局 2F 證物室</b>：搜索證物櫃拿到「總裁磁卡」（2F 有雷射，趴下鑽過或拉配電箱斷電）。</li>
+        <li><b>消防局 1F</b>：輸入軍械密碼打開軍械庫補裝備。</li>
+        <li><b>辦公室 3F</b>：開金庫（見下方），再打開金色 VAULT 物資箱。</li>
+      </ol>
+      <div class="vault">🔐 金庫開法：<b>刷總裁磁卡</b>（長按 F 3 秒）→ 金庫門打開，裡面出現 <b>VAULT 物資箱，打開 +$3,000</b>。</div>
+      <div class="tip">辦公室 1F 東房可以駭入保全主機，關掉整棟的雷射。</div>
+    </div>
+  </div>
+
+  <!-- 第 2 關 -->
+  <div class="stage s2" id="st2">
+    <div class="stage-head"><h3>第 2 關｜山谷通訊站</h3><div class="stats"><span>目標 $2,400</span><span>敵人 24＋菁英 8</span><span>地標：雷達塔、無線電桅杆、木屋</span></div></div>
+    <div class="stage-body">
+      <p><span class="tag t-office">辦公室</span><span class="tag t-old">警察局</span><span class="tag t-new">山屋旅館（新）</span><span class="tag t-new">通訊機房（新）</span></p>
+      <ol class="steps">
+        <li><b>通訊機房 2F 西房</b>：解密主機長按 F 4 秒，拿到「金庫密碼」。</li>
+        <li><b>通訊機房 2F 東房</b>：啟動干擾器，60 秒內室外敵軍開火變慢，適合這時候清室外。</li>
+        <li><b>山屋旅館 3F 東房</b>：搜老闆的書桌抽屜拿到「牢房鑰匙」；3F 西房畫作後面有暗格保險箱。1F 壁爐可取暖 HP +40。</li>
+        <li><b>警察局 1F</b>：用牢房鑰匙開拘留室，審訊犯人拿口供換錢。</li>
+        <li><b>辦公室 3F</b>：開金庫。</li>
+      </ol>
+      <div class="vault">🔐 金庫開法：<b>在數字鍵盤輸入密碼</b>（需要通訊機房的金庫密碼，長按 F 3.5 秒）。</div>
+      <div class="warn">旅館 1F 廚房有瓦斯桶，打中會爆炸，別站在旁邊開槍。</div>
+    </div>
+  </div>
+
+  <!-- 第 3 關 -->
+  <div class="stage s3" id="st3">
+    <div class="stage-head"><h3>第 3 關｜古城集市</h3><div class="stats"><span>目標 $3,300</span><span>敵人 30＋菁英 11</span><span>地標：圓頂塔、集市攤位、土牆遺跡</span></div></div>
+    <div class="stage-body">
+      <p><span class="tag t-office">辦公室</span><span class="tag t-old">酒吧</span><span class="tag t-new">集市商行（新）</span><span class="tag t-new">古物博物館（新）</span></p>
+      <ol class="steps">
+        <li><b>集市商行 1F 東房</b>：軍火販子賣「C4 炸藥」$400（酒吧線人也有，$450）；也可以花 $200 補滿目前武器彈藥。</li>
+        <li><b>博物館 1F 東房</b>：先到保全室<b>關閉展場警報</b>。</li>
+        <li><b>博物館 1F 大廳</b>：撬開三座展示櫃拿古物（黃金聖杯、古代金冠、王朝金幣）。沒關警報就偷，會響 22 秒警報。</li>
+        <li><b>博物館 2F</b>：館長室保險箱 $800、修復室古董箱。</li>
+        <li><b>辦公室 3F</b>：用 C4 炸開金庫。</li>
+      </ol>
+      <div class="vault">🔐 金庫開法：<b>安裝 C4 炸開</b>（長按 F 2 秒）→ <b>5 秒後爆炸</b>，嗶聲變快就是快爆了，立刻退到房間另一頭！</div>
+      <div class="warn">C4 爆炸半徑約 4.5 公尺，站太近會被炸傷。</div>
+    </div>
+  </div>
+
+  <!-- 第 4 關 -->
+  <div class="stage s4" id="st4">
+    <div class="stage-head"><h3>第 4 關｜火箭發射場</h3><div class="stats"><span>目標 $4,200</span><span>敵人 36＋菁英 14</span><span>地標：火箭與勤務塔、球形燃料槽、碟形天線</span></div></div>
+    <div class="stage-body">
+      <p><span class="tag t-office">辦公室</span><span class="tag t-old">消防局</span><span class="tag t-new">研究實驗室（新）</span><span class="tag t-new">發射指揮中心（新）</span></p>
+      <ol class="steps">
+        <li><b>研究實驗室 2F 西房</b>：搜保全室裝備櫃，拿到「破解晶片」。1F 有腎上腺素站（HP +20、20 秒加速）。</li>
+        <li><b>指揮中心 3F 西房</b>：主控台下載「軍械密碼」。</li>
+        <li><b>指揮中心 3F 東房</b>：中斷敵軍無人機，室外敵軍開火變慢 60 秒。</li>
+        <li><b>消防局 1F</b>：用軍械密碼開軍械庫。</li>
+        <li><b>辦公室 3F</b>：駭入金庫。</li>
+      </ol>
+      <div class="vault">🔐 金庫開法：<b>插入破解晶片駭入電子鎖</b>（要長按 F <b>8 秒</b>）。成功後會<b>觸發 30 秒警報</b>，室內敵人全部衝過來。</div>
+      <div class="tip">駭金庫前先把 3F 的敵人清光，最好帶防爆盾牌或重型護甲。</div>
+    </div>
+  </div>
+
+  <!-- 第 5 關 -->
+  <div class="stage s5" id="st5">
+    <div class="stage-head"><h3>第 5 關｜監獄核心防線</h3><div class="stats"><span>目標 $5,500</span><span>敵人 42＋菁英 17</span><span>地標：三座哨塔、刺絲網高牆</span></div></div>
+    <div class="stage-body">
+      <p><span class="tag t-office">辦公室</span><span class="tag t-old">警察局</span><span class="tag t-new">牢房區（新）</span><span class="tag t-new">監獄醫務室（新）</span></p>
+      <ol class="steps">
+        <li><b>牢房區 1F</b>：打開警衛室鑰匙櫃拿「牢房鑰匙」。撬開牢門釋放囚犯，室內敵人會混亂 4 秒。</li>
+        <li><b>牢房區 3F 西房</b>：搜典獄長的保險抽屜，拿到「典獄長鑰匙 A」。3F 東房有獄警武器庫。</li>
+        <li><b>監獄醫務室 2F 東房</b>：搜院長辦公桌，拿到「典獄長鑰匙 B」。1F 醫療站可以把 HP 回滿（冷卻 60 秒）。</li>
+        <li><b>警察局 1F</b>：用牢房鑰匙開拘留室。</li>
+        <li><b>辦公室 3F</b>：兩把鑰匙一起開金庫。</li>
+      </ol>
+      <div class="vault">🔐 金庫開法：<b>同時轉動兩把典獄長鑰匙</b>（A＋B 都要有，長按 F 3 秒）。</div>
+      <div class="tip"><b>哨塔可以爬上去！</b>走到梯子旁按 F 爬上平台，居高臨下狙擊；菁英兵沒辦法從塔下打你。要下來在梯口按 F。</div>
+    </div>
+  </div>
+</section>
+
+<section id="tips">
+  <h2>通關技巧</h2>
+  <div class="grid">
+    <div class="card"><h4>瞄頭、瞄心臟</h4><p>一般兵和菁英兵被打中頭或胸口正中都是一槍倒，開鏡後點放比掃射有效。</p></div>
+    <div class="card"><h4>滑鏟躲子彈</h4><p>滑鏟時敵人的命中率大幅降低，適合衝過空曠地或繞到盾衛兵背後。</p></div>
+    <div class="card"><h4>先清室外再搜刮</h4><p>菁英兵會追著你跑，先在室外用掩體清掉，再安心進建築開金庫。</p></div>
+    <div class="card"><h4>善用干擾與警報</h4><p>第 2、4 關的干擾器讓室外敵人開火變慢；第 3 關先關警報再偷古物。</p></div>
+    <div class="card"><h4>錢夠了再撤離</h4><p>撤離前看左上角的戰利品價值，達到目標又殺了首領，綠色光柱才會開始倒數。</p></div>
+    <div class="card"><h4>帶隊友</h4><p>隊友會跟你進建築；倒地時靠近長按 F 救起來，按 T 讓他們破門。</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">五戰區戰役 通關說明書　｜　對應遊戲第 13 版（2026-12-23）。數值與流程以遊戲實際內容為準。</div></footer>
+
+</body>
+</html>
+
+</script>
 <div class="overlay-screen" id="shopOverlay">
   <div class="modal-card" style="max-width:720px;">
     <div class="shop-header">
@@ -5682,6 +5971,16 @@
     if (prevStateBeforeShop === 'PLAYING') { gameState = 'PLAYING'; lockPointer(); }
   }
   document.getElementById('openShopMenuBtn').addEventListener('click', openShop);
+  // 遊戲說明書：主畫面按鈕開啟（內嵌，不需要網路）
+  {
+    const ov = document.getElementById('guideOverlay'), fr = document.getElementById('guideFrame');
+    document.getElementById('openGuideBtn').addEventListener('click', () => {
+      if (!fr.srcdoc) fr.srcdoc = document.getElementById('guideDoc').textContent;
+      ov.classList.add('open');
+    });
+    document.getElementById('closeGuideBtn').addEventListener('click', () => ov.classList.remove('open'));
+    window.addEventListener('keydown', (e) => { if (e.code === 'Escape' && ov.classList.contains('open')) ov.classList.remove('open'); });
+  }
   document.getElementById('openShopHudBtn').addEventListener('click', openShop);
   document.getElementById('closeShopBtn').addEventListener('click', closeShop);
 
